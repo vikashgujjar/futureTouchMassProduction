@@ -2,7 +2,7 @@ import { Moon, Cake, Gift } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
@@ -203,6 +203,54 @@ function Preorder() {
   );
 }
 
+function Classes() {
+  const c = [
+    ["Macarons", "Sat 11:00 · 3 hrs", "₹3,800", "Shells, feet and three fillings. Take home a box of 12."],
+    ["Croissants", "Sun 9:00 · 4 hrs", "₹4,500", "Lamination by hand, from détrempe to golden bake."],
+    ["Kids' cupcakes", "Sat 15:00 · 2 hrs", "₹1,800", "Piping, sprinkles and lots of sugar for ages 6–12."],
+  ];
+  return (
+    <section id="classes" className="bg-[#eef6f0] px-5 py-24 font-josefin md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-center text-xs tracking-[0.35em] text-[#8cbf9f] uppercase">L&apos;école</p>
+        <h2 className="mt-3 text-center font-italiana text-5xl text-[#4a2f35] md:text-6xl">Baking classes</h2>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {c.map(([t, d, p, s], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.1} className="rounded-t-full bg-white px-8 pt-16 pb-8 text-center">
+              <h3 className="font-italiana text-3xl text-[#4a2f35]">{t}</h3>
+              <p className="mt-2 text-xs tracking-widest text-[#8cbf9f] uppercase">{d}</p>
+              <p className="mt-4 text-sm text-[#4a2f35]/70">{s}</p>
+              <p className="mt-5 font-italiana text-2xl text-[#4a2f35]">{p}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#fdf1f3] px-5 py-24 font-josefin md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-italiana text-5xl text-[#4a2f35] md:text-6xl">Petites questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "How early should I order a celebration cake?", content: "Three days for our menu cakes, and two weeks for custom tiered or sculpted cakes." },
+              { title: "Do you make eggless cakes?", content: "Every cake on the menu has an eggless version at no extra cost. Just tick the box when you order." },
+              { title: "Do you deliver?", content: "Yes, in a chilled van across the city for ₹250. Tiered cakes are delivered and set up by our team." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white px-2"
+            buttonClassName="px-6 py-4 text-[#4a2f35]"
+            panelClassName="px-6 pb-5 text-[#4a2f35]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#fdf1f3] px-5 py-12 text-center font-josefin text-xs tracking-[0.3em] text-[#4a2f35]/60 uppercase md:px-10">
@@ -222,6 +270,8 @@ export default function Restaurant10() {
         <Vitrine />
         <Cakes />
         <Salon />
+        <Classes />
+        <Faq />
         <Preorder />
       </main>
       <Footer />

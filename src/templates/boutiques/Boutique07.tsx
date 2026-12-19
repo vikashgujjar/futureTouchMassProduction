@@ -2,8 +2,8 @@ import { Gem, Sparkles } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
-import { Reveal } from "@/components/animations/Reveal";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
+import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Tilt } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
 
@@ -160,6 +160,77 @@ function Viewing() {
   );
 }
 
+function Gifting() {
+  const g = [
+    ["Engagement", "Solitaires and bands, sized after the proposal for free."],
+    ["Anniversary", "Eternity rings and pendants engraved with your date."],
+    ["For her", "Everyday gold studs, chains and tennis bracelets."],
+    ["For him", "Cufflinks, signet rings and leather card holders."],
+  ];
+  return (
+    <section id="gifting" className="bg-[#0d3b2e] px-5 py-24 font-manrope text-[#f6f0e2]">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-prata text-5xl text-[#e2c275]">The gift guide</h2>
+        <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {g.map(([t, d]) => (
+            <StaggerItem key={t} className="rounded-t-full border border-[#e2c275]/50 px-6 pt-14 pb-8 text-center">
+              <h3 className="font-prata text-2xl text-[#f3dc95]">{t}</h3>
+              <p className="mt-3 text-sm text-[#f6f0e2]/75">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <p className="mt-10 text-center text-sm text-[#f6f0e2]/60">Every gift arrives in our emerald box with a handwritten card.</p>
+      </div>
+    </section>
+  );
+}
+
+function Care() {
+  const c = [
+    ["Last on, first off", "Put jewellery on after perfume and lotion, and take it off before bed."],
+    ["Store apart", "Keep each piece in its own pouch so stones don't scratch gold."],
+    ["Annual check", "Bring pieces in once a year for a free clean and prong check."],
+  ];
+  return (
+    <section id="care" className="bg-[#f6f0e2] px-5 py-24 font-manrope">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-prata text-5xl text-[#0d3b2e]">Caring for your pieces</h2>
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
+          {c.map(([t, d], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.1} className="text-center">
+              <div className="mx-auto h-px w-16 bg-[#b8913f]" />
+              <h3 className="mt-6 font-prata text-2xl text-[#0d3b2e]">{t}</h3>
+              <p className="mt-3 text-[#0d3b2e]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#0d3b2e] px-5 py-24 font-manrope text-[#f6f0e2]">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-prata text-5xl text-[#e2c275]">Questions</h2>
+        <Reveal className="mt-12">
+          <Accordion
+            items={[
+              { title: "Is your gold hallmarked?", content: "Every gold piece carries a BIS hallmark with purity and a unique ID you can check online." },
+              { title: "Can I exchange or resize?", content: "Free resizing within 60 days, and lifetime exchange at the current gold rate." },
+              { title: "Do diamonds come certified?", content: "Diamonds over 0.3 carat come with an independent lab certificate." },
+            ]}
+            itemClassName="border-b border-[#e2c275]/30"
+            buttonClassName="py-5 font-prata text-xl text-[#f3dc95]"
+            panelClassName="pb-5 text-[#f6f0e2]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className={`${velvet} px-5 py-12 text-center font-manrope text-xs tracking-[0.25em] text-[#f6f0e2]/60 uppercase`}>
@@ -178,6 +249,9 @@ export default function Boutique07() {
         <Hero />
         <Vault />
         <Craft />
+        <Gifting />
+        <Care />
+        <Faq />
         <Viewing />
       </main>
       <Footer />

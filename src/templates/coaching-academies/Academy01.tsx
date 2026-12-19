@@ -2,7 +2,7 @@ import { Trophy, BookOpenCheck, Users, Clock3, Award } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { CountUp } from "@/components/animations/Motion";
@@ -213,6 +213,54 @@ function Asat() {
   );
 }
 
+function Week() {
+  const w = [
+    ["Mon · Wed · Fri", "Physics & Maths lectures", "4:00 – 7:30 pm"],
+    ["Tue · Thu", "Chemistry + doubt clinic", "4:00 – 7:00 pm"],
+    ["Saturday", "Full-length mock test", "9:00 am – 12:00 pm"],
+    ["Sunday", "Test analysis & mentoring", "10:00 am – 1:00 pm"],
+  ];
+  return (
+    <section id="week" className="bg-[#f5f8ff] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-archivo text-5xl font-black text-[#0b2a6f]">A week at Apex</h2>
+        <div className="mt-12 overflow-hidden rounded-2xl border-2 border-[#0b2a6f]">
+          {w.map(([d, t, h], i) => (
+            <Reveal key={d} variant="left" delay={i * 0.07} className={`grid gap-1 px-6 py-5 md:grid-cols-[200px_1fr_auto] ${i % 2 ? "bg-white" : "bg-[#f5f8ff]"}`}>
+              <span className="font-archivo font-black text-[#0b2a6f]">{d}</span>
+              <span className="text-[#0b2a6f]/80">{t}</span>
+              <span className="font-semibold text-[#0b2a6f]">{h}</span>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-[#0b2a6f]/60">Weekend batch and online live classes follow the same syllabus and tests.</p>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-archivo text-5xl font-black text-[#0b2a6f]">Parent questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "How big are the batches?", content: "A maximum of 40 students per batch, grouped by entrance-test score so the pace suits everyone." },
+              { title: "How will I track my child's progress?", content: "Test scores, attendance and rank trends land in the parent app after every weekly mock, plus a monthly meeting with the mentor." },
+              { title: "Is there a refund if we leave?", content: "Fees are refunded pro rata within the first 30 days, no questions asked." },
+            ]}
+            itemClassName="mb-3 rounded-xl border-2 border-[#0b2a6f]/15"
+            buttonClassName="px-5 py-4 font-archivo font-bold text-[#0b2a6f]"
+            panelClassName="px-5 pb-5 text-[#0b2a6f]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#081f52] px-5 py-10 font-inter-tight text-sm text-white/55 md:px-10">
@@ -234,6 +282,8 @@ export default function Academy01() {
         <Results />
         <Courses />
         <Batches />
+        <Week />
+        <Faq />
         <Asat />
       </main>
       <Footer />

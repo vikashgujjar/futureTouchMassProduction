@@ -5,7 +5,8 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { getPhotos } from "@/lib/images";
-import { DropCountdown } from "./DropCountdown";
+import { DropCountdown } from "@/templates/widgets";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Thread & Theory — "Streetwear Drop": brutalist white grid, orange tags, live drop countdown. */
 
@@ -149,6 +150,88 @@ function Raffle() {
   );
 }
 
+function Rules() {
+  const r = [
+    ["01", "One per person", "Every drop is limited to one pair or piece per account."],
+    ["02", "No bots", "Orders from scripts or duplicate addresses are cancelled and refunded."],
+    ["03", "15-min cart", "Items sit in your cart for 15 minutes, then go back to the pool."],
+    ["04", "No resale", "Resold pieces get the account banned from future raffles."],
+  ];
+  return (
+    <section id="drop-rules" className="bg-white font-space-grotesk text-[#0a0a0a]">
+      <h2 className="border-b-4 border-[#0a0a0a] p-5 font-archivo-black text-5xl uppercase md:p-10 md:text-7xl">Drop rules</h2>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+        {r.map(([n, t, d], i) => (
+          <Reveal key={n} variant="up" delay={i * 0.06} className="border-b-4 border-[#0a0a0a] p-6 sm:border-r-4 md:p-8">
+            <span className="bg-[#ff4d00] px-2 py-1 font-archivo-black text-sm text-white">{n}</span>
+            <h3 className="mt-5 font-archivo-black text-2xl uppercase">{t}</h3>
+            <p className="mt-2 text-[#0a0a0a]/70">{d}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SizeGuide() {
+  const rows = [
+    ["S", "96", "68", "Slim fit"],
+    ["M", "104", "71", "Relaxed"],
+    ["L", "112", "74", "Relaxed"],
+    ["XL", "120", "76", "Boxy"],
+  ];
+  return (
+    <section id="sizes" className="bg-[#0a0a0a] px-5 py-20 font-space-grotesk text-white md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-archivo-black text-5xl uppercase md:text-6xl">
+          Size <span className="text-[#ff4d00]">guide</span>
+        </h2>
+        <p className="mt-3 text-white/60">Heavyweight 320 GSM hoodies, measured flat in cm. We cut oversized, so size down for a regular fit.</p>
+        <Reveal className="mt-10 overflow-x-auto">
+          <table className="w-full min-w-[480px] border-4 border-white text-left">
+            <thead className="bg-[#ff4d00] font-archivo-black uppercase">
+              <tr>
+                {["Size", "Chest", "Length", "Fit"].map((h) => (
+                  <th key={h} className="border-r-4 border-white p-4 last:border-r-0">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r[0]} className="border-t-4 border-white">
+                  {r.map((c, j) => (
+                    <td key={j} className="border-r-4 border-white p-4 last:border-r-0">{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white font-space-grotesk text-[#0a0a0a]">
+      <h2 className="border-b-4 border-[#0a0a0a] p-5 font-archivo-black text-5xl uppercase md:p-10 md:text-7xl">FAQ</h2>
+      <Reveal className="p-5 md:p-10">
+        <Accordion
+          items={[
+            { title: "When do drops go live?", content: "Every other Saturday at 18:00 IST. Turn on alerts in your account to get a 10-minute warning." },
+            { title: "Can I return a drop item?", content: "Exchanges for size within 7 days if unworn with tags. Limited pieces aren't refundable." },
+            { title: "Do you restock?", content: "Never. When a drop sells out it goes to the archive for good." },
+          ]}
+          itemClassName="mb-4 border-4 border-[#0a0a0a]"
+          buttonClassName="px-5 py-4 font-archivo-black text-lg uppercase"
+          panelClassName="px-5 pb-5 text-[#0a0a0a]/70"
+        />
+      </Reveal>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t-4 border-[#0a0a0a] bg-white font-space-grotesk text-sm font-bold uppercase">
@@ -169,6 +252,9 @@ export default function Boutique03() {
         <Hero />
         <Drop />
         <Archive />
+        <Rules />
+        <SizeGuide />
+        <Faq />
         <Raffle />
       </main>
       <Footer />

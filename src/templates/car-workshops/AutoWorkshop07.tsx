@@ -4,7 +4,8 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { getPhotos } from "@/lib/images";
-import { TyreFinder } from "./TyreFinder";
+import { TyreFinder } from "@/templates/widgets";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Highway Tyres & Alignment — "Utility Grid": blue & yellow retail grid, tyre-size finder, branches. */
 
@@ -187,6 +188,54 @@ function Book() {
   );
 }
 
+function Offers() {
+  const o = [
+    ["Buy 3, get 1 free", "On selected 15\" and 16\" tyres this month.", "TYRE4"],
+    ["Alignment + balancing", "₹999 instead of ₹1,400 with any tyre purchase.", "ALIGN999"],
+    ["Free nitrogen for life", "On every tyre fitted at our branches.", "AUTO"],
+  ];
+  return (
+    <section id="offers" className="bg-[#eef2f9] px-5 py-20 font-rubik">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="mb-8 font-oswald text-5xl font-bold text-[#0b3d91] uppercase">This month&apos;s offers</h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          {o.map(([t, d, c], i) => (
+            <Reveal key={t} delay={i * 0.08} className="flex flex-col border-l-8 border-[#ffc727] bg-white p-6 shadow-sm">
+              <h3 className="font-oswald text-2xl font-bold text-[#0b3d91] uppercase">{t}</h3>
+              <p className="mt-2 flex-1 text-[#082c6a]/70">{d}</p>
+              <p className="mt-5 inline-flex w-fit items-center gap-2 rounded bg-[#0b3d91] px-3 py-1.5 text-sm font-bold text-white">
+                Code: <span className="text-[#ffc727]">{c}</span>
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-20 font-rubik">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-8 font-oswald text-5xl font-bold text-[#0b3d91] uppercase">Tyre FAQ</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "How often should I get wheel alignment?", content: "Every 5,000 km, after fitting new tyres, or sooner if your steering pulls or the tyres wear unevenly." },
+              { title: "When do tyres need replacing?", content: "At 1.6 mm tread depth (the legal minimum) or around 5–6 years of age, whichever comes first. We check both for free." },
+              { title: "Do you fit tyres bought online?", content: "Yes. Fitting, balancing and valve replacement for tyres bought elsewhere is ₹250 per tyre." },
+            ]}
+            itemClassName="border-b-2 border-[#0b3d91]/15"
+            buttonClassName="py-5 font-oswald text-xl font-bold text-[#0b3d91] uppercase"
+            panelClassName="pb-5 text-[#082c6a]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#082c6a] px-5 py-12 font-rubik text-sm text-white/60">
@@ -215,6 +264,8 @@ export default function AutoWorkshop07() {
         <Finder />
         <Services />
         <Branches />
+        <Offers />
+        <Faq />
         <Book />
       </main>
       <Footer />

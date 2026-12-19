@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float, Tilt } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Canvas Art Studio — "Art Workshop": paper texture, paint splashes, handwritten notes, taped photos. Caveat + Bricolage Grotesque. */
 
@@ -173,6 +174,59 @@ function Signup() {
   );
 }
 
+function Supplies() {
+  const s = [
+    ["Watercolour", "Cold-press paper, a 12-pan set and round brushes", "#7cc6fe", "-rotate-2"],
+    ["Acrylics", "Canvas boards, palette knives and 8 tubes", "#ff5d3a", "rotate-1"],
+    ["Sketching", "Graphite pencils 2H–8B, charcoal and a kneaded eraser", "#ffd166", "-rotate-1"],
+    ["Clay", "Air-dry clay, tools and an apron", "#9ee493", "rotate-2"],
+  ];
+  return (
+    <section id="supplies" className="bg-[#fbf7ef] px-5 py-24 font-bricolage md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <p className="font-caveat text-3xl text-[#ff5d3a]">all included!</p>
+        <h2 className="font-bricolage text-5xl font-extrabold text-[#22201c]">What&apos;s on your table</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d, c, r], i) => (
+            <Reveal key={t} variant="scale" delay={i * 0.08} className={r}>
+              <div className="relative bg-white p-6 shadow-md">
+                <span className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 bg-[#ffd166]/70" />
+                <div className="h-3 w-12 rounded-full" style={{ background: c }} />
+                <h3 className="mt-4 text-2xl font-extrabold text-[#22201c]">{t}</h3>
+                <p className="mt-2 text-sm text-[#22201c]/70">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24 font-bricolage md:px-8">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-bricolage text-5xl font-extrabold text-[#22201c]">
+          Questions <span className="font-caveat text-4xl font-normal text-[#ff5d3a]">(no silly ones)</span>
+        </h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "I can't draw at all. Is that okay?", content: "Completely. Most of our adult students hadn't held a brush since school. We start with shapes and colour, not talent." },
+              { title: "Can I take my artwork home?", content: "Always. Paintings dry by the end of class; clay pieces are ready to collect a week later." },
+              { title: "Do you host birthday parties?", content: "Yes, two-hour art parties for up to 15 kids, with all materials and a take-home canvas." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border-2 border-dashed border-[#22201c]/30"
+            buttonClassName="px-5 py-4 font-bold text-[#22201c]"
+            panelClassName="px-5 pb-5 text-[#22201c]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className={`bg-[#fbf7ef] px-5 py-10 font-bricolage text-sm text-[#22201c]/60 md:px-8 ${paper}`}>
@@ -194,6 +248,8 @@ export default function Academy05() {
         <Workshops />
         <Kids />
         <Gallery />
+        <Supplies />
+        <Faq />
         <Signup />
       </main>
       <Footer />

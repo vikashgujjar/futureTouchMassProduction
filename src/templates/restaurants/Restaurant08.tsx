@@ -185,6 +185,55 @@ function Book() {
   );
 }
 
+function Tides() {
+  const t = [
+    ["Sunset seating", "18:30", "The deck faces west: book this one early."],
+    ["High tide", "20:10", "Waves come right up to the rope line."],
+    ["Low tide", "02:25", "Morning boats leave at first light."],
+  ];
+  return (
+    <section id="tides" className="bg-[#123a5a] px-5 py-24 font-dm-sans text-[#f4ede1] md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs tracking-[0.3em] text-[#7fe0b6] uppercase">Today on the water</p>
+        <h2 className="mt-2 font-playfair text-5xl font-bold md:text-6xl">Tides &amp; sunset</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {t.map(([n, tm, d], i) => (
+            <Reveal key={n} delay={i * 0.1} className="rounded-t-[999px] border border-[#f4ede1]/25 px-8 pt-16 pb-8 text-center">
+              <p className="font-playfair text-5xl font-bold text-[#f0a54a]">{tm}</p>
+              <h3 className="mt-3 text-lg font-semibold">{n}</h3>
+              <p className="mt-2 text-sm text-[#f4ede1]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const q = [
+    ["The pomfret came off a boat that morning, and you could taste it. Sunset on the deck was the cherry on top.", "Neha, Goa"],
+    ["Ask for the crab butter-garlic. Messy, glorious, worth every napkin.", "Rahul, Pune"],
+    ["The staff told us exactly which fish came in that day. Honest seafood is rare.", "Sana, Mumbai"],
+  ];
+  return (
+    <section id="reviews" className="bg-white px-5 py-24 font-dm-sans md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="mt-2 font-playfair text-5xl font-bold text-[#0f1d2b] md:text-6xl">Washed ashore</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} variant="up" delay={i * 0.1} className="rounded-3xl border-2 border-dashed border-[#123a5a]/30 bg-[#f4ede1] p-7">
+              <p className="text-[#f0a54a]">★★★★★</p>
+              <p className="mt-3 text-[#0f1d2b]">&ldquo;{t}&rdquo;</p>
+              <p className="mt-4 text-sm font-semibold text-[#123a5a]">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f1d2b] px-5 py-12 font-dm-sans text-sm text-[#f4ede1]/60 md:px-10">
@@ -206,6 +255,8 @@ export default function Restaurant08() {
         <CatchBoard />
         <Plates />
         <Deck />
+        <Tides />
+        <Reviews />
         <Book />
       </main>
       <Footer />

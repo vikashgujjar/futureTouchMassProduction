@@ -170,6 +170,55 @@ function Enquire() {
   );
 }
 
+function Process() {
+  const s = [
+    ["Spinning", "Combed cotton yarn, 30s to 100s count."],
+    ["Weaving", "220 air-jet looms running three shifts."],
+    ["Dyeing", "Reactive and vat dyes with an effluent treatment plant."],
+    ["Finishing", "Mercerising, sanforising and soft finishes."],
+    ["Inspection", "Four-point fabric inspection on every roll."],
+  ];
+  return (
+    <section id="process" className="relative overflow-hidden bg-[#1a1d2b] px-5 py-24 font-archivo text-[#f4efe4] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-cormorant text-5xl text-[#f4efe4] italic md:text-6xl">Fibre to finished roll</h2>
+        <div className="mt-12 grid gap-px bg-[#f4efe4]/15 sm:grid-cols-2 lg:grid-cols-5">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.08} className="bg-[#1a1d2b] p-6">
+              <p className="font-cormorant text-4xl text-[#f4efe4]/40 italic">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 text-lg font-semibold">{t}</h3>
+              <p className="mt-2 text-sm text-[#f4efe4]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Buyers() {
+  const b = [
+    ["Shirting brands", "Poplin, oxford and twill in 1,200+ shades."],
+    ["Home textiles", "Sateen and percale for bedding exporters."],
+    ["Uniform makers", "Poly-cotton blends tested for 100 industrial washes."],
+  ];
+  return (
+    <section id="buyers" className="bg-[#f4efe4] px-5 py-24 font-archivo md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-cormorant text-5xl text-[#1a1d2b] italic md:text-6xl">Who we weave for</h2>
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
+          {b.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.1} className="border-t-2 border-[#233d7a] pt-6">
+              <h3 className="font-cormorant text-3xl text-[#233d7a]">{t}</h3>
+              <p className="mt-2 text-[#1a1d2b]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#233d7a] font-archivo text-sm text-[#f4efe4]/60">
@@ -192,6 +241,8 @@ export default function B2B05() {
         <Heritage />
         <Fabrics />
         <Export />
+        <Process />
+        <Buyers />
         <Enquire />
       </main>
       <Footer />

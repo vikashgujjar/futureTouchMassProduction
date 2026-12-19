@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
-import { ShipmentTracker } from "./ShipmentTracker";
+import { ShipmentTracker } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* FreightLink Logistics — "Logistics Map": navy, signal orange, animated route map, live tracker. Barlow Condensed + Inter Tight. */
 
@@ -172,6 +173,76 @@ function Rate() {
   );
 }
 
+function Stats() {
+  const s = [
+    { to: 1200, suffix: "+", label: "trucks on the network" },
+    { to: 28, suffix: "", label: "states and UTs covered" },
+    { to: 97, suffix: "%", label: "on-time delivery" },
+    { to: 14, suffix: "", label: "warehouses, 1.2M sq ft" },
+  ];
+  return (
+    <section id="stats" className="bg-[#ff7a00] px-5 py-20 font-inter-tight text-[#0b1c33] md:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-4">
+        {s.map((x, i) => (
+          <Reveal key={x.label} variant="up" delay={i * 0.08}>
+            <p className="font-barlow-condensed text-6xl font-bold">
+              <CountUp to={x.to} suffix={x.suffix} />
+            </p>
+            <p className="text-sm font-semibold uppercase">{x.label}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Industries() {
+  const i = [
+    ["FMCG", "Daily replenishment from DC to 4,000+ retail points."],
+    ["Pharma", "GDP-compliant, temperature-controlled 2–8 °C lanes."],
+    ["E-commerce", "Line-haul and returns for marketplaces."],
+    ["Auto parts", "Milk runs and just-in-time to assembly lines."],
+  ];
+  return (
+    <section id="industries" className="bg-[#0b1c33] px-5 py-24 font-inter-tight text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-barlow-condensed text-5xl font-bold uppercase md:text-6xl">Industries we move</h2>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {i.map(([t, d], n) => (
+            <Reveal key={t} delay={n * 0.08} className="rounded-lg border border-white/10 bg-[#12294a] p-6">
+              <span className="font-barlow-condensed text-sm font-bold tracking-widest text-[#ff7a00]">LANE {String(n + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 font-barlow-condensed text-3xl font-bold uppercase">{t}</h3>
+              <p className="mt-2 text-sm text-white/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#081428] px-5 py-24 font-inter-tight text-white md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-barlow-condensed text-5xl font-bold uppercase md:text-6xl">Shipper FAQ</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do you handle part loads?", content: "Yes. LTL from 100 kg, consolidated on our daily routes between major hubs." },
+              { title: "Is cargo insured?", content: "Transit insurance is available on every shipment, with claims settled within 21 days." },
+              { title: "Can I integrate tracking with my ERP?", content: "Our API and EDI feeds push status updates and e-PODs straight into your system." },
+            ]}
+            itemClassName="mb-2 border-l-4 border-[#ff7a00] bg-[#12294a]"
+            buttonClassName="px-5 py-4 font-barlow-condensed text-xl font-bold uppercase"
+            panelClassName="px-5 pb-5 text-white/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#081428] px-5 py-10 font-inter-tight text-sm text-white/50 md:px-10">
@@ -192,6 +263,9 @@ export default function B2B06() {
         <Hero />
         <Services />
         <Network />
+        <Stats />
+        <Industries />
+        <Faq />
         <Rate />
       </main>
       <Footer />

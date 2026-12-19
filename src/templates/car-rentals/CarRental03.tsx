@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float, CountUp } from "@/components/animations/Motion";
-import { InstantQuote } from "./InstantQuote";
+import { InstantQuote } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
 
 /* CityHop — "App-like Booking": lavender canvas, violet UI, rounded cards, a live booking widget. Plus Jakarta Sans. */
@@ -176,6 +176,62 @@ function App() {
   );
 }
 
+function Cities() {
+  const c = [
+    ["Bengaluru", 420, "Koramangala, Whitefield, HSR"],
+    ["Mumbai", 380, "Andheri, Powai, Lower Parel"],
+    ["Pune", 210, "Baner, Kharadi, Viman Nagar"],
+    ["Hyderabad", 260, "HITEC City, Gachibowli"],
+    ["Delhi NCR", 340, "Gurugram, Noida, Saket"],
+    ["Chennai", 150, "OMR, Anna Nagar, T. Nagar"],
+  ] as const;
+  return (
+    <section id="cities" className="bg-white px-5 py-24 font-jakarta md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-jakarta text-4xl font-extrabold text-[#16123a] md:text-5xl">Hop in, in 6 cities</h2>
+        <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {c.map(([city, cars, areas]) => (
+            <StaggerItem key={city} className="flex items-center justify-between rounded-3xl bg-[#f6f5ff] p-6">
+              <div>
+                <h3 className="text-xl font-bold text-[#16123a]">{city}</h3>
+                <p className="mt-1 text-sm text-[#16123a]/60">{areas}</p>
+              </div>
+              <span className="rounded-full bg-[#6d4aff] px-3 py-1 text-sm font-bold text-white">{cars}+ cars</span>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const q = [
+    ["Unlocked the car with the app in 20 seconds. No counter, no paperwork.", "Divya · App Store"],
+    ["Hourly pricing is perfect for IKEA runs. ₹249 and done.", "Kunal · Play Store"],
+    ["Fuel's included and the cars are always clean. My go-to for weekend trips.", "Aisha · App Store"],
+  ];
+  return (
+    <section id="reviews" className="bg-[#16123a] px-5 py-24 font-jakarta text-white md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-4xl font-extrabold md:text-5xl">4.8 ★ from 52,000 riders</h2>
+          <p className="text-white/60">Rated on the app stores</p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} variant="up" delay={i * 0.1} className="rounded-3xl bg-white/5 p-7">
+              <p className="text-[#ffb800]">★★★★★</p>
+              <p className="mt-3 text-lg">&ldquo;{t}&rdquo;</p>
+              <p className="mt-4 text-sm text-white/50">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#f6f5ff] px-5 pb-10 font-jakarta text-sm text-[#16123a]/55 md:px-10">
@@ -196,6 +252,8 @@ export default function CarRental03() {
         <Hero />
         <How />
         <Fleet />
+        <Cities />
+        <Reviews />
         <Faq />
         <App />
       </main>

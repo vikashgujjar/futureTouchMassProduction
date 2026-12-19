@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp, SplitWords, Tilt } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Kinetic Automation — "Automation Futurist": black, electric cyan, scanlines, live OEE panel. Unbounded + Manrope. */
 
@@ -186,6 +187,55 @@ function Consult() {
   );
 }
 
+function Stack() {
+  const s = [
+    ["Sense", "Vision cameras, vibration and energy sensors on every line."],
+    ["Connect", "Edge gateways that speak to PLCs from any major vendor."],
+    ["Decide", "Dashboards and alerts for downtime, scrap and changeovers."],
+    ["Act", "Cobots, AMRs and automated quality rejection."],
+  ];
+  return (
+    <section id="stack" className="bg-[#0b1116] px-5 py-24 font-manrope text-[#e8f7fb] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-unbounded text-3xl font-bold text-[#e8f7fb] md:text-5xl">
+          The <span className="text-[#00e0ff]">stack</span>
+        </h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-4">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.1} className="relative rounded-xl border border-[#00e0ff]/30 bg-[#06090c] p-6 shadow-[0_0_40px_-20px_#00e0ff]">
+              <p className="font-unbounded text-xs text-[#00e0ff]">L{i + 1}</p>
+              <h3 className="mt-3 font-unbounded text-xl font-bold">{t}</h3>
+              <p className="mt-2 text-sm text-[#e8f7fb]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#06090c] px-5 py-24 font-manrope text-[#e8f7fb] md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-unbounded text-3xl font-bold md:text-5xl">Plant-floor FAQ</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Will it work with our old machines?", content: "Usually, yes. Retrofit sensors and gateways connect to machines from the 1990s onwards without replacing controllers." },
+              { title: "How long until we see results?", content: "A pilot line goes live in 6 to 8 weeks, and most plants see OEE gains within the first quarter." },
+              { title: "Is our data secure?", content: "Data stays on your premises by default, with role-based access and encrypted cloud sync only if you choose." },
+            ]}
+            itemClassName="mb-3 rounded-xl border border-[#00e0ff]/20 bg-[#0b1116]"
+            buttonClassName="px-6 py-5 font-semibold"
+            panelClassName="px-6 pb-5 text-[#e8f7fb]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#00e0ff]/15 bg-[#06090c] px-5 py-10 font-manrope text-sm text-[#e8f7fb]/45 md:px-10">
@@ -207,6 +257,8 @@ export default function B2B08() {
         <Solutions />
         <Oee />
         <Results />
+        <Stack />
+        <Faq />
         <Consult />
       </main>
       <Footer />

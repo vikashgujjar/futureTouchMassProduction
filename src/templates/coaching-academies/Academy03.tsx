@@ -169,6 +169,54 @@ function Trial() {
   );
 }
 
+function Fees() {
+  const f = [
+    ["Hindustani vocal", "₹3,200", "8 classes a month, groups of 6"],
+    ["Piano", "₹4,800", "4 private lessons a month"],
+    ["Guitar", "₹3,600", "8 classes a month, groups of 4"],
+    ["Tabla", "₹3,000", "8 classes a month, groups of 6"],
+  ];
+  return (
+    <section id="fees" className="bg-[#f6efe4] px-5 py-24 font-dm-sans md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-playfair text-5xl font-bold text-[#24161b] md:text-6xl">Monthly fees</h2>
+        <div className="mt-12">
+          {f.map(([t, p, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.07} className="grid items-baseline gap-2 border-b border-[#24161b]/15 py-5 md:grid-cols-[2fr_1fr_2fr]">
+              <h3 className="font-playfair text-2xl text-[#24161b]">{t}</h3>
+              <p className="font-playfair text-xl text-[#7b1e3a]">{p}</p>
+              <p className="text-sm text-[#24161b]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-[#24161b]/55">One-time registration ₹1,000. Siblings get 10% off.</p>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#24161b] px-5 py-24 font-dm-sans text-[#f6efe4] md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-playfair text-5xl font-bold md:text-6xl">Questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What age can my child start?", content: "Vocal and keyboard from 5, guitar and tabla from 7. Adults of any age are welcome." },
+              { title: "Do I need my own instrument?", content: "Not for the first month. Practice rooms with instruments are free to book on weekdays." },
+              { title: "Do you prepare students for graded exams?", content: "Yes. Our teachers prepare students for international and national graded music exams at every level." },
+            ]}
+            itemClassName="border-b border-[#f6efe4]/20"
+            buttonClassName="py-5 font-playfair text-xl"
+            panelClassName="pb-5 text-[#f6efe4]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#24161b] px-5 py-10 font-dm-sans text-sm text-[#f6efe4]/55 md:px-10">
@@ -190,6 +238,8 @@ export default function Academy03() {
         <Courses />
         <Faculty />
         <Recitals />
+        <Fees />
+        <Faq />
         <Trial />
       </main>
       <Footer />

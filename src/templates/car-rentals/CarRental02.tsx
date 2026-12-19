@@ -194,6 +194,56 @@ function Plan() {
   );
 }
 
+function Rules() {
+  const r = [
+    ["Fuel", "Full to full. Return it topped up, or we refill at pump price."],
+    ["Kilometres", "300 km a day included; ₹9 per km after that."],
+    ["Mountains", "Hill-ready cars only for Ladakh and Spiti, with a 4x4 check."],
+    ["Deposit", "₹10,000, refunded to your UPI within 24 hours of return."],
+  ];
+  return (
+    <section id="road-rules" className="bg-[#0f4c5c] px-5 py-24 font-outfit text-[#fff1e6] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-bebas text-6xl text-[#ff6b35] md:text-7xl">The fine print, made simple</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {r.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="rounded-2xl border-2 border-dashed border-[#fff1e6]/30 p-6">
+              <h3 className="font-bebas text-3xl tracking-wide">{t}</h3>
+              <p className="mt-2 text-sm text-[#fff1e6]/75">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Postcards() {
+  const q = [
+    ["Manali to Leh in a Thar with two friends. The car never missed a beat on Khardung La.", "Aakash", "Ladakh, 9 days", "-rotate-2"],
+    ["The coastal itinerary was perfect, and the car came with a cooler box. Small things!", "Shruti", "Konkan coast, 5 days", "rotate-1"],
+    ["Booked at midnight, picked up at 7 a.m., in Coorg by lunch.", "Manoj", "Coorg, 3 days", "-rotate-1"],
+  ];
+  return (
+    <section id="postcards" className="bg-[#fff1e6] px-5 py-24 font-outfit md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-bebas text-6xl text-[#0f4c5c] md:text-7xl">Postcards from the road</h2>
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
+          {q.map(([t, n, trip, rot], i) => (
+            <Reveal key={n} variant="scale" delay={i * 0.1} className={rot}>
+              <div className="border-8 border-white bg-white p-6 shadow-xl">
+                <p className="font-bebas text-xl tracking-wider text-[#ff6b35]">{trip}</p>
+                <p className="mt-3 text-[#0b3a46]">&ldquo;{t}&rdquo;</p>
+                <p className="mt-4 text-sm font-semibold text-[#0f4c5c]">— {n}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f4c5c] px-5 py-10 font-outfit text-sm text-[#fff1e6]/60 md:px-10">
@@ -215,6 +265,8 @@ export default function CarRental02() {
         <Trips />
         <Cars />
         <Kit />
+        <Rules />
+        <Postcards />
         <Plan />
       </main>
       <Footer />

@@ -229,6 +229,58 @@ function Book() {
   );
 }
 
+function AquaPromise() {
+  const items = [
+    ["⏱", "On time or ₹200 off", "If we're more than 15 minutes late, it comes off your bill."],
+    ["🧾", "Price before work", "A fixed quote you approve on your phone before we start."],
+    ["🧼", "Clean as we found it", "Shoe covers, drop sheets and a wipe-down after every job."],
+    ["🛡", "90-day guarantee", "If the same fault comes back, we fix it free."],
+  ];
+  return (
+    <section id="promise" className="bg-white px-5 py-20 font-sora">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center text-4xl font-semibold text-[#06344a] md:text-5xl">The AquaFix promise</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map(([e, t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="rounded-[2rem] bg-[#effaff] p-6 text-center">
+              <span className="mx-auto grid size-16 place-items-center rounded-full bg-gradient-to-br from-[#5fd8f7] to-[#00a6d6] text-2xl" aria-hidden>{e}</span>
+              <h3 className="mt-4 text-lg font-semibold text-[#06344a]">{t}</h3>
+              <p className="mt-2 text-sm text-[#06344a]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const r = [
+    ["The geyser was fixed in under an hour and they explained exactly what had failed.", "Pooja N.", "Indiranagar"],
+    ["Booked the annual care plan after the first visit. Two tank cleanings and a leak fix, no extra cost.", "Harish R.", "HSR Layout"],
+    ["Polite, quick and the price on the app was exactly what I paid.", "Leena D.", "Koramangala"],
+  ];
+  return (
+    <section id="reviews" className="bg-gradient-to-b from-[#d9f5ff] to-white px-5 py-20 font-sora">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-4xl font-semibold text-[#06344a] md:text-5xl">Happy taps, happy homes</h2>
+        <p className="mt-2 text-[#06344a]/65">4.8 ★ from 1,900 verified bookings</p>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {r.map(([q, n, a], i) => (
+            <Reveal key={n} delay={i * 0.08} as="figure" className="rounded-[2rem] bg-white p-7 shadow-[0_20px_40px_-20px_rgba(6,52,74,0.25)]">
+              <p className="text-[#00a6d6]" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote className="mt-3 text-[#06344a]">“{q}”</blockquote>
+              <figcaption className="mt-5 text-sm font-semibold text-[#06344a]">
+                {n} <span className="font-normal text-[#06344a]/55">· {a}</span>
+              </figcaption>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#d9f5ff] font-sora">
@@ -259,6 +311,8 @@ export default function Plumber05() {
         <Services />
         <Plans />
         <Faq />
+        <AquaPromise />
+        <Reviews />
         <Book />
       </main>
       <Footer />

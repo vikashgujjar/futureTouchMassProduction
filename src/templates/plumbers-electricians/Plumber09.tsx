@@ -253,6 +253,65 @@ function Ticket() {
   );
 }
 
+function Zones() {
+  const z = [
+    ["Z1", "Andheri · Jogeshwari · Goregaon", "35 min", "8 vans"],
+    ["Z2", "Bandra · Khar · Santacruz", "40 min", "6 vans"],
+    ["Z3", "Powai · Vikhroli · Ghatkopar", "45 min", "5 vans"],
+    ["Z4", "Malad · Kandivali · Borivali", "50 min", "5 vans"],
+  ];
+  return (
+    <section id="zones" className="bg-white px-5 py-24 font-rubik">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-rajdhani text-5xl font-bold text-[#141414] uppercase">Response zones</h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {z.map(([id, area, eta, vans], i) => (
+            <Reveal key={id} delay={i * 0.06} className="flex items-center gap-5 border-2 border-[#141414] p-5">
+              <span className="grid size-16 shrink-0 place-items-center bg-[#e11d2e] font-rajdhani text-3xl font-bold text-white">{id}</span>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-[#141414]">{area}</p>
+                <p className="text-sm text-[#141414]/60">{vans} on shift</p>
+              </div>
+              <div className="text-right">
+                <p className="font-rajdhani text-3xl font-bold text-[#141414]">{eta}</p>
+                <p className="text-xs text-[#141414]/50 uppercase">avg ETA</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Closed() {
+  const t = [
+    ["#DP-48213", "Kitchen sink blocked, water backing up", "Cleared in 38 min. Lovely chap, explained everything.", "Ananya, Khar"],
+    ["#DP-48177", "Bathroom floor trap overflowing", "Came at 2 am, sorted by 3. Saved our flat below.", "Rohit, Powai"],
+    ["#DP-48102", "Society main line choked", "CCTV survey showed the root ingress. Fixed same day.", "Sec., Shanti CHS"],
+  ];
+  return (
+    <section id="closed" className="bg-[#f5f5f5] px-5 py-24 font-rubik">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-rajdhani text-5xl font-bold text-[#141414] uppercase">Recently closed tickets</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {t.map(([no, issue, q, n], i) => (
+            <Reveal key={no} delay={i * 0.08} className="relative bg-white p-6 shadow-sm [mask-image:radial-gradient(circle_at_0_50%,transparent_10px,#000_11px),radial-gradient(circle_at_100%_50%,transparent_10px,#000_11px)] [mask-composite:intersect]">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-[#141414]/50">{no}</span>
+                <span className="rounded bg-[#141414] px-2 py-1 font-bold text-white">CLOSED</span>
+              </div>
+              <p className="mt-4 text-sm text-[#141414]/60">{issue}</p>
+              <p className="mt-4 border-t border-dashed border-[#141414]/20 pt-4 font-semibold text-[#141414]">“{q}”</p>
+              <p className="mt-2 text-sm text-[#e11d2e]">★★★★★ · {n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t-2 border-[#141414] bg-white font-rajdhani">
@@ -284,6 +343,8 @@ export default function Plumber09() {
         <Emergencies />
         <Pricing />
         <Board />
+        <Zones />
+        <Closed />
         <Ticket />
       </main>
       <Footer />

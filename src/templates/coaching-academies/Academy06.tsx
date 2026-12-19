@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Little Einsteins — "Kids Playful": primary colours, blobs, chunky rounded cards, bouncy floats. Fredoka + Nunito. */
 
@@ -166,6 +167,53 @@ function Admissions() {
   );
 }
 
+function Parents() {
+  const q = [
+    ["My shy daughter now sings at every family dinner. The teachers are magic.", "Shreya, mum of Anaya (4)", "#ff4f5e"],
+    ["The daily photo updates make my workday so much easier. I see him laughing every afternoon.", "Rajat, dad of Vihaan (3)", "#219ebc"],
+    ["Clean, safe and so much colour. She runs in every morning.", "Pooja, mum of Kiara (5)", "#ffb703"],
+  ];
+  return (
+    <section id="parents" className="bg-[#fffdf5] px-5 py-24 font-nunito md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-fredoka text-5xl font-semibold text-[#1d2b53]">Happy parents</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {q.map(([t, n, c], i) => (
+            <Reveal key={n} variant="scale" delay={i * 0.1} className="h-full">
+              <div className="h-full rounded-[2rem] border-4 bg-white p-7" style={{ borderColor: c }}>
+                <p className="text-lg text-[#1d2b53]">&ldquo;{t}&rdquo;</p>
+                <p className="mt-4 font-fredoka font-semibold" style={{ color: c }}>{n}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#eaf6fb] px-5 py-24 font-nunito md:px-8">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-fredoka text-5xl font-semibold text-[#1d2b53]">Parent questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What's the teacher-to-child ratio?", content: "One teacher and one helper for every 12 children in pre-nursery, and every 15 in nursery and KG." },
+              { title: "Are meals provided?", content: "Yes. A fresh, nut-free morning snack and lunch cooked in our kitchen, with a weekly menu shared on the parent app." },
+              { title: "How does settling-in work?", content: "The first week is gradual: one hour on day one, building to the full day, with a parent nearby for the first two days." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white"
+            buttonClassName="px-6 py-4 font-fredoka text-lg font-semibold text-[#1d2b53]"
+            panelClassName="px-6 pb-5 text-[#1d2b53]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1d2b53] px-5 py-10 font-nunito text-sm text-white/60 md:px-8">
@@ -187,6 +235,8 @@ export default function Academy06() {
         <Programmes />
         <Day />
         <Safety />
+        <Parents />
+        <Faq />
         <Admissions />
       </main>
       <Footer />

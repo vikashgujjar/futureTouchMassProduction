@@ -2,7 +2,7 @@ import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Tabs } from "@/components/ui/Disclosure";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Parallax, SplitWords } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
 
@@ -186,6 +186,32 @@ function Visit() {
   );
 }
 
+function FirstClass() {
+  const tips = [
+    ["Arrive 10 minutes early", "Time to settle, meet your teacher and mention any injuries."],
+    ["Eat light", "A small snack two hours before is plenty. Practice feels better on an easy stomach."],
+    ["Wear what moves", "Soft, close-fitting clothes. We practise barefoot."],
+    ["Bring nothing", "Mats, blocks, straps and bolsters are washed and ready for you."],
+  ];
+  return (
+    <section id="first-class" className="bg-[#e9e1d2] px-6 py-28">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-cormorant text-5xl text-[#2d2a22] italic">Your first class</h2>
+        <p className="mx-auto mt-4 max-w-xl text-center font-manrope text-[#2d2a22]/70">A few gentle notes, so you can simply arrive and breathe.</p>
+        <Stagger className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-[#2d2a22]/10 sm:grid-cols-2">
+          {tips.map(([t, d], i) => (
+            <StaggerItem key={t} className="bg-[#f2ece1] p-8 font-manrope">
+              <span className="font-cormorant text-3xl text-[#6b7046] italic">0{i + 1}</span>
+              <h3 className="mt-2 text-lg font-semibold text-[#2d2a22]">{t}</h3>
+              <p className="mt-2 text-[#2d2a22]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#f2ece1] px-6 py-14 text-center font-manrope text-xs tracking-[0.2em] text-[#2d2a22]/60 uppercase">
@@ -208,6 +234,7 @@ export default function Gym02() {
         <Schedule />
         <Quote />
         <Teachers />
+        <FirstClass />
         <Visit />
       </main>
       <Footer />

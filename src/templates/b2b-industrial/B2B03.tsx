@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float, Tilt } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* PackRight Packaging — "Packaging Kraft": kraft paper, ink stamps, dashed die-lines, rust accent. Bricolage Grotesque + Space Grotesk. */
 
@@ -189,6 +190,64 @@ function Samples() {
   );
 }
 
+function Moq() {
+  const r = [
+    ["Plain RSC boxes", "500 pcs", "5 days"],
+    ["1-colour printed", "1,000 pcs", "8 days"],
+    ["Full-colour mailer", "2,000 pcs", "12 days"],
+    ["Custom die-cut", "3,000 pcs", "15 days"],
+  ];
+  return (
+    <section id="moq" className="bg-[#f3ead9] px-5 py-24 font-space-grotesk md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-bricolage text-5xl font-extrabold text-[#1f1f1f]">Minimum orders &amp; lead times</h2>
+        <Reveal className="mt-10 overflow-x-auto">
+          <table className="w-full min-w-[480px] border-2 border-dashed border-[#1f1f1f] text-left">
+            <thead className="bg-[#1f1f1f] text-[#f3ead9]">
+              <tr>
+                {["Box type", "MOQ", "Lead time"].map((h) => (
+                  <th key={h} className="p-4 text-sm tracking-widest uppercase">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {r.map((row) => (
+                <tr key={row[0]} className="border-t-2 border-dashed border-[#1f1f1f]/30">
+                  {row.map((c, j) => (
+                    <td key={j} className={`p-4 ${j === 0 ? "font-bold" : ""}`}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#e8d9c0] px-5 py-24 font-space-grotesk md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-bricolage text-5xl font-extrabold text-[#1f1f1f]">Packing questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Can you print my logo?", content: "Yes, flexo printing in up to 4 colours, or digital full-colour for short runs. We send a dieline and proof before printing." },
+              { title: "Which board should I choose?", content: "3-ply for light e-commerce, 5-ply for heavier goods and export, 7-ply for machinery. Send product weight and we'll recommend." },
+              { title: "Is your board recyclable?", content: "All our corrugated board is fully recyclable and made with recycled kraft liners." },
+            ]}
+            itemClassName="mb-3 border-2 border-dashed border-[#1f1f1f] bg-[#f3ead9]"
+            buttonClassName="px-5 py-4 font-bold"
+            panelClassName="px-5 pb-5 text-[#1f1f1f]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1f1f1f] px-5 py-10 font-space-grotesk text-sm text-[#e8d9c0]/55 md:px-10">
@@ -210,6 +269,8 @@ export default function B2B03() {
         <Styles />
         <Grades />
         <Green />
+        <Moq />
+        <Faq />
         <Samples />
       </main>
       <Footer />

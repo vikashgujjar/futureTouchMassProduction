@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";

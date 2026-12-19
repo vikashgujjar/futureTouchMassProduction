@@ -167,6 +167,58 @@ function Apply() {
   );
 }
 
+function Week() {
+  const d = [
+    ["Mon", "Training plan lands in your app, built around your calendar."],
+    ["Wed", "Form-check videos reviewed with voice notes within 24 hours."],
+    ["Fri", "Nutrition check-in: photos, hunger and energy, not just calories."],
+    ["Sun", "Weekly call: what worked, what didn't, next week's plan."],
+  ];
+  return (
+    <section id="week" className="bg-white px-5 py-24 font-archivo">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-sm font-semibold tracking-widest text-[#d4502b] uppercase">Inside the coaching</p>
+        <h2 className="mt-3 text-5xl font-bold tracking-tight text-[#111]">
+          A week <span className="font-display font-normal italic">with me</span>
+        </h2>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-[#111]/10 md:grid-cols-4">
+          {d.map(([day, t], i) => (
+            <Reveal key={day} delay={i * 0.08} className="bg-[#f5f3ee] p-8">
+              <p className="font-display text-4xl text-[#d4502b] italic">{day}</p>
+              <p className="mt-4 text-[#111]/75">{t}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f5f3ee] px-5 py-24 font-archivo">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_1.5fr]">
+        <h2 className="text-5xl font-bold tracking-tight text-[#111]">
+          Honest <span className="font-display font-normal italic">answers</span>
+        </h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "Do I need a gym membership?", content: "No. Plans work with a full gym, a home setup or just bodyweight and a pair of dumbbells." },
+              { title: "How fast will I see results?", content: "Most clients notice energy and strength changes in 3–4 weeks and visible body changes by week 8. I won't promise numbers I can't see yet." },
+              { title: "Is there a minimum commitment?", content: "Three months. Real change takes that long, and it lets us build habits rather than a crash diet." },
+              { title: "Do you coach in person?", content: "Limited in-person slots in Bandra on weekday mornings. Everything else is online." },
+            ]}
+            itemClassName="border-b border-[#111]/15"
+            buttonClassName="py-5 text-lg font-semibold text-[#111]"
+            panelClassName="pb-5 text-[#111]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#111]/10 bg-[#f5f3ee] px-5 py-12 font-archivo text-sm text-[#111]/60">
@@ -189,6 +241,8 @@ export default function Gym09() {
         <About />
         <Stories />
         <Coaching />
+        <Week />
+        <Faq />
         <Apply />
       </main>
       <Footer />

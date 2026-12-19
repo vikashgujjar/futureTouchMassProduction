@@ -203,6 +203,55 @@ function Reserve() {
   );
 }
 
+function Spices() {
+  const s = [
+    ["Kashmiri chilli", "Colour and gentle warmth in our rogan josh."],
+    ["Green cardamom", "Hand-cracked for the biryani and kulfi."],
+    ["Saffron", "From Pampore, steeped overnight in warm milk."],
+    ["Black stone flower", "The secret earthiness in our Chettinad masala."],
+  ];
+  return (
+    <section id="spices" className="bg-[#0e2f33] px-5 py-24 font-mulish text-[#f7efe0] md:px-10">
+      <div className="mx-auto max-w-6xl text-center">
+        <p className="text-xs tracking-[0.35em] text-[#d6aa55] uppercase">The spice room</p>
+        <h2 className="mt-3 font-cormorant text-5xl text-[#f7efe0] md:text-6xl">Ground fresh every morning</h2>
+        <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d]) => (
+            <StaggerItem key={t} className="rounded-t-full border border-[#d6aa55]/50 px-6 pt-12 pb-8">
+              <h3 className="font-cormorant text-2xl text-[#d6aa55]">{t}</h3>
+              <p className="mt-3 text-sm text-[#f7efe0]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Events() {
+  const e = [
+    ["Private dining", "The Durbar room seats 24 under hand-painted ceilings, with a set royal feast."],
+    ["Weddings & sangeets", "Full-service catering for 50 to 800 guests, with live tandoor counters."],
+    ["Corporate lunches", "Thali boxes delivered warm across the city, 20 boxes minimum."],
+  ];
+  return (
+    <section id="events" className="bg-[#f7efe0] px-5 py-24 font-mulish md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs tracking-[0.35em] text-[#d6aa55] uppercase">Celebrate with us</p>
+        <h2 className="mt-3 font-cormorant text-5xl text-[#0e2f33] md:text-6xl">Feasts &amp; occasions</h2>
+        <div className="mt-12 divide-y divide-[#0e2f33]/15 border-y border-[#0e2f33]/15">
+          {e.map(([t, d], i) => (
+            <Reveal key={t} variant="left" delay={i * 0.08} className="grid gap-3 py-8 md:grid-cols-[1fr_2fr]">
+              <h3 className="font-cormorant text-3xl text-[#0e2f33]">{t}</h3>
+              <p className="self-center text-[#0e2f33]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#d6aa55]/30 bg-[#0a2427] px-5 py-12 text-center font-mulish text-xs tracking-[0.2em] text-[#f7efe0]/50 uppercase md:px-10">
@@ -222,6 +271,8 @@ export default function Restaurant02() {
         <Darbar />
         <MenuSection />
         <Thali />
+        <Spices />
+        <Events />
         <Reserve />
       </main>
       <Footer />

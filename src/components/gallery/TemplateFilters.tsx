@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import type { CategorySlug } from "@/types/template";
 import { cn } from "@/lib/utils";
 

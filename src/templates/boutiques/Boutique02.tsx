@@ -2,7 +2,7 @@ import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Tabs } from "@/components/ui/Disclosure";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { getPhotos } from "@/lib/images";
 
@@ -180,6 +180,83 @@ function Visit() {
   );
 }
 
+function Occasions() {
+  const o = [
+    ["Diwali", "Silk kurtas and gold-bordered sarees in deep jewel tones."],
+    ["Weddings", "Lehengas, sherwanis and coordinated family sets."],
+    ["Eid", "Pastel anarkalis and chikankari in soft mul cotton."],
+    ["Navratri", "Mirror-work chaniya cholis in nine festival colours."],
+  ];
+  return (
+    <section id="occasions" className="bg-[#fbf3e4] px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-cinzel text-4xl tracking-widest text-[#4a0e17]">Dress for the occasion</h2>
+        <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {o.map(([t, d]) => (
+            <StaggerItem key={t} className="border border-[#d4a64a] p-2">
+              <div className="h-full border border-[#d4a64a]/50 bg-white/50 p-6 text-center">
+                <h3 className="font-cinzel text-2xl tracking-wider text-[#4a0e17]">{t}</h3>
+                <div className="mx-auto my-4 h-px w-12 bg-[#d4a64a]" />
+                <p className="font-lora text-sm text-[#4a0e17]/75">{d}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Care() {
+  const c = [
+    ["Dry clean only", "For zari, zardozi and anything embroidered with metal thread."],
+    ["Fold in muslin", "Wrap silk in soft cotton, never plastic, so it can breathe."],
+    ["Refold every season", "Change the fold lines so the silk never cracks along a crease."],
+    ["Keep away from perfume", "Spray before you dress. Alcohol tarnishes zari over time."],
+  ];
+  return (
+    <section id="care" className="bg-[#4a0e17] px-5 py-24 text-[#fbf3e4]">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-cinzel text-4xl tracking-widest text-[#d4a64a]">Caring for heirlooms</h2>
+        <div className="mt-14 grid gap-x-12 gap-y-8 md:grid-cols-2">
+          {c.map(([t, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.08} className="flex gap-5">
+              <span className="font-cinzel text-3xl text-[#d4a64a]">{["I", "II", "III", "IV"][i]}</span>
+              <div>
+                <h3 className="font-cinzel text-xl tracking-wider">{t}</h3>
+                <p className="mt-2 font-lora text-[#fbf3e4]/75">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Words() {
+  const q = [
+    ["My mother's wedding saree was restored here and then matched with a new blouse. I wore it at my own sangeet.", "Priya, Lucknow"],
+    ["They styled our whole family for my brother's wedding, eleven of us, and every colour worked together.", "Aditya, Kanpur"],
+    ["The chikankari is the finest I've found outside of my nani's trunk.", "Farah, Delhi"],
+  ];
+  return (
+    <section id="words" className="bg-[#fbf3e4] px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-cinzel text-4xl tracking-widest text-[#4a0e17]">From our patrons</h2>
+        <div className="mt-14 grid gap-8 md:grid-cols-3">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} delay={i * 0.1} className="border-t-2 border-[#d4a64a] pt-6">
+              <p className="font-lora text-lg text-[#4a0e17] italic">&ldquo;{t}&rdquo;</p>
+              <p className="mt-4 font-cinzel text-sm tracking-widest text-[#4a0e17]/60">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Boutique02() {
   return (
     <div className="bg-[#fbf3e4]">
@@ -189,6 +266,9 @@ export default function Boutique02() {
         <Collections />
         <Heritage />
         <Edit />
+        <Occasions />
+        <Care />
+        <Words />
       </main>
       <footer>
         <Visit />

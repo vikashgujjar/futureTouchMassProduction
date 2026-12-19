@@ -172,6 +172,50 @@ function Fitting() {
   );
 }
 
+function Guide() {
+  const g = [
+    ["Shoulders", "The seam should sit where your shoulder ends, with no dimple below it."],
+    ["Sleeve", "Show a quarter to half an inch of shirt cuff when your arms hang."],
+    ["Jacket length", "Covers the seat of your trousers, ending around the knuckles."],
+    ["Trouser break", "A slight or no break for a clean line; more for a classic look."],
+  ];
+  return (
+    <section id="fit-guide" className="bg-[#f2efe9] px-5 py-24 font-inter-tight">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-gloock text-5xl text-[#1b1b1d]">How a suit should fit</h2>
+        <div className="mt-12 grid gap-8 md:grid-cols-4">
+          {g.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="border-t-2 border-[#c19a6b] pt-6">
+              <p className="font-gloock text-4xl text-[#c19a6b]">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 text-lg font-semibold text-[#1b1b1d]">{t}</h3>
+              <p className="mt-2 text-sm text-[#1b1b1d]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Clients() {
+  const q = [
+    ["Three suits in, and they still remember I stand with one shoulder lower. That's what tailoring means.", "Karthik, Bengaluru"],
+    ["My wedding bandhgala was finished in five weeks and fit perfectly at the last fitting.", "Nikhil, Mumbai"],
+  ];
+  return (
+    <section id="clients" className="bg-[#1b1b1d] px-5 py-24 font-inter-tight text-[#f2efe9]">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
+        {q.map(([t, n], i) => (
+          <Reveal key={n} variant="fade" delay={i * 0.12}>
+            <p className="font-gloock text-3xl leading-snug">&ldquo;{t}&rdquo;</p>
+            <p className="mt-6 text-sm tracking-widest text-[#c19a6b] uppercase">{n}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#c19a6b]/25 bg-[#141416] px-5 py-12 font-inter-tight text-sm text-[#f2efe9]/55">
@@ -194,6 +238,8 @@ export default function Boutique06() {
         <Suiting />
         <Mtm />
         <Fabrics />
+        <Guide />
+        <Clients />
         <Fitting />
       </main>
       <Footer />

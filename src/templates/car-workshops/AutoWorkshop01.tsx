@@ -229,6 +229,52 @@ function Book() {
   );
 }
 
+function Guarantee() {
+  const n = [
+    [12, " mo", "Warranty on every repair"],
+    [48, " hr", "Average turnaround"],
+    [9200, "+", "Cars serviced"],
+    [4.9, "★", "Google rating"],
+  ];
+  return (
+    <section id="guarantee" className="bg-[#ff6a13] px-5 py-20 font-barlow-condensed text-[#0f0f10]">
+      <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {n.map(([v, s, l]) => (
+          <Reveal key={l as string} className="border-t-4 border-[#0f0f10] pt-4">
+            <CountUp to={v as number} suffix={s as string} className="font-anton text-7xl uppercase" />
+            <p className="mt-1 text-xl font-semibold uppercase">{l as string}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const r = [
+    ["Clutch replaced, diagnosed a dodgy engine mount nobody else caught. Fair price, no upsell.", "Vikram — Polo GT"],
+    ["They sent videos of every worn part before touching anything. That's how you earn trust.", "Neha — Creta"],
+    ["Third car I've brought here. Wouldn't take it anywhere else in the city.", "Rahul — Thar"],
+  ];
+  return (
+    <section id="reviews" className="bg-[#161618] px-5 py-24 font-barlow-condensed text-[#f3f3f3]">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-anton text-6xl uppercase md:text-8xl">
+          Word on <span className="text-[#ff6a13]">the street</span>
+        </h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {r.map(([q, n], i) => (
+            <Reveal key={n} delay={i * 0.08} as="figure" className="border-l-4 border-[#ff6a13] bg-[#0f0f10] p-6">
+              <blockquote className="text-2xl leading-snug">“{q}”</blockquote>
+              <figcaption className="mt-5 text-lg tracking-widest text-[#ff6a13] uppercase">{n}</figcaption>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t-4 border-[#ff6a13] bg-[#0f0f10] px-5 pt-14 pb-8 font-barlow-condensed text-[#f3f3f3]/60">
@@ -259,6 +305,8 @@ export default function AutoWorkshop01() {
         <Services />
         <Workshop />
         <Pricing />
+        <Guarantee />
+        <Reviews />
         <Book />
       </main>
       <Footer />

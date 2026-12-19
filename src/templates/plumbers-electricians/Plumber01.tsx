@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* FlowRight Plumbing — "Emergency Bold": navy & safety yellow, call-first conversion layout. */
 
@@ -262,6 +263,33 @@ function CallBand() {
   );
 }
 
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24 font-archivo">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.5fr]">
+        <Reveal>
+          <p className="text-sm font-bold tracking-widest text-[#b38f00] uppercase">Straight answers</p>
+          <h2 className="mt-2 font-archivo-black text-4xl text-[#0d1b2e] uppercase md:text-5xl">Before you call</h2>
+          <p className="mt-4 max-w-sm text-[#0d1b2e]/70">Still unsure? Ring us. A real plumber picks up 24/7, not a call centre.</p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Accordion
+            items={[
+              { title: "How fast can you get here?", content: "Inside our core areas we average 42 minutes for emergencies. You get the plumber's name and a live ETA by SMS as soon as they're dispatched." },
+              { title: "Is there a call-out fee?", content: "₹349 inspection, waived if you go ahead with the repair. Night and Sunday emergencies add a flat ₹500, quoted before we set off." },
+              { title: "Do you guarantee your work?", content: "Every repair carries a 12-month labour guarantee. Parts carry the manufacturer's warranty, which we register for you." },
+              { title: "Can you deal with my building society?", content: "Yes. We send photos, a written report and an itemised invoice that most societies and insurers accept as-is." },
+            ]}
+            itemClassName="mb-3 border-2 border-[#0d1b2e] bg-[#f4f6f9]"
+            buttonClassName="px-5 py-4 font-archivo-black text-lg text-[#0d1b2e] uppercase"
+            panelClassName="px-5 pb-5 text-[#0d1b2e]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0d1b2e] px-5 pt-16 pb-8 font-archivo text-white/70">
@@ -309,6 +337,7 @@ export default function Plumber01() {
         <How />
         <Areas />
         <Reviews />
+        <Faq />
         <CallBand />
       </main>
       <Footer />

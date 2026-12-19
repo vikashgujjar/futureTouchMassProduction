@@ -3,8 +3,10 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
-import { Lightbox, type LightboxItem } from "./Lightbox";
+import { Lightbox } from "@/templates/widgets";
+import type { LightboxItem } from "./Lightbox";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Frame & Light — "Photo Portfolio": black box, ultra-condensed giant type, greyscale-to-colour grid with lightbox. Six Caps + Inter Tight. */
 
@@ -146,6 +148,52 @@ function Book() {
   );
 }
 
+function Rates() {
+  const r = [
+    ["Portrait", "₹18,000", "2 hrs · 1 location · 25 edited images"],
+    ["Brand day", "₹65,000", "Full day · team, product and space · 80 images"],
+    ["Editorial", "On request", "Concept, styling, crew and usage rights"],
+  ];
+  return (
+    <section id="rates" className="bg-[#0a0a0a] px-5 py-24 font-inter-tight text-[#f2f2f2] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-six-caps text-8xl leading-none text-[#f2f2f2] md:text-[10rem]">Rates</h2>
+        <div className="mt-8 border-t border-[#f2f2f2]/20">
+          {r.map(([t, p, d], i) => (
+            <Reveal key={t} variant="left" delay={i * 0.08} className="grid items-baseline gap-2 border-b border-[#f2f2f2]/20 py-6 md:grid-cols-[1fr_1fr_2fr]">
+              <h3 className="font-six-caps text-5xl">{t}</h3>
+              <p className="text-xl">{p}</p>
+              <p className="text-[#7a7a7a]">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f2f2f2] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-six-caps text-8xl leading-none text-[#0a0a0a] md:text-[10rem]">FAQ</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "When will I get my photos?", content: "A preview gallery within 48 hours, and final edited images within 10 working days." },
+              { title: "Do you travel?", content: "Yes, anywhere in India and abroad. Travel and stay are billed at cost." },
+              { title: "Who owns the images?", content: "You get a perpetual licence for the agreed use. Wider commercial or advertising use is quoted separately." },
+            ]}
+            itemClassName="border-b border-[#0a0a0a]/20"
+            buttonClassName="py-5 text-lg text-[#0a0a0a]"
+            panelClassName="pb-5 text-[#0a0a0a]/65"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0a0a0a] px-5 py-8 font-inter-tight text-xs text-[#7a7a7a] md:px-10">
@@ -166,6 +214,8 @@ export default function Professional05() {
         <Work />
         <Services />
         <Studio />
+        <Rates />
+        <Faq />
         <Book />
       </main>
       <Footer />

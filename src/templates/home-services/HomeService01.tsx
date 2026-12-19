@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
-import { CleanQuote } from "./CleanQuote";
+import { CleanQuote } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* SparkleClean — "Fresh Clean": aqua, white, bubbles, instant quote widget. Poppins. */
 
@@ -159,6 +160,82 @@ function Book() {
   );
 }
 
+function Checklist() {
+  const c = [
+    ["Kitchen", ["Degrease hob and chimney filter", "Inside microwave and fridge", "Cabinet fronts and tiles"]],
+    ["Bathrooms", ["Descale taps and showers", "Scrub grout and floor", "Disinfect toilet and basin"]],
+    ["Living & bedrooms", ["Dust fans, lights and ledges", "Vacuum sofa and mattress", "Mop and polish floors"]],
+  ] as const;
+  return (
+    <section id="checklist" className="bg-white px-5 py-24 font-poppins md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-poppins text-4xl font-bold text-[#03324a] md:text-5xl">What a deep clean covers</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {c.map(([room, items], i) => (
+            <Reveal key={room} variant="up" delay={i * 0.1} className="rounded-3xl bg-[#f2fbff] p-7">
+              <h3 className="text-xl font-bold text-[#03324a]">{room}</h3>
+              <ul className="mt-4 space-y-3">
+                {items.map((x) => (
+                  <li key={x} className="flex items-start gap-3 text-[#03324a]/75">
+                    <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-[#00b4d8] text-xs text-white">✓</span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const q = [
+    ["Two people, four hours, and our 3BHK looked brand new before Diwali.", "Pallavi · Whitefield"],
+    ["They moved every piece of furniture. Found my missing earring under the bed!", "Sameer · Indiranagar"],
+    ["Booked at 9, cleaners arrived by 11. Fair price, no add-on surprises.", "Leela · HSR Layout"],
+  ];
+  return (
+    <section id="reviews" className="bg-[#03324a] px-5 py-24 font-poppins text-white md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-poppins text-4xl font-bold md:text-5xl">Sparkling reviews</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} variant="scale" delay={i * 0.1} className="rounded-3xl bg-white/10 p-7 backdrop-blur">
+              <p className="text-[#ffb703]">★★★★★</p>
+              <p className="mt-3">&ldquo;{t}&rdquo;</p>
+              <p className="mt-4 text-sm text-white/60">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24 font-poppins md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-poppins text-4xl font-bold text-[#03324a] md:text-5xl">Questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do I need to provide cleaning supplies?", content: "No. Our team brings eco-friendly products, machines and microfibre cloths." },
+              { title: "Do I need to be home?", content: "Only to let the team in and do a walk-through at the end. Many customers leave a key with security." },
+              { title: "Are your cleaners verified?", content: "Every cleaner is police-verified, trained in-house for three weeks and insured." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-[#f2fbff]"
+            buttonClassName="px-6 py-5 font-semibold text-[#03324a]"
+            panelClassName="px-6 pb-5 text-[#03324a]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-white px-5 py-10 font-poppins text-sm text-[#03324a]/55 md:px-10">
@@ -179,6 +256,9 @@ export default function HomeService01() {
         <Hero />
         <Services />
         <Why />
+        <Checklist />
+        <Reviews />
+        <Faq />
         <Book />
       </main>
       <Footer />

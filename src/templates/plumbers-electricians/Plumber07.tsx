@@ -285,6 +285,32 @@ function Contact() {
   );
 }
 
+function Delivery() {
+  const phases = [
+    ["Design & BIM", "Clash-checked MEP models coordinated with the architect and structure."],
+    ["Prefabrication", "Pipe spools and risers built off-site under controlled conditions."],
+    ["Installation", "Sequenced crews with daily progress and QA logs on site."],
+    ["Testing & commissioning", "Hydro-tests, balancing and witnessed commissioning."],
+    ["O&M handover", "As-built drawings, manuals and a 12-month defects-liability team."],
+  ];
+  return (
+    <section id="delivery" className="bg-[#f2f4f6] px-5 py-24 font-manrope">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="max-w-lg text-4xl font-extrabold tracking-tight text-[#1e2833]">Our delivery model</h2>
+        <ol className="mt-12 grid gap-4 md:grid-cols-5">
+          {phases.map(([t, d], i) => (
+            <Reveal as="li" key={t} delay={i * 0.07} className="relative border-t-4 border-[#ff7a1a] bg-white p-5 shadow-sm">
+              <span className="text-xs font-bold tracking-widest text-[#ff7a1a]">PHASE {i + 1}</span>
+              <h3 className="mt-3 text-lg font-extrabold text-[#1e2833]">{t}</h3>
+              <p className="mt-2 text-sm text-[#1e2833]/65">{d}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#141b23] px-5 py-14 font-manrope text-sm text-white/55">
@@ -321,6 +347,7 @@ export default function Plumber07() {
         <Sectors />
         <Projects />
         <Safety />
+        <Delivery />
         <Contact />
       </main>
       <Footer />

@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
-import { Terminal } from "./Terminal";
+import { Terminal } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* CodeCraft Bootcamp — "Terminal Dev": near-black, phosphor green, syntax colours, a working shell. JetBrains Mono + Space Grotesk. */
 
@@ -165,6 +166,59 @@ function Apply() {
   );
 }
 
+function Stack() {
+  const s = [
+    ["frontend", "React, TypeScript, Tailwind, accessibility"],
+    ["backend", "Node.js, REST and GraphQL APIs, auth"],
+    ["data", "PostgreSQL, Redis, schema design"],
+    ["devops", "Git, Docker, CI/CD, cloud deploys"],
+    ["practice", "Code review, pair programming, system design"],
+  ];
+  return (
+    <section id="stack" className="bg-[#0b0f0c] px-5 py-24 font-jetbrains text-[#e6f4ea] md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-space-grotesk text-4xl font-bold text-[#e6f4ea] md:text-6xl">What you&apos;ll ship with</h2>
+        <Reveal className="mt-10 rounded-xl border border-[#39ff88]/25 bg-[#0f1511] p-6 text-sm md:text-base">
+          <p className="text-[#e6f4ea]/50">{"// stack.config.ts"}</p>
+          <p className="mt-2">
+            <span className="text-[#c4b5fd]">export const</span> stack = {"{"}
+          </p>
+          {s.map(([k, v]) => (
+            <p key={k} className="pl-6">
+              <span className="text-[#39ff88]">{k}</span>: <span className="text-[#fde68a]">&quot;{v}&quot;</span>,
+            </p>
+          ))}
+          <p>{"};"}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#0f1511] px-5 py-24 font-space-grotesk text-[#e6f4ea] md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-space-grotesk text-4xl font-bold md:text-6xl">
+          <span className="font-jetbrains text-[#39ff88]">$</span> man bootcamp
+        </h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do I need to know how to code?", content: "No, but you'll do a free two-week prep course before day one so everyone starts with the basics." },
+              { title: "Is it full-time?", content: "The day cohort runs Monday to Friday, 10 to 6, for 16 weeks. The evening cohort runs 24 weeks, part-time." },
+              { title: "What if I don't get a job?", content: "Career support continues until you're hired, with mock interviews, portfolio reviews and referrals." },
+            ]}
+            itemClassName="mb-3 rounded-lg border border-[#39ff88]/20 bg-[#0b0f0c]"
+            buttonClassName="px-5 py-4 font-jetbrains text-sm"
+            panelClassName="px-5 pb-5 text-[#e6f4ea]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#39ff88]/15 bg-[#0b0f0c] px-5 py-10 font-jetbrains text-xs text-[#e6f4ea]/45 md:px-10">
@@ -186,6 +240,8 @@ export default function Academy02() {
         <Curriculum />
         <Outcomes />
         <Mentors />
+        <Stack />
+        <Faq />
         <Apply />
       </main>
       <Footer />

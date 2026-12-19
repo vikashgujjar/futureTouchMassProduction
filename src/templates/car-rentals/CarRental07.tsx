@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp, Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* GreenMile EV Rentals — "EV Clean": white, electric green, range bars and charge stats. Urbanist. */
 
@@ -193,6 +194,55 @@ function ReserveSection() {
   );
 }
 
+function FirstEv() {
+  const t = [
+    ["Charge overnight", "Plug into any 15 A socket for a full charge by morning. Cable in the boot."],
+    ["Use fast chargers on trips", "20 to 80% in about 40 minutes. Our app shows chargers on your route."],
+    ["Drive in Eco mode", "Regenerative braking adds range every time you slow down."],
+    ["Return at 20% or more", "No need to bring it back full, just above 20%."],
+  ];
+  return (
+    <section id="first-ev" className="bg-white px-5 py-24 font-urbanist md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-urbanist text-5xl font-extrabold text-[#0c1f16]">First time in an EV?</h2>
+        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2">
+          {t.map(([h, d], i) => (
+            <StaggerItem key={h} className="flex gap-5 rounded-3xl bg-[#f3faf6] p-7">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#00c46a] text-xl font-extrabold text-[#0c1f16]">{i + 1}</span>
+              <div>
+                <h3 className="text-xl font-bold text-[#0c1f16]">{h}</h3>
+                <p className="mt-1 text-[#0c1f16]/70">{d}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f3faf6] px-5 py-24 font-urbanist md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-urbanist text-5xl font-extrabold text-[#0c1f16]">EV questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Who pays for charging?", content: "Charging at our hubs is free. Public fast charging is billed at cost through the app." },
+              { title: "How far can I go on one charge?", content: "Between 250 and 450 km depending on the car, the speed and how much you use the AC." },
+              { title: "Can I take it out of the city?", content: "Yes. Pune–Mumbai, Bengaluru–Mysuru and Delhi–Jaipur all have fast chargers every 50 km." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white"
+            buttonClassName="px-6 py-5 text-lg font-bold text-[#0c1f16]"
+            panelClassName="px-6 pb-5 text-[#0c1f16]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-white px-5 py-10 font-urbanist text-sm text-[#0c1f16]/55 md:px-10">
@@ -214,6 +264,8 @@ export default function CarRental07() {
         <Cars />
         <Charging />
         <Impact />
+        <FirstEv />
+        <Faq />
         <ReserveSection />
       </main>
       <Footer />

@@ -28,7 +28,10 @@ export function Photo({ photo, sizes = "100vw", priority, className, frameClassN
           alt={alt ?? photo.alt}
           fill
           sizes={sizes}
-          priority={priority}
+          // Next 16: `priority` is deprecated. Above-the-fold photos are preloaded from <head>
+          // and fetched ahead of other images; everything else stays lazy.
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
           quality={quality}
           className={cn("object-cover", className)}
         />

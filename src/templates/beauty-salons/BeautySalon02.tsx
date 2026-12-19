@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Bloom & Bare — "Soft Botanical": arches, sage & blush, a floating pill nav. */
 
@@ -267,6 +268,35 @@ function Book() {
   );
 }
 
+function BeforeVisit() {
+  return (
+    <section id="faq" className="bg-[#eef0e6] py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-[1fr_1.4fr]">
+        <Reveal>
+          <p className="font-dm-sans text-xs tracking-[0.3em] text-[#d79c8c] uppercase">Before your ritual</p>
+          <h2 className="mt-3 font-fraunces text-5xl font-light text-[#2f3a2c] md:text-6xl">
+            Gentle <span className="italic">answers</span>
+          </h2>
+          <p className="mt-6 max-w-sm font-dm-sans text-[#2f3a2c]/70">Everything we&apos;re usually asked before a first visit. Anything else, message us and a therapist will reply the same day.</p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Accordion
+            items={[
+              { title: "What should I do before a facial?", content: "Arrive with clean skin if you can, and skip retinoids and exfoliating acids for 48 hours. We'll cleanse again before we begin." },
+              { title: "Are your products vegan?", content: "Our house oils and masks are vegan and fragrance-light. Every ingredient list is on the treatment card, and we patch-test on request." },
+              { title: "Can I book a ritual while pregnant?", content: "Yes, from the second trimester. Tell us when you book and we'll switch to our pregnancy-safe ritual with side-lying support." },
+              { title: "What is your cancellation policy?", content: "Reschedule or cancel free up to 24 hours before. Later changes are charged at 50% so we can pay the therapist who kept the slot." },
+            ]}
+            itemClassName="border-b border-[#2f3a2c]/15"
+            buttonClassName="py-5 font-fraunces text-xl text-[#2f3a2c]"
+            panelClassName="pb-5 font-dm-sans text-[#2f3a2c]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#2f3a2c] px-6 pt-20 pb-10 text-[#eef0e6]">
@@ -330,6 +360,7 @@ export default function BeautySalon02() {
         <Story />
         <Gallery />
         <Words />
+        <BeforeVisit />
         <Book />
       </main>
       <Footer />

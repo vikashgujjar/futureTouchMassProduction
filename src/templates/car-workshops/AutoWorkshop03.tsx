@@ -5,7 +5,8 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { SplitWords } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
-import { BeforeAfter } from "./BeforeAfter";
+import { BeforeAfter } from "@/templates/widgets";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Shine Lab Detailing — "Gloss Detailing": mirror black, chrome-blue glow, Syncopate + Outfit. */
 
@@ -182,6 +183,60 @@ function Book() {
   );
 }
 
+function Compare() {
+  const rows = [
+    ["Gloss boost", "Wax", "Sealant", "Ceramic"],
+    ["Lasts", "4–6 weeks", "4–6 months", "2–5 years"],
+    ["Water beading", "Good", "Very good", "Extreme"],
+    ["Scratch resistance", "—", "Light", "9H hardness"],
+    ["From", "₹1,499", "₹4,999", "₹18,999"],
+  ];
+  return (
+    <section id="compare" className="bg-[#0b0d11] px-5 py-24 text-white">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-syncopate text-3xl font-bold uppercase">Wax vs sealant vs ceramic</h2>
+        <Reveal className="mt-10 overflow-x-auto rounded-2xl border border-[#5fb4ff]/25 bg-white/[0.03] backdrop-blur">
+          <table className="w-full min-w-[520px] font-outfit text-sm">
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r[0]} className={i === 0 ? "border-b border-[#5fb4ff]/25 text-xs tracking-widest text-[#5fb4ff] uppercase" : "border-b border-white/5 last:border-0"}>
+                  {r.map((c, j) => (
+                    <td key={j} className={`p-4 ${j === 0 ? "text-white/60" : ""} ${j === 3 && i > 0 ? "font-semibold text-[#5fb4ff]" : ""}`}>
+                      {c}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Aftercare() {
+  return (
+    <section id="aftercare" className="bg-[#050608] px-5 py-24 text-white">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-syncopate text-3xl font-bold uppercase">Aftercare</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "When can I wash my car after a ceramic coat?", content: "Wait 7 days for the coating to fully cure. After that, use a pH-neutral shampoo and the two-bucket method." },
+              { title: "Can I use an automatic car wash?", content: "Avoid brush washes; they cause swirls. Touchless washes are fine occasionally, but hand washing keeps the gloss longest." },
+              { title: "Do you offer maintenance washes?", content: "Yes. Our monthly maintenance wash with a ceramic top-up spray is ₹1,299 and keeps your warranty active." },
+            ]}
+            itemClassName="mb-3 rounded-xl border border-[#5fb4ff]/20 bg-white/[0.03] px-5"
+            buttonClassName="py-5 font-outfit text-lg"
+            panelClassName="pb-5 font-outfit text-white/65"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#050608] px-5 py-12 font-outfit text-sm text-white/45">
@@ -205,6 +260,8 @@ export default function AutoWorkshop03() {
         <Results />
         <Packages />
         <Process />
+        <Compare />
+        <Aftercare />
         <Book />
       </main>
       <Footer />

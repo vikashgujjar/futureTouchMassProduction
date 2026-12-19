@@ -162,6 +162,56 @@ function Book() {
   );
 }
 
+function Timeline() {
+  const t = [
+    ["6 months before", "First consultation, mood board and colour story."],
+    ["5 months", "Fabric approval and embroidery sampling."],
+    ["3 months", "First fitting on a toile, adjusted to your posture."],
+    ["6 weeks", "Second fitting with embroidery in place."],
+    ["2 weeks", "Final fitting, dupatta draping and accessories."],
+    ["Wedding week", "Steamed, packed and delivered, with a stylist on call."],
+  ];
+  return (
+    <section id="timeline" className="bg-[#fbf0ee] px-5 py-24">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-playfair text-5xl text-[#3b1f22] italic">Your bridal timeline</h2>
+        <ol className="relative mt-14 border-l border-[#b98a4b]/60 pl-8">
+          {t.map(([w, d], i) => (
+            <Reveal as="li" key={w} variant="left" delay={i * 0.07} className="relative pb-10 last:pb-0">
+              <span className="absolute top-1.5 -left-[37px] size-3 rounded-full border-2 border-[#b98a4b] bg-[#fbf0ee]" />
+              <p className="font-josefin text-sm tracking-[0.25em] text-[#b98a4b] uppercase">{w}</p>
+              <p className="mt-2 font-playfair text-xl text-[#3b1f22]">{d}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-playfair text-5xl text-[#3b1f22] italic">Bridal questions</h2>
+        <Reveal className="mt-12">
+          <Accordion
+            items={[
+              { title: "Can my family come to the appointment?", content: "Of course. Our private suite seats up to six, with chai and mithai while you try on." },
+              { title: "What's the price range?", content: "Bridal lehengas start at ₹1.2 lakh, and couture pieces are quoted after the design consultation." },
+              { title: "Do you do the groom's outfit too?", content: "Yes. We coordinate sherwanis and family outfits to the bride's colour story." },
+              { title: "Are alterations included?", content: "All three fittings and any alterations until the wedding day are included." },
+            ]}
+            itemClassName="border-b border-[#b98a4b]/40"
+            buttonClassName="py-5 font-playfair text-xl text-[#3b1f22]"
+            panelClassName="pb-5 font-josefin text-[#3b1f22]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#3b1f22] px-5 py-14 text-center font-josefin text-xs tracking-[0.25em] text-[#fbf0ee]/60 uppercase">
@@ -181,6 +231,8 @@ export default function Boutique04() {
         <Bridal />
         <Brides />
         <Journey />
+        <Timeline />
+        <Faq />
         <Book />
       </main>
       <Footer />

@@ -231,6 +231,29 @@ function Consult() {
   );
 }
 
+function Questions() {
+  return (
+    <section id="faq" className="bg-white py-24">
+      <div className="mx-auto max-w-3xl px-6">
+        <h2 className="mb-10 text-center font-tenor text-4xl text-[#18323f] md:text-5xl">Questions, answered</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "Do I need a consultation before treatment?", content: "Yes. Every first visit starts with a 20-minute skin assessment under magnification, so the plan suits your skin type and goals." },
+              { title: "How many sessions will I need?", content: "Most concerns improve visibly in 3–6 sessions spaced 3–4 weeks apart. We give you a written plan and review progress with photos." },
+              { title: "Is there downtime?", content: "Hydrating and LED treatments have none. Peels and microneedling can leave mild redness for 1–3 days; we schedule around your plans." },
+              { title: "Are treatments safe for darker skin tones?", content: "Yes. Our protocols and device settings are chosen for Indian skin, with extra care around pigmentation risk." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border border-[#b9d3e3] bg-[#eaf1f5]/60 px-6 backdrop-blur"
+            buttonClassName="py-5 font-tenor text-lg text-[#18323f]"
+            panelClassName="pb-5 font-hanken text-[#18323f]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-white px-6 py-14 font-hanken text-sm text-[#18323f]/70">
@@ -276,6 +299,7 @@ export default function BeautySalon07() {
         <Treatments />
         <Process />
         <Experts />
+        <Questions />
         <Consult />
       </main>
       <Footer />

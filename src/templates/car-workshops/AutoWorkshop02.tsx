@@ -192,6 +192,53 @@ function Appointment() {
   );
 }
 
+function Protocol() {
+  const s = [
+    ["Diagnose", "Factory-level scan, data logging and a road test with the technician."],
+    ["Specify", "A written work order with OEM part numbers and a fixed price."],
+    ["Execute", "Torque-spec'd work, photographed at every stage."],
+    ["Validate", "Second road test and a signed report before handover."],
+  ];
+  return (
+    <section id="protocol" className="bg-[#101113] px-6 py-28 text-[#eaeaea]">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-manrope text-xs tracking-[0.4em] text-[#d7262e] uppercase">Workshop protocol</p>
+        <h2 className="mt-4 font-michroma text-3xl tracking-wider uppercase md:text-4xl">Four checkpoints</h2>
+        <div className="mt-14 grid gap-px bg-[#eaeaea]/10 md:grid-cols-4">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="bg-[#101113] p-8">
+              <div className="h-0.5 w-10 bg-[#d7262e]" />
+              <p className="mt-6 font-michroma text-xs text-[#eaeaea]/40">0{i + 1}</p>
+              <h3 className="mt-2 font-michroma text-lg tracking-wider uppercase">{t}</h3>
+              <p className="mt-3 font-manrope text-sm text-[#eaeaea]/60">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Owners() {
+  return (
+    <section id="owners" className="bg-[#eaeaea] px-6 py-28 text-[#16171a]">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
+        {[
+          ["The only independent I trust with the 911. They found a coolant pipe the dealer missed twice.", "S. Malhotra", "Porsche 911 Carrera S"],
+          ["Brake job, alignment and a proper detail. Drove like it was new off the transporter.", "A. Rao", "BMW M340i"],
+        ].map(([q, n, c], i) => (
+          <Reveal key={n} delay={i * 0.1} as="figure" className="border-t-2 border-[#d7262e] pt-8">
+            <blockquote className="font-manrope text-2xl leading-snug font-light">“{q}”</blockquote>
+            <figcaption className="mt-6 font-michroma text-xs tracking-wider uppercase">
+              {n} <span className="text-[#16171a]/50">· {c}</span>
+            </figcaption>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#eaeaea]/10 bg-[#101113] px-6 py-12 font-manrope text-xs tracking-[0.2em] text-[#eaeaea]/50 uppercase">
@@ -216,6 +263,8 @@ export default function AutoWorkshop02() {
         <Marques />
         <Services />
         <Atelier />
+        <Protocol />
+        <Owners />
         <Appointment />
       </main>
       <Footer />

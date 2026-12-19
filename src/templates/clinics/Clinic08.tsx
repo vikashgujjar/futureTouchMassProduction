@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* OrthoMove Physio — "Movement": black, lime, diagonal motion, condensed caps, recovery timeline. Archivo + Barlow Condensed. */
 
@@ -174,6 +175,53 @@ function Book() {
   );
 }
 
+function Rates() {
+  const r = [
+    ["Assessment", "60 min", "₹1,200", "Movement screen, diagnosis and a written plan"],
+    ["Treatment session", "45 min", "₹900", "Manual therapy and guided rehab"],
+    ["Sports rehab pack", "10 sessions", "₹8,000", "Return-to-sport testing included"],
+  ];
+  return (
+    <section id="rates" className="bg-[#0e0e0e] px-5 py-24 font-archivo text-[#f4f4f4] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-barlow-condensed text-7xl font-bold text-[#f4f4f4] uppercase italic">Session rates</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {r.map(([t, d, p, s], i) => (
+            <Reveal key={t} variant="skew" delay={i * 0.08} className={`p-7 ${i === 2 ? "bg-[#c8f560] text-[#0e0e0e]" : "border border-white/15"}`}>
+              <p className="font-barlow-condensed text-lg font-bold tracking-widest uppercase opacity-70">{d}</p>
+              <h3 className="mt-2 font-barlow-condensed text-4xl font-bold uppercase italic">{t}</h3>
+              <p className="mt-4 font-barlow-condensed text-5xl font-bold">{p}</p>
+              <p className="mt-3 text-sm opacity-75">{s}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f4f4f4] px-5 py-24 font-archivo md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-barlow-condensed text-7xl font-bold text-[#0e0e0e] uppercase italic">Quick answers</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do I need a doctor's referral?", content: "No. Physiotherapists can assess you directly, and we'll refer you to a doctor if anything needs imaging or a specialist." },
+              { title: "What should I wear?", content: "Shorts and a T-shirt so we can see and work on the injured area. Bring trainers for rehab." },
+              { title: "How many sessions will I need?", content: "Most sprains and strains improve in 4 to 6 sessions. Post-surgical rehab usually takes longer; we'll give you a timeline at the assessment." },
+            ]}
+            itemClassName="border-b-2 border-[#0e0e0e]"
+            buttonClassName="py-5 font-barlow-condensed text-2xl font-bold uppercase italic"
+            panelClassName="pb-5 text-[#0e0e0e]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0e0e0e] px-5 py-10 font-archivo text-sm text-[#f4f4f4]/55 md:px-10">
@@ -196,6 +244,8 @@ export default function Clinic08() {
         <Injuries />
         <Method />
         <Results />
+        <Rates />
+        <Faq />
         <Book />
       </main>
       <Footer />

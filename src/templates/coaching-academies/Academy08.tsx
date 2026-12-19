@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
-import { PlacementQuiz } from "./PlacementQuiz";
+import { PlacementQuiz } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* LinguaPro Institute — "Global Language": crisp white, signal red, ink navy, CEFR level path. Red Hat Display + Fraunces. */
 
@@ -181,6 +182,30 @@ function Enrol() {
   );
 }
 
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f1f5fb] px-5 py-24 font-red-hat md:px-10">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-red-hat text-5xl font-black text-[#1d3557]">
+          Questions? <span className="font-fraunces font-normal text-[#e63946] italic">Réponses.</span>
+        </h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "How long does each CEFR level take?", content: "About 60 to 80 hours of classes per level, which is roughly three months at three classes a week." },
+              { title: "Are classes online or in person?", content: "Both. Every batch runs in our classroom and live online, so you can switch any week." },
+              { title: "Will I get a certificate?", content: "Yes, an institute certificate for each level, and we prepare you for the official international exams if you want one." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border-l-4 border-[#e63946] bg-white"
+            buttonClassName="px-6 py-5 font-bold text-[#1d3557]"
+            panelClassName="px-6 pb-5 text-[#1d3557]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1d3557] px-5 py-10 font-red-hat text-sm text-white/55 md:px-10">
@@ -203,6 +228,7 @@ export default function Academy08() {
         <Levels />
         <Placement />
         <Teachers />
+        <Faq />
         <Enrol />
       </main>
       <Footer />

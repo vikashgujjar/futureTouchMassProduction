@@ -232,6 +232,44 @@ function Book() {
   );
 }
 
+function NailClub() {
+  const plans = [
+    { n: "Mini", pr: "₹1,499", per: "/month", f: ["1 gel manicure", "Free cuticle care", "10% off nail art"], bg: "bg-[#ffe3d3]", fg: "text-[#1a1a1a]" },
+    { n: "Classic", pr: "₹2,699", per: "/month", f: ["2 gel sets (hands or feet)", "1 simple art upgrade", "Priority weekend slots"], bg: "bg-[#2747d8]", fg: "text-white" },
+    { n: "Icon", pr: "₹4,499", per: "/month", f: ["Unlimited refills", "Monthly custom art", "Bring-a-friend pass"], bg: "bg-[#ffd166]", fg: "text-[#1a1a1a]" },
+  ];
+  return (
+    <section id="club" className="bg-[#fff8f3] px-5 py-24 font-figtree">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="mb-12 font-syne text-5xl font-extrabold tracking-tight text-[#1a1a1a] md:text-7xl">Nail Club</h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          {plans.map((pl, i) => (
+            <Reveal key={pl.n} delay={i * 0.08} className={`${pl.bg} ${pl.fg} flex flex-col rounded-[2rem] p-8`}>
+              <h3 className="font-syne text-3xl font-extrabold">{pl.n}</h3>
+              <p className="mt-6 font-syne text-5xl font-extrabold">
+                {pl.pr}
+                <span className="font-figtree text-base font-normal opacity-70">{pl.per}</span>
+              </p>
+              <ul className="mt-6 flex-1 space-y-2">
+                {pl.f.map((x) => (
+                  <li key={x} className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-current" aria-hidden />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <a href="#book" className="mt-8 rounded-full border-2 border-current px-6 py-3 text-center font-bold transition hover:opacity-80">
+                Join {pl.n}
+              </a>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-[#1a1a1a]/60">Cancel anytime after 3 months. Unused sessions roll over once.</p>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="font-figtree">
@@ -270,6 +308,7 @@ export default function BeautySalon08() {
         <Shapes />
         <Gallery />
         <Hygiene />
+        <NailClub />
         <Book />
       </main>
       <Footer />

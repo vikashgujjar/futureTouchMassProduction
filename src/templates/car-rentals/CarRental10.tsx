@@ -193,6 +193,57 @@ function Book() {
   );
 }
 
+function Requirements() {
+  const r = [
+    ["Age 25+", "With a full licence held for at least 5 years."],
+    ["Briefing", "A 30-minute car handover and controls walkthrough."],
+    ["Deposit", "₹5 lakh hold on a credit card, released after return."],
+    ["Track-only cars", "Some models are driven only on circuit days, with an instructor."],
+  ];
+  return (
+    <section id="requirements" className="bg-[#0d0d0d] px-5 py-28 font-inter-tight text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-unbounded text-5xl font-black text-white uppercase italic md:text-7xl">
+          Before you <span className="text-[#e6ff00]">launch</span>
+        </h2>
+        <div className="mt-14 grid gap-4 md:grid-cols-4">
+          {r.map(([t, d], i) => (
+            <Reveal key={t} variant="skew" delay={i * 0.08} className="-skew-x-6 border-l-4 border-[#e6ff00] bg-[#050505] p-6">
+              <div className="skew-x-6">
+                <h3 className="font-unbounded text-xl font-black uppercase italic">{t}</h3>
+                <p className="mt-2 text-sm text-white/65">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Numbers() {
+  const s = [
+    { to: 12, suffix: "", label: "supercars in the garage" },
+    { to: 3, suffix: "", label: "racing circuits partnered" },
+    { to: 1900, suffix: "+", label: "drivers handed the keys" },
+    { to: 0, suffix: "", label: "speeding tickets we'll pay for" },
+  ];
+  return (
+    <section id="numbers" className="bg-[#e6ff00] px-5 py-20 font-inter-tight text-[#050505] md:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-4">
+        {s.map((x, i) => (
+          <Reveal key={x.label} variant="scale" delay={i * 0.08}>
+            <p className="font-unbounded text-3xl font-black italic sm:text-5xl md:text-6xl">
+              <CountUp to={x.to} suffix={x.suffix} />
+            </p>
+            <p className="mt-2 text-sm font-bold uppercase">{x.label}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#050505] px-5 py-10 font-inter-tight text-xs tracking-[0.2em] text-white/50 uppercase md:px-10">
@@ -215,6 +266,8 @@ export default function CarRental10() {
         <Garage />
         <Track />
         <Experiences />
+        <Requirements />
+        <Numbers />
         <Book />
       </main>
       <Footer />

@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Pit Stop Express — "Fast Service": yellow & black, checkered flags, italic Kanit, 30-minute promise. */
 
@@ -212,6 +213,56 @@ function Book() {
   );
 }
 
+function ThreeSteps() {
+  const s = [
+    ["Drive in", "No appointment needed. Pull into any lane, our crew greets you at the window."],
+    ["30 minutes", "Oil, filters, fluids and a 21-point check while you grab a chai."],
+    ["Drive out", "Digital report on WhatsApp, pay by UPI, and you're back on the road."],
+  ];
+  return (
+    <section id="steps" className="bg-[#111] px-5 py-24 font-kanit text-white">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="text-6xl font-black uppercase italic md:text-7xl">
+          In. Out. <span className="text-[#ffd400]">Done.</span>
+        </h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.1} className="-skew-x-6 border-4 border-[#ffd400] p-8">
+              <div className="skew-x-6">
+                <span className="text-7xl font-black text-[#ffd400] italic">{i + 1}</span>
+                <h3 className="mt-2 text-3xl font-black uppercase italic">{t}</h3>
+                <p className="mt-2 text-white/70">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#ffd400] px-5 py-24 font-kanit">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-6xl font-black text-[#111] uppercase italic md:text-7xl">Quick Qs</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What if it takes longer than 30 minutes?", content: "If a standard service runs past 30 minutes from when we start, your next oil change is free. Repairs found during the check are always quoted first." },
+              { title: "Which oil do you use?", content: "Manufacturer-approved grades for your exact model, from sealed containers opened in front of you." },
+              { title: "Does it affect my car's warranty?", content: "No. We use approved parts and fluids and stamp your service record, so your manufacturer warranty stays valid." },
+            ]}
+            itemClassName="mb-3 border-4 border-[#111] bg-white"
+            buttonClassName="px-5 py-4 text-xl font-black text-[#111] uppercase italic"
+            panelClassName="px-5 pb-5 text-[#111]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#111] font-kanit text-white/60">
@@ -235,6 +286,8 @@ export default function AutoWorkshop04() {
         <Menu />
         <Fast />
         <Locations />
+        <ThreeSteps />
+        <Faq />
         <Book />
       </main>
       <Footer />

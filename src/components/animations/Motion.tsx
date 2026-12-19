@@ -1,11 +1,21 @@
 "use client";
 
-import { motion, MotionConfig, useScroll, useTransform, useInView, animate } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { m as motion, LazyMotion, MotionConfig, useScroll, useTransform, useInView, animate } from "motion/react";
 
-/** Global motion settings: respects the user's reduced-motion preference. */
+const loadFeatures = () => import("./motion-features").then((mod) => mod.default);
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+/**
+ * Global motion settings: respects the user's reduced-motion preference.
+ * Animation features load in a separate chunk after hydration (`strict` makes any
+ * accidental full `motion.*` import fail loudly instead of re-bloating the bundle).
+ */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LazyMotion features={loadFeatures} strict>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
 }
 
 /**
@@ -40,7 +50,11 @@ export function ScrollZoom({ children, className, from = 1.15, to = 1 }: { child
   );
 }
 
-/** Word-by-word headline reveal (the wrapper is observed, words animate inside masks). */
+/**
+ * Word-by-word headline reveal: each word slides up inside a mask. Pure CSS (see the
+ * "Reveal system" in globals.css), so the headline paints with the HTML instead of
+ * waiting for JavaScript.
+ */
 export function SplitWords({
   text,
   className,
@@ -56,28 +70,16 @@ export function SplitWords({
 }) {
   const words = text.split(" ");
   return (
-    <motion.span
-      className={className}
-      aria-label={text}
-      role="text"
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
-    >
+    <span className={className} aria-label={text} role="text" data-rv-root="">
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
-          <motion.span
-            className={`inline-block ${wordClassName ?? ""}`}
-            variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <span className={`rv rv-word inline-block ${wordClassName ?? ""}`} style={{ "--rv-delay": `${delay + i * stagger}s` } as CSSProperties}>
             {w}
             {i < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
+          </span>
         </span>
       ))}
-    </motion.span>
+    </span>
   );
 }
 

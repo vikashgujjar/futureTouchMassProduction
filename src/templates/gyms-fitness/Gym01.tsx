@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { CountUp, ScrollZoom } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* IRONCLAD — "Brutal Strength": black & blood red, giant compressed Anton, tier stack. */
 
@@ -193,6 +194,59 @@ function Trial() {
   );
 }
 
+function Records() {
+  const r = [
+    ["Deadlift", "320", "kg", "Vikrant S. · 105 kg class"],
+    ["Squat", "275", "kg", "Vikrant S. · 105 kg class"],
+    ["Bench", "190", "kg", "Imran K. · 93 kg class"],
+    ["Women's deadlift", "190", "kg", "Tanvi M. · 63 kg class"],
+  ];
+  return (
+    <section id="records" className="bg-[#0a0a0a] px-5 py-24 font-inter-tight text-[#f5f5f5] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <p className="text-sm font-bold tracking-[0.3em] text-[#e10600] uppercase">Gym records</p>
+        <h2 className="mt-3 font-anton text-6xl uppercase md:text-8xl">The board</h2>
+        <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
+          {r.map(([lift, n, u, who], i) => (
+            <Reveal key={lift} variant="left" delay={i * 0.08} className="grid items-end gap-2 py-6 md:grid-cols-[1fr_auto_1fr]">
+              <h3 className="font-anton text-3xl uppercase md:text-4xl">{lift}</h3>
+              <p className="font-anton text-6xl text-[#e10600] md:text-7xl">
+                <CountUp to={Number(n)} />
+                <span className="ml-1 text-2xl text-[#f5f5f5]/60">{u}</span>
+              </p>
+              <p className="text-[#f5f5f5]/60 md:text-right">{who}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-[#f5f5f5]/50">Set on the gym&apos;s calibrated platforms, judged by two coaches. Updated every meet day.</p>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f5f5f5] px-5 py-24 font-inter-tight text-[#0a0a0a] md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_1.4fr]">
+        <h2 className="font-anton text-6xl uppercase md:text-8xl">No fluff answers</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "I've never lifted. Can I still join?", content: "Yes. Every new member gets three coached sessions on the squat, bench and deadlift before training alone. Strong is a skill, not a starting point." },
+              { title: "Do I need my own belt and shoes?", content: "No. We have belts, wrist wraps and chalk on the floor. Most members buy their own shoes after the first month." },
+              { title: "Can I pause my membership?", content: "Up to 60 days a year for travel, exams or injury, with no fee." },
+              { title: "Do you host meets?", content: "Four in-house meets a year, plus a team that travels to state and national federation events." },
+            ]}
+            itemClassName="border-b-2 border-[#0a0a0a]"
+            buttonClassName="py-5 font-anton text-2xl uppercase"
+            panelClassName="pb-5 text-[#0a0a0a]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0a0a0a] px-5 pt-12 pb-6 font-inter-tight text-[#f5f5f5]/60 md:px-8">
@@ -216,6 +270,8 @@ export default function Gym01() {
         <Training />
         <Floor />
         <Membership />
+        <Records />
+        <Faq />
         <Trial />
       </main>
       <Footer />

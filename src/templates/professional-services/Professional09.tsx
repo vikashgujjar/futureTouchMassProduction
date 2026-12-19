@@ -178,6 +178,38 @@ function Viewing() {
   );
 }
 
+function Market() {
+  const m = [
+    ["Worli", "₹62,000", "+8.4%"],
+    ["Bandra West", "₹58,500", "+6.1%"],
+    ["Juhu", "₹54,000", "+5.7%"],
+    ["Lower Parel", "₹47,200", "+9.2%"],
+  ];
+  return (
+    <section id="market" className="bg-[#f4efe6] px-5 py-28 font-manrope md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <p className="text-xs tracking-[0.4em] text-[#a88848] uppercase">Market note</p>
+        <h2 className="mt-4 font-bodoni text-5xl text-[#0f0e0c] md:text-6xl">Prime residential, this quarter</h2>
+        <div className="mt-12 border-t border-[#0f0e0c]">
+          <div className="grid grid-cols-3 py-3 text-xs tracking-[0.2em] text-[#0f0e0c]/50 uppercase">
+            <span>Micro-market</span>
+            <span className="text-right">Avg. per sq ft</span>
+            <span className="text-right">Year on year</span>
+          </div>
+          {m.map(([a, p, c], i) => (
+            <Reveal key={a} variant="fade" duration={1.1} delay={i * 0.12} className="grid grid-cols-3 border-t border-[#0f0e0c]/15 py-5">
+              <span className="font-bodoni text-2xl text-[#0f0e0c]">{a}</span>
+              <span className="self-center text-right text-[#0f0e0c]">{p}</span>
+              <span className="self-center text-right text-[#a88848]">{c}</span>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-xs text-[#0f0e0c]/50">Indicative carpet-area figures from our own transactions and listings. Not investment advice.</p>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f0e0c] px-5 py-10 font-manrope text-xs text-[#f4efe6]/45 md:px-10">
@@ -200,6 +232,7 @@ export default function Professional09() {
         <Interlude />
         <Advisory />
         <Partners />
+        <Market />
         <Viewing />
       </main>
       <Footer />

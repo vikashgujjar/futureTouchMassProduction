@@ -209,6 +209,35 @@ function Book() {
   );
 }
 
+function Testimonials() {
+  const t = [
+    { q: "The copper gloss they built for me photographs like liquid metal. Six weeks on, still no brass.", n: "Naina R.", s: "Copper melt" },
+    { q: "They talked me out of bleaching twice, then gave me the blonde I wanted on the third visit. Worth the wait.", n: "Kabir S.", s: "Lived-in blonde" },
+  ];
+  return (
+    <section id="testimonials" className="bg-[#0b0b0c] py-28 text-[#f2ece4]">
+      <div className="mx-auto grid max-w-[1400px] gap-16 px-6 md:grid-cols-[0.8fr_2fr] md:px-10">
+        <Reveal>
+          <h2 className="font-italiana text-5xl leading-tight md:text-7xl">Client notes</h2>
+          <p className="mt-6 font-inter-tight text-sm text-[#f2ece4]/60">
+            <span className="text-3xl text-[#d28a5c]">4.9</span> / 5 across 860 verified visits
+          </p>
+        </Reveal>
+        <div className="grid gap-10 md:grid-cols-2">
+          {t.map((x, i) => (
+            <Reveal key={x.n} delay={i * 0.12} as="figure" className="border-t border-[#d28a5c]/40 pt-8">
+              <blockquote className="font-italiana text-3xl leading-snug">“{x.q}”</blockquote>
+              <figcaption className="mt-6 font-inter-tight text-xs tracking-[0.3em] text-[#d28a5c] uppercase">
+                {x.n} — {x.s}
+              </figcaption>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0b0b0c] pt-20 text-[#f2ece4]">
@@ -251,6 +280,7 @@ export default function BeautySalon10() {
         <Signatures />
         <Shades />
         <Colourists />
+        <Testimonials />
         <Book />
       </main>
       <Footer />

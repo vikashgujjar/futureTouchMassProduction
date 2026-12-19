@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/animations/Reveal";
 import { Parallax } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Noor Couture — "Haute Editorial": a magazine-cover homepage, Bodoni masthead, cover lines. */
 
@@ -154,6 +155,59 @@ function Appointments() {
   );
 }
 
+function Contents() {
+  const c = [
+    ["p. 12", "The Sapphire Lehenga", "Hand-dyed raw silk with zardozi worked over 900 hours."],
+    ["p. 28", "Ivory, reconsidered", "Seven pieces for the bride who skips red."],
+    ["p. 41", "In the atelier", "Meet the master cutter who drafts every pattern by hand."],
+    ["p. 56", "The fitting diaries", "Three brides, three fittings, one perfect drape."],
+  ];
+  return (
+    <section id="contents" className="bg-[#141414] px-5 py-28 text-[#f6f2ea] md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <div>
+          <p className="font-jakarta text-xs tracking-[0.4em] text-[#d9c1a0] uppercase">In this issue</p>
+          <h2 className="mt-4 font-bodoni text-5xl italic md:text-7xl">Contents</h2>
+        </div>
+        <div className="divide-y divide-[#f6f2ea]/15 border-y border-[#f6f2ea]/15">
+          {c.map(([pg, t, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.08} className="grid grid-cols-[70px_1fr] gap-6 py-7">
+              <span className="font-jakarta text-sm text-[#d9c1a0]">{pg}</span>
+              <div>
+                <h3 className="font-bodoni text-3xl italic">{t}</h3>
+                <p className="mt-2 font-jakarta text-sm text-[#f6f2ea]/65">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f6f2ea] px-5 py-24 md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-center font-bodoni text-5xl text-[#141414] italic md:text-7xl">Couture questions</h2>
+        <Reveal className="mt-12">
+          <Accordion
+            items={[
+              { title: "How far ahead should I order?", content: "Bridal couture takes 12 to 16 weeks with three fittings. For festive wear, six weeks is usually enough." },
+              { title: "Can you design from my reference?", content: "Yes. Bring images, fabric swatches or a family heirloom, and our designer sketches a piece that is entirely yours." },
+              { title: "Do you ship abroad?", content: "We ship insured to the UK, US, UAE and Singapore, with a virtual final fitting by video." },
+              { title: "What does a consultation cost?", content: "The first 60-minute consultation is complimentary and adjusted against your order." },
+            ]}
+            itemClassName="border-b border-[#141414]/20"
+            buttonClassName="py-5 font-bodoni text-2xl text-[#141414] italic"
+            panelClassName="pb-5 font-jakarta text-[#141414]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#141414] px-5 pt-16 pb-8 font-jakarta text-xs tracking-[0.2em] text-[#f6f2ea]/55 uppercase md:px-10">
@@ -176,6 +230,8 @@ export default function Boutique01() {
         <Collection />
         <Atelier />
         <Lookbook />
+        <Contents />
+        <Faq />
         <Appointments />
       </main>
       <Footer />

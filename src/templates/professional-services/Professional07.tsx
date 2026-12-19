@@ -173,6 +173,44 @@ function Call() {
   );
 }
 
+function Fit() {
+  const yes = ["You run a business with 10 to 200 people", "You've hit a ceiling and know it's you, not the market", "You're ready to be challenged, every fortnight"];
+  const no = ["You want someone to tell you you're doing great", "You're looking for a quick hack or a script", "You won't make time for the work between sessions"];
+  return (
+    <section id="fit" className="bg-white px-5 py-24 font-figtree md:px-8">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-instrument-serif text-6xl text-[#1c1714]">
+          Is this <span className="text-[#e2582c] italic">for you?</span>
+        </h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <Reveal variant="left" className="rounded-3xl bg-[#f3ece2] p-8">
+            <h3 className="font-instrument-serif text-3xl text-[#1c1714]">It&apos;s a fit if…</h3>
+            <ul className="mt-5 space-y-3">
+              {yes.map((x) => (
+                <li key={x} className="flex gap-3 text-[#1c1714]/80">
+                  <span className="text-[#e2582c]">✓</span>
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal variant="right" delay={0.1} className="rounded-3xl border border-[#1c1714]/15 p-8">
+            <h3 className="font-instrument-serif text-3xl text-[#1c1714]">It&apos;s not, if…</h3>
+            <ul className="mt-5 space-y-3">
+              {no.map((x) => (
+                <li key={x} className="flex gap-3 text-[#1c1714]/60">
+                  <span>✕</span>
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1c1714] px-5 py-10 font-figtree text-sm text-[#f3ece2]/55 md:px-8">
@@ -195,6 +233,7 @@ export default function Professional07() {
         <Programmes />
         <Stories />
         <Media />
+        <Fit />
         <Call />
       </main>
       <Footer />

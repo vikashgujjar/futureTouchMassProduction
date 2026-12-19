@@ -200,6 +200,54 @@ function Enquire() {
   );
 }
 
+function Day() {
+  const d = [
+    ["9:00", "Car arrives at the bride's home, decorated with fresh flowers"],
+    ["11:30", "Baraat procession, with the chauffeur at walking pace"],
+    ["16:00", "Couple portraits with the car at your photographer's location"],
+    ["21:00", "The vidaai: a grand exit from the venue to your new home"],
+  ];
+  return (
+    <section id="day" className="bg-[#fbf6ee] px-5 py-24 font-lora md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-prata text-5xl text-[#2e1a1d]">Your wedding day, by car</h2>
+        <ol className="mt-14 space-y-8">
+          {d.map(([t, x], i) => (
+            <Reveal as="li" key={t} variant="fade" delay={i * 0.08} className="grid grid-cols-[90px_1fr] items-baseline gap-6 border-b border-[#7a1e33]/20 pb-6">
+              <span className="font-prata text-2xl text-[#7a1e33]">{t}</span>
+              <span className="text-lg text-[#2e1a1d]">{x}</span>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Couples() {
+  const q = [
+    ["The vintage convertible was the talk of the wedding. Our chauffeur even helped with my lehenga.", "Ishita & Varun"],
+    ["Flowers matched our mandap perfectly, and the car arrived 20 minutes early.", "Neha & Kabir"],
+  ];
+  return (
+    <section id="couples" className="bg-white px-5 py-24 font-lora md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="text-center font-prata text-5xl text-[#2e1a1d]">With love, from our couples</h2>
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} delay={i * 0.12} className="border border-[#7a1e33]/30 p-2">
+              <div className="border border-[#7a1e33]/20 p-8 text-center">
+                <p className="text-lg text-[#2e1a1d] italic">&ldquo;{t}&rdquo;</p>
+                <p className="mt-5 font-prata text-[#7a1e33]">{n}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#2e1a1d] px-5 py-12 text-center font-lora text-sm text-[#fbf6ee]/60 md:px-10">
@@ -218,6 +266,8 @@ export default function CarRental08() {
         <Hero />
         <Collection />
         <Packages />
+        <Day />
+        <Couples />
         <Questions />
         <Enquire />
       </main>

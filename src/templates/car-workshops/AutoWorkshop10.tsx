@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Gearhead Collective — "Garage Zine": photocopied concrete grey, red stamps, Archivo Black + JetBrains Mono. */
 
@@ -214,6 +215,59 @@ function Join() {
   );
 }
 
+function Membership() {
+  const t = [
+    ["Lurker", "Free", ["Meetup invites", "Monthly zine (PDF)"]],
+    ["Wrench", "₹499/mo", ["Bay time, 4 hrs/month", "Tool library access", "Printed zine"]],
+    ["Lifer", "₹4,999/yr", ["Unlimited bay time", "Lift & welder sessions", "Club jacket + stickers"]],
+  ] as const;
+  return (
+    <section id="membership" className="bg-[#151515] px-5 py-24 font-jetbrains text-[#d9d6d0]">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-archivo-black text-5xl uppercase">Pick your patch</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {t.map(([n, pr, f], i) => (
+            <Reveal key={n} delay={i * 0.08} className={`relative border-2 border-dashed border-[#d9d6d0]/40 p-6 ${i === 1 ? "rotate-1" : i === 2 ? "-rotate-1" : ""}`}>
+              <span className="absolute -top-3 right-4 rotate-6 bg-[#e0301e] px-2 py-0.5 font-archivo-black text-xs text-white uppercase">{["entry", "popular", "hardcore"][i]}</span>
+              <h3 className="font-archivo-black text-3xl uppercase">{n}</h3>
+              <p className="mt-2 text-xl text-[#f2e9a0]">{pr}</p>
+              <ul className="mt-5 space-y-2 text-sm">
+                {f.map((x) => (
+                  <li key={x}>→ {x}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#d9d6d0] px-5 py-24 font-jetbrains text-[#151515]">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-archivo-black text-5xl uppercase">
+          Q&amp;A <span className="text-[#e0301e]">(read before you show up)</span>
+        </h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do I need to know how to wrench?", content: "Nope. Half our members started by changing their own oil here. Someone's always around to help." },
+              { title: "Can I bring any vehicle?", content: "Bikes, cars, scooters, even lawnmowers. If it fits through the shutter and doesn't leak on the floor, it's welcome." },
+              { title: "Is it safe?", content: "Lift and welding sessions need a short safety induction first. Fire extinguishers and first aid are on the wall by the door." },
+            ]}
+            itemClassName="border-b-2 border-dashed border-[#151515]/40"
+            buttonClassName="py-5 text-left font-archivo-black text-lg uppercase"
+            panelClassName="pb-5 text-[#151515]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t-4 border-[#151515] bg-[#d9d6d0] px-5 py-10 font-jetbrains text-xs text-[#151515]">
@@ -241,6 +295,8 @@ export default function AutoWorkshop10() {
         <Issue />
         <Bays />
         <Meetups />
+        <Membership />
+        <Faq />
         <Join />
       </main>
       <Footer />

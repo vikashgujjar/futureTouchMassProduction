@@ -205,6 +205,62 @@ function Catering() {
   );
 }
 
+function Sauces() {
+  const s = [
+    ["Sweet heat", "Jaggery, tamarind and Kashmiri chilli", 2],
+    ["Smoke bomb", "Chipotle, cumin and burnt onion", 3],
+    ["Ghost town", "Bhut jolokia and charred lime", 5],
+    ["Mustard gold", "Kasundi and wildflower honey", 1],
+  ] as const;
+  return (
+    <section id="sauces" className="bg-[#fff4cc] px-5 py-24 font-rubik md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-anton text-6xl text-[#111111] uppercase md:text-8xl">Sauce wall</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d, heat], i) => (
+            <Reveal key={t} variant="scale" delay={i * 0.08} className="border-4 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111]">
+              <h3 className="font-anton text-3xl text-[#111111] uppercase">{t}</h3>
+              <p className="mt-2 text-sm text-[#111111]/70">{d}</p>
+              <p className="mt-4 flex gap-1" aria-label={`Heat ${heat} of 5`}>
+                {[0, 1, 2, 3, 4].map((n) => (
+                  <Flame key={n} className={`size-5 ${n < heat ? "fill-[#d7261e] text-[#d7261e]" : "text-[#111111]/20"}`} />
+                ))}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Challenge() {
+  return (
+    <section id="challenge" className="bg-[#111111] px-5 py-24 font-rubik text-white md:px-10">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+        <Reveal>
+          <p className="inline-block -rotate-2 bg-[#d7261e] px-3 py-1 font-anton text-xl uppercase">Are you brave?</p>
+          <h2 className="mt-4 font-anton text-6xl text-[#ffcb2f] uppercase md:text-8xl">The 2 kg platter</h2>
+          <p className="mt-4 max-w-lg text-white/75">Brisket, ribs, pulled pork, wings and fries. Finish it in 30 minutes and it&apos;s free, plus your photo on the wall of fame.</p>
+        </Reveal>
+        <Reveal variant="right" delay={0.1} className="grid grid-cols-2 gap-4 text-center">
+          {[
+            ["2 kg", "of meat"],
+            ["30", "minutes"],
+            ["₹2,499", "if you fail"],
+            ["17", "winners so far"],
+          ].map(([n, l]) => (
+            <div key={l} className="border-4 border-[#ffcb2f] p-5">
+              <p className="font-anton text-4xl text-[#ffcb2f]">{n}</p>
+              <p className="text-sm uppercase">{l}</p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#111111] px-5 py-10 font-rubik text-sm font-bold text-white/60 uppercase md:px-10">
@@ -227,6 +283,8 @@ export default function Restaurant09() {
         <Combos />
         <Pit />
         <TruckSection />
+        <Sauces />
+        <Challenge />
         <Catering />
       </main>
       <Footer />

@@ -2,7 +2,7 @@ import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
-import { CounterSeats } from "./CounterSeats";
+import { CounterSeats } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
 
 /* Kōji Ramen Bar — "Tokyo Night": black, neon red, vertical Japanese type, Six Caps + Space Grotesk. */
@@ -141,6 +141,70 @@ function Counter() {
   );
 }
 
+function Toppings() {
+  const t = [
+    ["Ajitama egg", "₹90"],
+    ["Chashu (2 slices)", "₹180"],
+    ["Menma bamboo", "₹70"],
+    ["Extra noodles", "₹110"],
+    ["Black garlic oil", "₹60"],
+    ["Nori sheets", "₹50"],
+  ];
+  return (
+    <section id="toppings" className="bg-[#0b0b0d] px-5 py-24 font-space-grotesk text-[#f2f2f2] md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="font-six-caps text-7xl tracking-wider uppercase md:text-8xl">
+          Add <span className="text-[#ff3b30]">more</span>
+        </h2>
+        <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
+          {t.map(([n, p], i) => (
+            <Reveal key={n} variant="left" delay={i * 0.05} className="flex items-baseline justify-between gap-4 border-b border-dashed border-white/15 py-4">
+              <span className="text-lg">{n}</span>
+              <span className="font-bold text-[#ff3b30]">{p}</span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Etiquette() {
+  const e = [
+    ["Slurp", "It cools the noodles and opens up the broth. Loud is polite here."],
+    ["Eat fast", "Ramen is best in the first five minutes before the noodles soften."],
+    ["Kaedama", "Finished your noodles but not the broth? Order a refill for ₹110."],
+    ["Drink the broth", "Twelve hours went into it. Leaving it is a small heartbreak."],
+  ];
+  return (
+    <section id="etiquette" className="relative isolate overflow-hidden bg-[#141418] px-5 py-24 font-space-grotesk text-[#f2f2f2] md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-six-caps text-7xl tracking-wider uppercase md:text-8xl">Counter rules</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-4">
+          {e.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="border border-[#ff3b30]/40 bg-[#121215] p-6">
+              <p className="text-xs tracking-[0.3em] text-[#ff3b30]">0{i + 1}</p>
+              <h3 className="mt-3 text-2xl font-bold uppercase">{t}</h3>
+              <p className="mt-2 text-sm text-[#f2f2f2]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Late() {
+  return (
+    <section id="late" className="bg-[#ff3b30] px-5 py-16 font-space-grotesk text-[#0b0b0d] md:px-10">
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <h2 className="font-six-caps text-7xl tracking-wider uppercase md:text-8xl">Open till 2 a.m.</h2>
+        <p className="max-w-md text-lg font-medium">Thursday to Saturday, the kitchen stays on for late-night bowls, highballs and a vinyl set at the counter.</p>
+      </Reveal>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#ff3b30]/40 bg-[#0b0b0d] px-5 py-10 font-space-grotesk text-xs tracking-[0.2em] text-[#f2f2f2]/50 uppercase md:px-10">
@@ -162,6 +226,9 @@ export default function Restaurant04() {
         <Ticker />
         <Bowls />
         <Broth />
+        <Toppings />
+        <Etiquette />
+        <Late />
         <Counter />
       </main>
       <Footer />

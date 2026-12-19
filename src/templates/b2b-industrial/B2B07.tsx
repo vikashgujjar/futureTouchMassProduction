@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Parallax } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* AgroPure Foods — "Agri Wholesale": fresh green, harvest yellow, wavy field lines, farm-to-pack chain. Young Serif + Rubik. */
 
@@ -179,6 +180,53 @@ function Enquiry() {
   );
 }
 
+function Quality() {
+  const q = [
+    ["Moisture tested", "Every lot checked below 12% before packing."],
+    ["Sortex cleaned", "Optical sorting removes stones, husk and discoloured grain."],
+    ["Pesticide screened", "Residue testing at an accredited third-party lab."],
+    ["Lot traceability", "Batch code links each bag to its farm cluster and harvest date."],
+  ];
+  return (
+    <section id="quality" className="bg-[#f6f8ee] px-5 py-24 font-rubik md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-young-serif text-5xl text-[#1d2a14]">Quality you can trace</h2>
+        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {q.map(([t, d]) => (
+            <StaggerItem key={t} className="rounded-[2rem] border-2 border-[#3f7d20]/30 bg-white p-7">
+              <span className="inline-block rounded-full bg-[#ffd166] px-3 py-1 text-xs font-semibold text-[#1d2a14]">Checked</span>
+              <h3 className="mt-4 font-young-serif text-xl text-[#1d2a14]">{t}</h3>
+              <p className="mt-2 text-sm text-[#1d2a14]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#3f7d20] px-5 py-24 font-rubik text-[#f6f8ee] md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-young-serif text-5xl">Buyer questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What's the minimum order?", content: "One tonne per product for domestic buyers, and one 20-ft container for export." },
+              { title: "Do you offer private labelling?", content: "Yes. We pack in your branded bags from 1 kg to 50 kg, with FSSAI labelling handled by us." },
+              { title: "Can I get a sample first?", content: "Free 1 kg samples of up to three products, couriered within two days." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-[#f6f8ee]/10"
+            buttonClassName="px-6 py-5 font-semibold"
+            panelClassName="px-6 pb-5 text-[#f6f8ee]/80"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1d2a14] px-5 py-10 font-rubik text-sm text-[#f6f8ee]/55 md:px-10">
@@ -200,6 +248,8 @@ export default function B2B07() {
         <Products />
         <Chain />
         <Calendar />
+        <Quality />
+        <Faq />
         <Enquiry />
       </main>
       <Footer />

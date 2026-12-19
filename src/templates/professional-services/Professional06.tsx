@@ -2,9 +2,9 @@ import { CalendarDays, FileText, ShieldCheck, Building, User, Calculator as Calc
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
-import { TaxCompare } from "./TaxCompare";
+import { TaxCompare } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
 
 /* Verma Tax Advisory — "CA Practice": calm blue, white, compliance calendar, regime calculator. Lora + Rubik. */
@@ -178,6 +178,59 @@ function Consult() {
   );
 }
 
+function Documents() {
+  const d = [
+    ["Salaried", ["Form 16 from each employer", "Bank interest certificates", "Rent receipts and landlord PAN", "Investment proofs (80C, 80D)"]],
+    ["Business & freelance", ["Bank statements for the year", "GST returns, if registered", "Invoices and major expense bills", "Loan and asset details"]],
+    ["Investors", ["Capital gains statements", "Dividend and interest records", "Property sale or purchase deeds", "Foreign asset details"]],
+  ] as const;
+  return (
+    <section id="documents" className="bg-white px-5 py-24 font-rubik md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-lora text-4xl font-semibold text-[#0b1a33] md:text-5xl">What to keep ready for filing</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {d.map(([t, items], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.1} className="rounded-2xl bg-[#f5f9ff] p-7 ring-1 ring-[#dbeafe]">
+              <h3 className="font-lora text-xl font-semibold text-[#1d4ed8]">{t}</h3>
+              <ul className="mt-4 space-y-3">
+                {items.map((x) => (
+                  <li key={x} className="flex gap-3 text-sm text-[#0b1a33]/75">
+                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f5f9ff] px-5 py-24 font-rubik md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-lora text-4xl font-semibold text-[#0b1a33] md:text-5xl">Tax questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What if I miss the filing deadline?", content: "You can still file a belated return, with a late fee and interest on any tax due. Filing on time keeps you able to carry forward losses." },
+              { title: "Can I switch tax regimes every year?", content: "Salaried individuals can choose each year when filing. Business owners have limited switches, so plan before deciding." },
+              { title: "How much do you charge for ITR filing?", content: "From ₹1,499 for salaried returns. Business and capital-gains returns are quoted after a quick review." },
+            ]}
+            itemClassName="mb-3 rounded-2xl bg-white ring-1 ring-[#dbeafe]"
+            buttonClassName="px-6 py-5 font-medium text-[#0b1a33]"
+            panelClassName="px-6 pb-5 text-[#0b1a33]/70"
+          />
+        </Reveal>
+        <p className="mt-6 text-center text-xs text-[#0b1a33]/50">General information only, not tax advice for your situation.</p>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0b1a33] px-5 pb-10 font-rubik text-sm text-white/50 md:px-10">
@@ -199,6 +252,8 @@ export default function Professional06() {
         <Calculator />
         <Calendar />
         <Services />
+        <Documents />
+        <Faq />
         <Consult />
       </main>
       <Footer />

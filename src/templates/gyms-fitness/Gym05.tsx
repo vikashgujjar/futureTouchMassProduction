@@ -160,6 +160,59 @@ function Signup() {
   );
 }
 
+function Rules() {
+  const r = [
+    "Respect the coach, respect your partner",
+    "Wraps on before you touch a bag",
+    "No ego in sparring, ever",
+    "Mouthguard in the ring, no exceptions",
+    "Wipe the gloves, wipe the mat",
+    "Leave it all in the gym",
+  ];
+  return (
+    <section id="rules" className="bg-[#121212] px-5 py-24 text-[#efe5d2]">
+      <div className="mx-auto max-w-6xl">
+        <p className="font-oswald text-sm tracking-[0.4em] text-[#c8102e] uppercase">House rules</p>
+        <h2 className="font-bebas text-8xl leading-none">Rules of the club</h2>
+        <ol className="mt-12 grid gap-x-12 md:grid-cols-2">
+          {r.map((x, i) => (
+            <Reveal as="li" key={x} variant="left" delay={i * 0.06} className="flex items-baseline gap-6 border-b border-[#efe5d2]/20 py-5">
+              <span className="font-bebas text-5xl text-[#c8102e]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-oswald text-xl uppercase">{x}</span>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Fees() {
+  const f = [
+    ["Day pass", "₹500", "One session, gloves provided"],
+    ["Monthly", "₹3,500", "Unlimited classes and open gym"],
+    ["Fight team", "₹6,000", "Sparring, pad work and corner on fight night"],
+  ];
+  return (
+    <section id="fees" className="bg-[#efe5d2] px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-bebas text-8xl leading-none text-[#121212]">
+          Ticket <span className="text-[#c8102e]">prices</span>
+        </h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {f.map(([n, p, d], i) => (
+            <Reveal key={n} variant="up" delay={i * 0.1} className="border-4 border-[#121212] bg-[#f7f0e2] p-8 text-center shadow-[8px_8px_0_#121212]">
+              <p className="font-oswald text-sm tracking-[0.3em] text-[#c8102e] uppercase">{n}</p>
+              <p className="mt-3 font-bebas text-7xl leading-none text-[#121212]">{p}</p>
+              <p className="mt-3 font-oswald text-[#121212]/70 uppercase">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#121212] px-5 py-10 text-center font-oswald text-sm tracking-widest text-[#efe5d2]/60 uppercase">
@@ -179,6 +232,8 @@ export default function Gym05() {
         <Card />
         <Classes />
         <Coaches />
+        <Rules />
+        <Fees />
         <Signup />
       </main>
       <Footer />

@@ -2,7 +2,7 @@ import { Mountain, Snowflake, Droplets, Wrench, Radio } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { ScrollZoom, CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
@@ -195,6 +195,58 @@ function Book() {
   );
 }
 
+function Routes() {
+  const r = [
+    ["R-01", "Spiti circuit", "1,050 km", "9 days", "Hard"],
+    ["R-02", "Zanskar valley", "820 km", "7 days", "Hard"],
+    ["R-03", "Western Ghats", "640 km", "5 days", "Moderate"],
+    ["R-04", "Rann of Kutch", "720 km", "4 days", "Easy"],
+  ];
+  return (
+    <section id="routes" className="bg-[#e9e4d4] px-5 py-24 font-rubik md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-teko text-7xl leading-none font-semibold text-[#1e1f16] uppercase md:text-8xl">Mapped routes</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {r.map(([code, t, km, d, lvl], i) => (
+            <Reveal key={code} variant="up" delay={i * 0.08} className="border-2 border-[#1e1f16] bg-[#f4f0e4] p-6">
+              <div className="flex items-start justify-between">
+                <span className="font-teko text-4xl text-[#4b5320]">{code}</span>
+                <span className="border border-[#1e1f16] px-2 py-0.5 text-xs font-bold tracking-widest uppercase">{lvl}</span>
+              </div>
+              <h3 className="font-teko text-4xl leading-none font-semibold text-[#1e1f16] uppercase">{t}</h3>
+              <p className="mt-3 text-sm text-[#1e1f16]/70">
+                {km} · {d} · GPX file and fuel-stop list included
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#1e1f16] px-5 py-24 font-rubik text-[#e9e4d4] md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-teko text-7xl leading-none font-semibold uppercase md:text-8xl">Field questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do I need off-road experience?", content: "Not for Easy or Moderate routes. For Hard routes we ask for a 2-hour 4x4 briefing at our yard before you set off." },
+              { title: "What recovery gear is in the car?", content: "Recovery straps, a shovel, a tyre inflator, a full-size spare and a satellite messenger for areas with no signal." },
+              { title: "What if I break down in the mountains?", content: "Our recovery partners cover Himachal, Ladakh and Uttarakhand. Response time is usually under six hours." },
+            ]}
+            itemClassName="border-b-2 border-[#e9e4d4]/20"
+            buttonClassName="py-5 font-teko text-3xl uppercase"
+            panelClassName="pb-5 text-[#e9e4d4]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t-4 border-[#4b5320] bg-[#1e1f16] px-5 py-10 font-rubik text-sm text-[#e9e4d4]/55 md:px-10">
@@ -216,6 +268,8 @@ export default function CarRental06() {
         <Rigs />
         <Terrain />
         <Prep />
+        <Routes />
+        <Faq />
         <Book />
       </main>
       <Footer />

@@ -198,6 +198,53 @@ function Appointment() {
   );
 }
 
+function Visit() {
+  const s = [
+    ["Book or walk in", "Same-day slots open at 8 a.m. Walk-ins are welcome all day."],
+    ["Quick check-in", "Show your appointment SMS. First visits take two minutes of forms."],
+    ["See your doctor", "Unhurried 15-minute consults, never back-to-back rushes."],
+    ["Follow-up on WhatsApp", "Prescription, reports and a check-in message the next day."],
+  ];
+  return (
+    <section id="your-visit" className="bg-white px-5 py-24 font-nunito md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-fraunces text-5xl font-semibold text-[#0f3d3a]">Your visit, step by step</h2>
+        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d], i) => (
+            <StaggerItem key={t} className="rounded-[2rem] bg-[#f3fbfa] p-7">
+              <span className="grid size-11 place-items-center rounded-full bg-[#ff7a59] font-fraunces text-lg font-semibold text-white">{i + 1}</span>
+              <h3 className="mt-5 text-lg font-bold text-[#0f3d3a]">{t}</h3>
+              <p className="mt-2 text-sm text-[#0f3d3a]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f3fbfa] px-5 py-24 font-nunito md:px-8">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-fraunces text-5xl font-semibold text-[#0f3d3a]">Common questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do you accept health insurance?", content: "We're empanelled with most major insurers for cashless OPD where your policy covers it. Bring your card and we'll check at the desk." },
+              { title: "Can I get my blood test done here?", content: "Yes. Our in-house collection centre opens at 7:30 a.m., and most reports arrive on WhatsApp the same evening." },
+              { title: "Do you do home visits?", content: "For elderly and bedridden patients within 5 km, on weekday afternoons. Call the front desk to arrange." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white"
+            buttonClassName="px-6 py-5 text-lg font-bold text-[#0f3d3a]"
+            panelClassName="px-6 pb-5 text-[#0f3d3a]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f3d3a] px-5 py-10 font-nunito text-sm text-white/60 md:px-8">
@@ -219,6 +266,8 @@ export default function Clinic01() {
         <Services />
         <Doctors />
         <Timings />
+        <Visit />
+        <Faq />
         <Appointment />
       </main>
       <Footer />

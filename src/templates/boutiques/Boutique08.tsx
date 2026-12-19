@@ -165,6 +165,59 @@ function Visit() {
   );
 }
 
+function Sizes() {
+  const s = [
+    ["0–6 m", "Up to 67 cm", "#ffd6e0"],
+    ["6–12 m", "67–76 cm", "#cdeefe"],
+    ["1–2 y", "76–92 cm", "#fff1b8"],
+    ["3–4 y", "92–104 cm", "#ffd6e0"],
+    ["5–6 y", "104–116 cm", "#cdeefe"],
+    ["7–8 y", "116–128 cm", "#fff1b8"],
+  ];
+  return (
+    <section id="sizes" className="bg-white px-5 py-24 font-nunito">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-fredoka text-5xl font-semibold text-[#33334d]">Find their size</h2>
+        <p className="mx-auto mt-4 max-w-lg text-center text-[#33334d]/70">Go by height, not age. Between sizes? Size up, they grow fast!</p>
+        <Stagger className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+          {s.map(([a, h, c]) => (
+            <StaggerItem key={a} className="text-center">
+              <div className="rounded-3xl p-6" style={{ background: c }}>
+                <p className="font-fredoka text-3xl font-semibold text-[#33334d]">{a}</p>
+                <p className="mt-2 text-sm font-bold text-[#33334d]/70">{h}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Parents() {
+  const q = [
+    ["The organic cotton rompers survived 50 washes and still look new. My daughter refuses to wear anything else.", "Sneha, mum of 2"],
+    ["Their gift box arrived wrapped like a present from a fairy tale. The new parents loved it.", "Arjun, uncle"],
+    ["Snap buttons that actually line up at 3 a.m. Thank you!", "Kavya, new mum"],
+  ];
+  return (
+    <section id="parents" className="bg-[#fff4ea] px-5 py-24 font-nunito">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-fredoka text-5xl font-semibold text-[#33334d]">Happy parents</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} variant="scale" delay={i * 0.1} className="rounded-[2rem] border-4 border-[#33334d] bg-white p-7 shadow-[6px_6px_0_#7fc8f8]">
+              <p className="text-2xl">★★★★★</p>
+              <p className="mt-3 text-[#33334d]">&ldquo;{t}&rdquo;</p>
+              <p className="mt-4 font-fredoka font-semibold text-[#33334d]/70">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#33334d] px-5 py-12 text-center font-nunito text-sm text-white/70">
@@ -184,6 +237,8 @@ export default function Boutique08() {
         <Ages />
         <Pledge />
         <Gifts />
+        <Sizes />
+        <Parents />
         <Visit />
       </main>
       <Footer />

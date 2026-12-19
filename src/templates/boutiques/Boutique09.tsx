@@ -3,6 +3,7 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/animations/Reveal";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Atelier Rue — "Parisian Minimal": white space, navy hairlines, asymmetric lookbook, Italiana + Montserrat. */
 
@@ -150,6 +151,54 @@ function Contact() {
   );
 }
 
+function Saisons() {
+  const s = [
+    ["Printemps", "Mars", "Trench coats, striped marinières and soft cotton shirts."],
+    ["Été", "Juin", "Linen dresses, wide trousers and woven espadrilles."],
+    ["Automne", "Septembre", "Camel wool, cashmere knits and the perfect blazer."],
+    ["Hiver", "Décembre", "Double-faced coats, merino rollnecks and black tailoring."],
+  ];
+  return (
+    <section id="saisons" className="border-t border-[#1c2b4a] bg-white px-5 py-24 font-montserrat md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-italiana text-6xl text-[#111]">Les saisons</h2>
+        <p className="mt-3 max-w-md text-sm text-[#111]/60">Four small collections a year, released on the first of the month.</p>
+        <div className="mt-14 grid border-t border-[#1c2b4a] md:grid-cols-4">
+          {s.map(([n, m, d], i) => (
+            <Reveal key={n} variant="fade" delay={i * 0.1} className="border-b border-[#1c2b4a] py-8 md:border-r md:border-b-0 md:px-6 md:last:border-r-0">
+              <p className="text-[10px] tracking-[0.4em] text-[#1c2b4a] uppercase">{m}</p>
+              <h3 className="mt-3 font-italiana text-4xl text-[#111]">{n}</h3>
+              <p className="mt-3 text-sm text-[#111]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f5f6f9] px-5 py-24 font-montserrat md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-italiana text-6xl text-[#111]">Questions</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "Do you ship across India?", content: "Yes, free shipping over ₹5,000, delivered in 3–5 working days in a reusable garment bag." },
+              { title: "How do your sizes run?", content: "French sizing, true to size. Each product page lists flat measurements in centimetres." },
+              { title: "Can I book a private styling?", content: "Our boutique offers one-hour private sessions on weekday mornings, free with any purchase." },
+            ]}
+            itemClassName="border-b border-[#1c2b4a]/30"
+            buttonClassName="py-5 text-sm tracking-[0.15em] text-[#1c2b4a] uppercase"
+            panelClassName="pb-5 text-sm text-[#111]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-white px-5 pb-10 md:px-10">
@@ -171,6 +220,8 @@ export default function Boutique09() {
         <Lookbook />
         <Essentials />
         <Maison />
+        <Saisons />
+        <Faq />
         <Contact />
       </main>
       <Footer />

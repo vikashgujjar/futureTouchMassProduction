@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { ScrollZoom } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* DriveLux — "Luxury Showroom": black stage, silver type, spotlight cones over the fleet, Syncopate + Manrope. */
 
@@ -182,6 +183,53 @@ function Reserve() {
   );
 }
 
+function Included() {
+  const i = [
+    ["Doorstep delivery", "Delivered detailed and fuelled to your home, hotel or airport gate."],
+    ["Comprehensive cover", "Zero-depreciation insurance with a ₹25,000 maximum liability."],
+    ["24/7 concierge", "One number for route plans, restaurant bookings and roadside help."],
+    ["Unlimited kilometres", "On every rental of three days or more within the state."],
+  ];
+  return (
+    <section id="included" className="bg-[#0e0e0f] px-5 py-24 font-manrope md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-syncopate text-3xl font-bold tracking-[0.15em] text-[#f5f5f5] uppercase md:text-5xl">Always included</h2>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-[#c9ccd1]/15 sm:grid-cols-2 lg:grid-cols-4">
+          {i.map(([t, d], n) => (
+            <Reveal key={t} variant="fade" delay={n * 0.08} className="bg-[#060606] p-8">
+              <p className="font-syncopate text-xs tracking-[0.3em] text-[#8d9096]">0{n + 1}</p>
+              <h3 className="mt-4 bg-gradient-to-r from-[#f5f5f5] to-[#8d9096] bg-clip-text text-xl font-semibold text-transparent">{t}</h3>
+              <p className="mt-3 text-sm text-[#c9ccd1]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#060606] px-5 py-24 font-manrope md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-syncopate text-3xl font-bold tracking-[0.15em] text-[#f5f5f5] uppercase md:text-5xl">Questions</h2>
+        <Reveal className="mt-12">
+          <Accordion
+            items={[
+              { title: "What do I need to rent?", content: "A valid driving licence held for at least three years, a government ID and a credit card for the security deposit. Minimum age is 25." },
+              { title: "How much is the security deposit?", content: "From ₹1 lakh to ₹3 lakh depending on the car, held on your card and released within 48 hours of return." },
+              { title: "Can I add a second driver?", content: "Yes, free of charge, as long as they meet the same licence and age requirements." },
+            ]}
+            itemClassName="border-b border-[#c9ccd1]/20"
+            buttonClassName="py-5 text-lg text-[#f5f5f5]"
+            panelClassName="pb-5 text-[#c9ccd1]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#c9ccd1]/15 bg-[#060606] px-5 py-10 font-manrope text-[11px] tracking-[0.3em] text-[#c9ccd1]/50 uppercase md:px-10">
@@ -203,6 +251,8 @@ export default function CarRental01() {
         <Fleet />
         <Experience />
         <Membership />
+        <Included />
+        <Faq />
         <Reserve />
       </main>
       <Footer />

@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* BuildRight Renovations — "Construction Bold": charcoal, caution yellow, hazard stripes, project timeline. Oswald + Work Sans. */
 
@@ -185,6 +186,51 @@ function Estimate() {
   );
 }
 
+function Numbers() {
+  const s = [
+    { to: 640, suffix: "+", label: "homes renovated" },
+    { to: 92, suffix: "%", label: "projects handed over on time" },
+    { to: 10, suffix: " yr", label: "waterproofing warranty" },
+    { to: 0, suffix: "", label: "hidden charges" },
+  ];
+  return (
+    <section id="numbers" className="bg-[#ffc400] px-5 py-20 font-work-sans text-[#1c1c1c] md:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-4">
+        {s.map((x, i) => (
+          <Reveal key={x.label} variant="up" delay={i * 0.08} className="border-l-4 border-[#1c1c1c] pl-4">
+            <p className="font-oswald text-5xl font-bold md:text-6xl">
+              <CountUp to={x.to} suffix={x.suffix} />
+            </p>
+            <p className="mt-1 text-sm font-semibold uppercase">{x.label}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f5f5f5] px-5 py-24 font-work-sans md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-oswald text-5xl font-bold text-[#1c1c1c] uppercase md:text-7xl">Site questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Can we live at home during the renovation?", content: "For single-room jobs, yes. For full-home work we phase rooms or recommend 4 to 6 weeks away during demolition." },
+              { title: "Who handles society permissions?", content: "We do: the NOC application, work-hour rules and debris removal permits." },
+              { title: "How are payments structured?", content: "Milestone-based: 10% booking, then payments tied to demolition, civil, finishing and handover." },
+            ]}
+            itemClassName="mb-3 border-l-8 border-[#ffc400] bg-white"
+            buttonClassName="px-5 py-4 font-oswald text-xl font-bold uppercase"
+            panelClassName="px-5 pb-5 text-[#1c1c1c]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#111] px-5 py-10 font-work-sans text-sm text-[#f5f5f5]/55 md:px-10">
@@ -207,6 +253,8 @@ export default function HomeService06() {
         <Services />
         <Timeline />
         <Projects />
+        <Numbers />
+        <Faq />
         <Estimate />
       </main>
       <Footer />

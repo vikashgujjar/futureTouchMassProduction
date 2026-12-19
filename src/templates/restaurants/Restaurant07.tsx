@@ -168,6 +168,56 @@ function Reservations() {
   );
 }
 
+function Producers() {
+  const p = [
+    ["Saffron", "Pampore, Kashmir", "Picked by hand in a three-week autumn window."],
+    ["Heirloom rice", "Wayanad, Kerala", "Gandhakasala, grown by a farming co-operative."],
+    ["Goat cheese", "Kodaikanal hills", "From a two-person dairy, aged for six weeks."],
+    ["Sea salt", "Marakkanam", "Raked from pans on the Coromandel coast."],
+  ];
+  return (
+    <section id="producers" className="bg-[#faf8f4] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <p className="text-center text-xs tracking-[0.35em] text-[#b0852c] uppercase">Our producers</p>
+        <h2 className="mt-3 text-center font-instrument-serif text-5xl text-[#151412]">Where each course begins</h2>
+        <div className="mt-14 border-t border-[#151412]/15">
+          {p.map(([t, l, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.08} className="grid gap-2 border-b border-[#151412]/15 py-6 md:grid-cols-[1fr_1fr_2fr]">
+              <h3 className="font-instrument-serif text-2xl text-[#151412]">{t}</h3>
+              <p className="text-sm text-[#b0852c]">{l}</p>
+              <p className="text-sm text-[#151412]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Notes() {
+  const n = [
+    ["Duration", "About 2 hours 30 minutes"],
+    ["Dietary needs", "Vegetarian menu always available; tell us of allergies when booking"],
+    ["Dress", "Smart casual"],
+    ["Children", "Guests aged 12 and over"],
+  ];
+  return (
+    <section id="notes" className="bg-[#151412] px-5 py-24 font-inter-tight text-[#faf8f4] md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="text-center font-instrument-serif text-5xl">Before you dine</h2>
+        <dl className="mt-14 grid gap-x-12 gap-y-8 md:grid-cols-2">
+          {n.map(([k, v], i) => (
+            <Reveal key={k} delay={i * 0.08} className="border-t border-[#b0852c]/40 pt-5">
+              <dt className="text-xs tracking-[0.3em] text-[#b0852c] uppercase">{k}</dt>
+              <dd className="mt-2 font-instrument-serif text-xl">{v}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#faf8f4] px-5 py-12 text-center font-inter-tight text-[11px] tracking-[0.3em] text-[#151412]/50 uppercase md:px-10">
@@ -186,6 +236,8 @@ export default function Restaurant07() {
         <Menu />
         <Kitchen />
         <Pairing />
+        <Producers />
+        <Notes />
         <Reservations />
       </main>
       <Footer />

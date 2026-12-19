@@ -174,6 +174,58 @@ function Join() {
   );
 }
 
+function Ladder() {
+  const l = [
+    ["1", "Arnav K.", "2108", "+42"],
+    ["2", "Meera S.", "2051", "+18"],
+    ["3", "Kabir J.", "1987", "+55"],
+    ["4", "Tara N.", "1940", "−6"],
+    ["5", "Ishaan P.", "1902", "+21"],
+  ];
+  return (
+    <section id="ladder" className="bg-[#0d0d0d] px-5 py-24 font-plex-mono text-[#f4f4f1] md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-gloock text-5xl text-[#f4f4f1] md:text-6xl">Club ladder</h2>
+        <p className="mt-2 text-sm text-[#f4f4f1]/50">Internal rating, updated after every Saturday rapid.</p>
+        <div className="mt-10 border-y-4 border-double border-[#f4f4f1]">
+          {l.map(([r, n, e, c], i) => (
+            <Reveal key={n} variant="fade" delay={i * 0.06} className="grid grid-cols-[40px_1fr_auto_60px] items-center gap-4 border-b border-[#f4f4f1]/10 py-4 last:border-0">
+              <span className="text-[#9c8b6e]">{r}.</span>
+              <span className="font-gloock text-xl">{n}</span>
+              <span>{e}</span>
+              <span className={`text-right text-sm ${c.startsWith("+") ? "text-[#ece6d8]" : "text-[#f4f4f1]/40"}`}>{c}</span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Events() {
+  const e = [
+    ["Every Sat", "Rapid arena", "10+5 · 7 rounds · all ratings"],
+    ["Last Sun", "Classical open", "90+30 · rated · prize fund"],
+    ["Quarterly", "Simul vs. head coach", "One coach, 25 boards"],
+  ];
+  return (
+    <section id="events" className="bg-[#f4f4f1] px-5 py-24 font-plex-mono md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-gloock text-5xl text-[#0d0d0d] md:text-6xl">Tournaments</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {e.map(([w, t, d], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.1} className="border-2 border-[#0d0d0d] p-6">
+              <p className="text-xs tracking-widest text-[#9c8b6e] uppercase">{w}</p>
+              <h3 className="mt-3 font-gloock text-2xl text-[#0d0d0d]">{t}</h3>
+              <p className="mt-2 text-sm text-[#0d0d0d]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0d0d0d] px-5 py-10 font-plex-mono text-xs text-[#f4f4f1]/50 md:px-10">
@@ -195,6 +247,8 @@ export default function Academy09() {
         <Programmes />
         <Puzzle />
         <Coaches />
+        <Ladder />
+        <Events />
         <Join />
       </main>
       <Footer />

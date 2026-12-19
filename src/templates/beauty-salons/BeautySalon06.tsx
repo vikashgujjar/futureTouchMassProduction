@@ -223,6 +223,68 @@ function Book() {
   );
 }
 
+function Heritage() {
+  const years = [
+    ["1987", "Ustad Rafiq opens a two-chair shop on Mohammed Ali Road with a borrowed razor kit."],
+    ["1999", "The shop moves to its corner on Colaba Causeway. The barber pole goes up and never comes down."],
+    ["2011", "Imran takes the second chair and adds the hot-towel beard ritual to the menu."],
+    ["2024", "Zaid joins: fades, skin tapes and the shop's first online booking."],
+  ];
+  return (
+    <section id="heritage" className="bg-[#1d1714] px-4 py-24 text-[#efe6d6]">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-14 text-center font-abril text-5xl md:text-7xl">Since 1987</h2>
+        <ol className="border-l-4 border-[#7a1f1f] pl-8">
+          {years.map(([y, d], i) => (
+            <Reveal as="li" key={y} delay={i * 0.08} variant="left" className="relative pb-12 last:pb-0">
+              <span className="absolute top-2 -left-[2.6rem] size-4 rounded-full border-4 border-[#1d1714] bg-[#d9b98a]" aria-hidden />
+              <p className="font-abril text-4xl text-[#d9b98a]">{y}</p>
+              <p className="mt-2 max-w-xl font-work-sans text-[#efe6d6]/80">{d}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function HouseRules() {
+  const hours = [
+    ["Tue – Fri", "10:00 – 20:30"],
+    ["Saturday", "09:00 – 21:00"],
+    ["Sunday", "09:00 – 14:00"],
+    ["Monday", "Closed"],
+  ];
+  return (
+    <section id="rules" className="bg-[#efe6d6] px-4 py-24 text-[#1d1714]">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+        <Reveal className="border-4 border-[#1d1714] p-8">
+          <h2 className="font-abril text-4xl md:text-5xl">House rules</h2>
+          <ul className="mt-6 space-y-4 font-work-sans">
+            {["Walk-ins welcome, appointments go first.", "Fresh blade and hot towel for every shave.", "Kids under 10 cut free with a parent's shave on Sundays.", "Phones on silent. This is a conversation shop."].map((r) => (
+              <li key={r} className="flex gap-3">
+                <span className="mt-2 block h-0.5 w-5 shrink-0 bg-[#7a1f1f]" aria-hidden />
+                {r}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={0.1} className="bg-[#1f3b73] p-8 text-[#efe6d6]">
+          <h2 className="font-abril text-4xl md:text-5xl">Opening hours</h2>
+          <dl className="mt-6 divide-y divide-[#efe6d6]/20 font-work-sans">
+            {hours.map(([d, h]) => (
+              <div key={d} className="flex justify-between py-3">
+                <dt>{d}</dt>
+                <dd className="tracking-wider text-[#d9b98a]">{h}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer id="visit" className="grid text-[#efe6d6] md:grid-cols-2">
@@ -266,6 +328,8 @@ export default function BeautySalon06() {
         <Prices />
         <Ritual />
         <Barbers />
+        <Heritage />
+        <HouseRules />
         <Book />
       </main>
       <Footer />

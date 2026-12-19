@@ -285,6 +285,37 @@ function Reserve() {
   );
 }
 
+function Clientele() {
+  const notes = [
+    { q: "I came in with a photograph and left with a better idea. Nobody has cut my hair like that in a decade.", n: "Ira M.", r: "Client since 2019" },
+    { q: "The colour consultation alone was worth it. Honest about what my hair could take, and what it couldn't.", n: "Devika S.", r: "Balayage & gloss" },
+    { q: "Quiet, unhurried, exacting. It feels like a fitting at a couture house, not a salon appointment.", n: "Aarav K.", r: "Precision cut" },
+  ];
+  return (
+    <section id="clientele" className="bg-[#f4efe6] py-24 text-[#0e0d0c] md:py-36">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+        <Reveal className="mb-16 flex flex-wrap items-end justify-between gap-6 border-b border-[#0e0d0c]/15 pb-8">
+          <h2 className="font-bodoni text-5xl leading-[0.95] md:text-7xl">
+            In their <span className="text-[#9b7b4a] italic">words</span>
+          </h2>
+          <p className="font-manrope text-xs tracking-[0.3em] text-[#0e0d0c]/60 uppercase">4.9 average · 1,240 reviews</p>
+        </Reveal>
+        <div className="grid gap-12 md:grid-cols-3">
+          {notes.map((t, i) => (
+            <Reveal key={t.n} delay={i * 0.1} as="figure">
+              <span className="font-bodoni text-7xl leading-none text-[#c9a86a]" aria-hidden>“</span>
+              <blockquote className="-mt-6 font-bodoni text-2xl leading-snug italic md:text-3xl">{t.q}</blockquote>
+              <figcaption className="mt-8 font-manrope text-xs tracking-[0.3em] uppercase">
+                {t.n} <span className="text-[#0e0d0c]/50">· {t.r}</span>
+              </figcaption>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="overflow-hidden bg-[#0e0d0c] pt-20 text-[#f4efe6]">
@@ -335,6 +366,7 @@ export default function BeautySalon01() {
         <Statement />
         <Artists />
         <Portfolio />
+        <Clientele />
         <Reserve />
       </main>
       <Footer />

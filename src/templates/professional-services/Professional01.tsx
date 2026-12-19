@@ -198,6 +198,32 @@ function Consult() {
   );
 }
 
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f7f5f0] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_2fr]">
+        <div>
+          <p className="text-xs tracking-[0.3em] text-[#6d1a2a] uppercase">Before you instruct us</p>
+          <h2 className="mt-3 font-garamond text-5xl text-[#0f1b33]">Frequently asked</h2>
+        </div>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "How are your fees structured?", content: "Advisory work is billed hourly or as a fixed fee agreed in writing. Litigation is quoted by stage, so there are no open-ended bills." },
+              { title: "Is my first consultation confidential?", content: "Yes. Attorney-client privilege applies from the first conversation, whether or not you go on to instruct us." },
+              { title: "Which courts do you appear before?", content: "The Supreme Court, the Delhi and Bombay High Courts, NCLT benches and commercial arbitration tribunals." },
+              { title: "How quickly can you act on an urgent matter?", content: "For injunctions and urgent filings, a partner can review your papers the same day." },
+            ]}
+            itemClassName="border-b border-[#0f1b33]/15"
+            buttonClassName="py-5 text-left font-garamond text-2xl text-[#0f1b33]"
+            panelClassName="pb-5 text-[#0f1b33]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f1b33] px-5 py-12 font-inter-tight text-xs text-[#f7f5f0]/55 md:px-10">
@@ -220,6 +246,7 @@ export default function Professional01() {
         <Quote />
         <Counsel />
         <Matters />
+        <Faq />
         <Consult />
       </main>
       <Footer />

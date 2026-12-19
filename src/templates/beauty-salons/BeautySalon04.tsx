@@ -249,6 +249,36 @@ function Enquire() {
   );
 }
 
+function Countdown() {
+  const plan = [
+    ["9–6 months", "Enquire & reserve", "Share your date and functions. We hold the day with a 30% retainer."],
+    ["3 months", "Trial session", "A full trial for the main look, photographed in daylight and flash."],
+    ["4 weeks", "Skin prep", "A tailored skincare plan and one hydrating facial to settle the skin."],
+    ["The day", "Getting ready", "We arrive three hours before the first photo, kit and touch-up artist in tow."],
+  ];
+  return (
+    <section id="calendar" className="bg-white py-24 text-[#3a2a22]">
+      <div className="mx-auto max-w-6xl px-6">
+        <Reveal className="text-center">
+          <p className="font-montserrat text-xs tracking-[0.35em] text-[#b88a6a] uppercase">Your bridal calendar</p>
+          <h2 className="mt-4 font-cormorant text-5xl font-light md:text-6xl">From “yes” to the aisle</h2>
+        </Reveal>
+        <ol className="relative mt-16 grid gap-10 md:grid-cols-4">
+          <span className="absolute top-3 right-[12%] left-[12%] hidden h-px bg-[#e8cdb5] md:block" aria-hidden />
+          {plan.map(([when, t, d], i) => (
+            <Reveal as="li" key={when} delay={i * 0.1} className="relative text-center">
+              <span className="relative mx-auto block size-6 rounded-full border-4 border-white bg-[#b88a6a] shadow" />
+              <p className="mt-5 font-montserrat text-xs tracking-[0.25em] text-[#b88a6a] uppercase">{when}</p>
+              <h3 className="mt-2 font-cormorant text-3xl">{t}</h3>
+              <p className="mt-2 font-montserrat text-sm text-[#3a2a22]/70">{d}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="relative overflow-hidden text-[#f7efe7]">
@@ -295,6 +325,7 @@ export default function BeautySalon04() {
         <Packages />
         <Journey />
         <Brides />
+        <Countdown />
         <Faq />
         <Enquire />
       </main>

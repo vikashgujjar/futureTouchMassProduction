@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { SplitWords } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Velocity Spin — "Rhythm Ride": ultraviolet gradients, beat bars, Syne + Outfit. */
 
@@ -182,6 +183,59 @@ function Book() {
   );
 }
 
+function Setlist() {
+  const t = [
+    ["Warm-up", "Deep house", "100 bpm", "5 min"],
+    ["Climb", "Afrobeats", "118 bpm", "10 min"],
+    ["Sprints", "Drum & bass", "172 bpm", "8 min"],
+    ["Rhythm hills", "Bollywood remix", "128 bpm", "12 min"],
+    ["Cool-down", "Lo-fi", "80 bpm", "5 min"],
+  ];
+  return (
+    <section id="setlist" className="bg-gradient-to-b from-[#12002b] to-[#2a0663] px-5 py-24 font-outfit text-white">
+      <div className="mx-auto max-w-4xl">
+        <p className="text-sm font-semibold tracking-[0.3em] text-[#ff5ce1] uppercase">Tonight&apos;s ride</p>
+        <h2 className="mt-3 font-syne text-5xl font-extrabold">The setlist</h2>
+        <ol className="mt-12 space-y-3">
+          {t.map(([part, genre, bpm, len], i) => (
+            <Reveal as="li" key={part} variant="right" delay={i * 0.07} className="flex items-center gap-5 rounded-2xl border border-[#9b5cff]/30 bg-white/5 px-6 py-5">
+              <span className="font-syne text-2xl font-extrabold text-[#9b5cff]">{String(i + 1).padStart(2, "0")}</span>
+              <div className="flex-1">
+                <h3 className="font-syne text-xl font-bold">{part}</h3>
+                <p className="text-sm text-[#c9a8ff]">{genre}</p>
+              </div>
+              <span className="rounded-full bg-[#ff5ce1]/15 px-3 py-1 text-xs font-semibold text-[#ff5ce1]">{bpm}</span>
+              <span className="hidden text-sm text-white/60 sm:block">{len}</span>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#12002b] px-5 py-24 font-outfit text-white">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-syne text-5xl font-extrabold">First ride?</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do I need cycling shoes?", content: "No. We have clip-in shoes in every size at the front desk, free with your first ride." },
+              { title: "Can I keep up?", content: "You control the resistance on your bike. Ride to the beat, not to anyone else's pace." },
+              { title: "What should I wear?", content: "Fitted shorts or leggings and a light top. Bring water; towels are on us." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border border-[#9b5cff]/30 bg-[#2a0663]/60"
+            buttonClassName="px-6 py-5 font-syne text-lg font-bold"
+            panelClassName="px-6 pb-5 text-white/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="overflow-hidden bg-[#12002b] px-5 pt-10 pb-8 font-outfit text-sm text-white/50">
@@ -204,6 +258,8 @@ export default function Gym08() {
         <Rides />
         <Instructors />
         <Pricing />
+        <Setlist />
+        <Faq />
         <Book />
       </main>
       <Footer />

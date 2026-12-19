@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Scan only app source for class names. The photo manifest is excluded: its alt text
+   ("black", "fixed", "table"…) would otherwise generate hundreds of unused utilities. */
+@import "tailwindcss" source("../");
+@source not "../data/images.json";
 
 /* ───────────────────────── Design tokens ───────────────────────── */
 @theme inline {
@@ -153,3 +156,69 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ───────────────────────── Reveal system ─────────────────────────
+   Entrance animations are pure CSS so content paints (and counts for LCP) straight from
+   the HTML. Every .rv element plays its keyframe on first paint. After hydration,
+   RevealObserver marks [data-rv-root] elements that start below the fold as
+   data-rv="armed" (hidden, animation removed) and flips them to "in" as they scroll into
+   view, which re-applies the animation. Without JS everything simply plays once on load. */
+.rv {
+  --rv-delay: 0s;
+  --rv-dur: 0.9s;
+  animation: var(--rv-name) var(--rv-dur) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay) both;
+}
+[data-rv="armed"].rv, [data-rv="armed"] .rv { animation: none; }
+.rv-up { --rv-name: rv-up; }
+@keyframes rv-up { from { opacity:0;transform:translateY(48px); } }
+[data-rv="armed"].rv-up, [data-rv="armed"] .rv-up { opacity:0;transform:translateY(48px); }
+.rv-down { --rv-name: rv-down; }
+@keyframes rv-down { from { opacity:0;transform:translateY(-40px); } }
+[data-rv="armed"].rv-down, [data-rv="armed"] .rv-down { opacity:0;transform:translateY(-40px); }
+.rv-left { --rv-name: rv-left; }
+@keyframes rv-left { from { opacity:0;transform:translateX(-64px); } }
+[data-rv="armed"].rv-left, [data-rv="armed"] .rv-left { opacity:0;transform:translateX(-64px); }
+.rv-right { --rv-name: rv-right; }
+@keyframes rv-right { from { opacity:0;transform:translateX(64px); } }
+[data-rv="armed"].rv-right, [data-rv="armed"] .rv-right { opacity:0;transform:translateX(64px); }
+.rv-fade { --rv-name: rv-fade; }
+@keyframes rv-fade { from { opacity:0; } }
+[data-rv="armed"].rv-fade, [data-rv="armed"] .rv-fade { opacity:0; }
+.rv-scale { --rv-name: rv-scale; }
+@keyframes rv-scale { from { opacity:0;transform:scale(.9); } }
+[data-rv="armed"].rv-scale, [data-rv="armed"] .rv-scale { opacity:0;transform:scale(.9); }
+.rv-blur { --rv-name: rv-blur; }
+@keyframes rv-blur { from { opacity:0;filter:blur(16px);transform:translateY(16px); } }
+[data-rv="armed"].rv-blur, [data-rv="armed"] .rv-blur { opacity:0;filter:blur(16px);transform:translateY(16px); }
+.rv-clip { --rv-name: rv-clip; }
+@keyframes rv-clip { from { clip-path:inset(100% 0 0 0); } }
+[data-rv="armed"].rv-clip, [data-rv="armed"] .rv-clip { clip-path:inset(100% 0 0 0); }
+.rv-clip-x { --rv-name: rv-clip-x; }
+@keyframes rv-clip-x { from { clip-path:inset(0 100% 0 0); } }
+[data-rv="armed"].rv-clip-x, [data-rv="armed"] .rv-clip-x { clip-path:inset(0 100% 0 0); }
+.rv-rotate { --rv-name: rv-rotate; }
+@keyframes rv-rotate { from { opacity:0;transform:translateY(40px) rotate(-6deg); } }
+[data-rv="armed"].rv-rotate, [data-rv="armed"] .rv-rotate { opacity:0;transform:translateY(40px) rotate(-6deg); }
+.rv-skew { --rv-name: rv-skew; }
+@keyframes rv-skew { from { opacity:0;transform:translateY(50px) skewY(6deg); } }
+[data-rv="armed"].rv-skew, [data-rv="armed"] .rv-skew { opacity:0;transform:translateY(50px) skewY(6deg); }
+.rv-word { --rv-name: rv-word; }
+@keyframes rv-word { from { transform:translateY(110%); } }
+[data-rv="armed"].rv-word, [data-rv="armed"] .rv-word { transform:translateY(110%); }
+/* <Stagger>: children enter one after another (base delay + step × index). */
+.rv-stagger > :nth-child(1) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 0); }
+.rv-stagger > :nth-child(2) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 1); }
+.rv-stagger > :nth-child(3) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 2); }
+.rv-stagger > :nth-child(4) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 3); }
+.rv-stagger > :nth-child(5) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 4); }
+.rv-stagger > :nth-child(6) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 5); }
+.rv-stagger > :nth-child(7) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 6); }
+.rv-stagger > :nth-child(8) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 7); }
+.rv-stagger > :nth-child(9) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 8); }
+.rv-stagger > :nth-child(10) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 9); }
+.rv-stagger > :nth-child(11) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 10); }
+.rv-stagger > :nth-child(12) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 11); }
+.rv-stagger > :nth-child(13) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 12); }
+.rv-stagger > :nth-child(14) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 13); }
+.rv-stagger > :nth-child(15) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 14); }
+.rv-stagger > :nth-child(16) { --rv-delay: calc(var(--rv-base, 0s) + var(--rv-step, 0.1s) * 15); }

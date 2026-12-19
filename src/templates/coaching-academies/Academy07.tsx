@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp, ScrollZoom } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Champions Sports Academy — "Sports Academy": pitch green, chalk lines, condensed athletic numerals. Teko + Kanit. */
 
@@ -174,6 +175,31 @@ function Trials() {
   );
 }
 
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#0d1f14] px-5 py-24 font-kanit text-[#f3f8f2] md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-teko text-7xl leading-none font-semibold uppercase">
+          Sideline <span className="text-[#4ade80]">questions</span>
+        </h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What age groups do you coach?", content: "U-8 to U-18 in football and cricket, and from age 6 in swimming and tennis. Adult leagues run on weekends." },
+              { title: "Is kit included in the fees?", content: "The academy jersey and training bib are included. Boots, pads and rackets are the player's own." },
+              { title: "What happens when it rains?", content: "Sessions move to our covered turf and fitness hall, so training never stops in the monsoon." },
+              { title: "Do players get selected for tournaments?", content: "Squads are picked every term from training performance. Every player gets match time in the inter-academy league." },
+            ]}
+            itemClassName="border-b-2 border-dashed border-[#f3f8f2]/25"
+            buttonClassName="py-5 font-teko text-3xl uppercase"
+            panelClassName="pb-5 text-[#f3f8f2]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0d1f14] px-5 py-10 font-kanit text-sm text-white/55 md:px-10">
@@ -196,6 +222,7 @@ export default function Academy07() {
         <Programmes />
         <Coaches />
         <Fees />
+        <Faq />
         <Trials />
       </main>
       <Footer />

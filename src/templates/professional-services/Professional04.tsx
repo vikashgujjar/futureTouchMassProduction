@@ -199,6 +199,56 @@ function Contact() {
   );
 }
 
+function Industries() {
+  const i = [
+    ["Manufacturing", "34 engagements", "Plant footprint, procurement and working capital."],
+    ["Financial services", "28 engagements", "Digital lending, risk and branch network design."],
+    ["Consumer & retail", "22 engagements", "Pricing, assortment and D2C growth."],
+    ["Healthcare", "15 engagements", "Hospital operations and payer strategy."],
+  ];
+  return (
+    <section id="industries" className="bg-white px-5 py-24 font-jakarta md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-jakarta text-4xl font-extrabold text-[#0b1f33] md:text-5xl">Industries we know deeply</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {i.map(([t, n, d], k) => (
+            <Reveal key={t} delay={k * 0.08} className="rounded-2xl border border-[#0b1f33]/10 p-6 transition hover:border-[#0f8b8d]">
+              <p className="text-sm font-semibold text-[#0f8b8d]">{n}</p>
+              <h3 className="mt-2 text-xl font-bold text-[#0b1f33]">{t}</h3>
+              <p className="mt-2 text-sm text-[#0b1f33]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Approach() {
+  const s = [
+    ["Weeks 1–2", "Diagnose", "Data deep-dive and 40+ stakeholder interviews."],
+    ["Weeks 3–6", "Design", "Options tested with your leadership, not presented to them."],
+    ["Weeks 7–12", "Deliver", "Pilots with clear KPIs, owned by your teams."],
+    ["Month 4+", "Sustain", "Quarterly check-ins until targets are met."],
+  ];
+  return (
+    <section id="approach" className="bg-[#0b1f33] px-5 py-24 font-jakarta text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-jakarta text-4xl font-extrabold md:text-5xl">How an engagement runs</h2>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-4">
+          {s.map(([w, t, d], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.08} className="bg-[#0b1f33] p-6">
+              <p className="text-xs font-semibold tracking-widest text-[#5fd4d6] uppercase">{w}</p>
+              <h3 className="mt-3 text-2xl font-bold">{t}</h3>
+              <p className="mt-2 text-sm text-white/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0b1f33] px-5 py-10 font-jakarta text-sm text-white/50 md:px-10">
@@ -220,6 +270,8 @@ export default function Professional04() {
         <Capabilities />
         <Cases />
         <Insights />
+        <Industries />
+        <Approach />
         <Contact />
       </main>
       <Footer />

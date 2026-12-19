@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Ledger & Co. — "Finance Trust": cream, forest green, ruled-ledger lines, soft serif. Fraunces + Manrope. */
 
@@ -172,6 +173,54 @@ function Call() {
   );
 }
 
+function Deadlines() {
+  const d = [
+    ["11th", "GSTR-1", "Outward supplies for the previous month"],
+    ["15th", "TDS payment & PF", "Deposit deducted tax and provident fund"],
+    ["20th", "GSTR-3B", "Monthly summary return and tax payment"],
+    ["15 Jun · Sep · Dec · Mar", "Advance tax", "Quarterly instalments for businesses"],
+  ];
+  return (
+    <section id="deadlines" className="bg-[#f5f1e6] px-5 py-24 font-manrope md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-fraunces text-5xl font-medium text-[#16211c]">Dates we never miss</h2>
+        <p className="mt-3 max-w-lg text-[#16211c]/65">We track every due date and remind you a week ahead. Here are the regulars.</p>
+        <div className="mt-12 border-t-2 border-[#1f4d3b]">
+          {d.map(([dt, t, s], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.07} className="grid gap-2 border-b border-[#1f4d3b]/25 py-5 md:grid-cols-[220px_1fr_2fr]">
+              <span className="font-fraunces text-xl text-[#1f4d3b]">{dt}</span>
+              <span className="font-semibold text-[#16211c]">{t}</span>
+              <span className="text-[#16211c]/65">{s}</span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24 font-manrope md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-fraunces text-5xl font-medium text-[#16211c]">Questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Which accounting software do you work with?", content: "We work in whatever you already use, and can migrate you to cloud accounting if spreadsheets are holding you back." },
+              { title: "Do I need to send paper bills?", content: "No. Snap a photo or forward the email to your dedicated inbox and we book it within two working days." },
+              { title: "Can you help with a tax notice?", content: "Yes. Send us the notice and we'll draft the response and represent you before the department if needed." },
+            ]}
+            itemClassName="border-b border-[#16211c]/15"
+            buttonClassName="py-5 font-fraunces text-xl text-[#16211c]"
+            panelClassName="pb-5 text-[#16211c]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#16211c] px-5 py-10 font-manrope text-sm text-[#f5f1e6]/55 md:px-10">
@@ -193,6 +242,8 @@ export default function Professional03() {
         <Services />
         <Pricing />
         <Team />
+        <Deadlines />
+        <Faq />
         <Call />
       </main>
       <Footer />

@@ -2,7 +2,7 @@ import { Ambulance, Baby, Bone, Brain, HeartPulse, Microscope, Phone, Search, St
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
@@ -210,6 +210,66 @@ function Appointment() {
   );
 }
 
+function Facilities() {
+  const s = [
+    { to: 350, suffix: "", label: "beds" },
+    { to: 60, suffix: "", label: "ICU beds" },
+    { to: 8, suffix: "", label: "modular operating theatres" },
+    { to: 32, suffix: "", label: "specialities" },
+  ];
+  const f = ["3T MRI and 128-slice CT", "Cath lab and cardiac ICU", "Level III NICU", "Dialysis unit", "24/7 pharmacy and blood bank", "Helipad-ready emergency"];
+  return (
+    <section id="facilities" className="bg-white px-5 py-24 font-red-hat md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-red-hat text-4xl font-bold text-[#0b2440]">Facilities at a glance</h2>
+        <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
+          {s.map((x, i) => (
+            <Reveal key={x.label} variant="up" delay={i * 0.08} className="rounded-2xl bg-[#f4f9ff] p-6">
+              <p className="text-4xl font-bold text-[#0067c5]">
+                <CountUp to={x.to} suffix={x.suffix} />
+              </p>
+              <p className="mt-1 text-sm text-[#0b2440]/70">{x.label}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Stagger className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {f.map((x) => (
+            <StaggerItem key={x} className="flex items-center gap-3 rounded-xl border border-[#0b2440]/10 px-5 py-4 text-[#0b2440]">
+              <span className="size-2 rounded-full bg-[#14a37f]" />
+              {x}
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Insurance() {
+  return (
+    <section id="insurance" className="bg-[#f4f9ff] px-5 py-24 font-red-hat md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 className="font-red-hat text-4xl font-bold text-[#0b2440]">Insurance &amp; billing</h2>
+          <p className="mt-4 text-[#0b2440]/70">Our TPA desk on the ground floor is open 24 hours to help with cashless approvals.</p>
+        </div>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "Is cashless treatment available?", content: "Yes, with most major insurers and TPAs, as well as government health schemes where applicable. Bring your policy card and ID." },
+              { title: "How long does pre-authorisation take?", content: "Planned admissions are usually approved in 4 to 6 hours. Emergencies are admitted first and authorised alongside." },
+              { title: "Can I get an estimate before surgery?", content: "Yes. Our billing desk gives a written estimate by room category before any planned procedure." },
+            ]}
+            itemClassName="mb-3 rounded-xl border border-[#0b2440]/10 bg-white"
+            buttonClassName="px-5 py-4 font-semibold text-[#0b2440]"
+            panelClassName="px-5 pb-5 text-[#0b2440]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0b2440] px-5 py-12 font-red-hat text-sm text-white/55 md:px-10">
@@ -237,6 +297,8 @@ export default function Clinic09() {
         <Departments />
         <Doctors />
         <Visitors />
+        <Facilities />
+        <Insurance />
         <Appointment />
       </main>
       <Footer />

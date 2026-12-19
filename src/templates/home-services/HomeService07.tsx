@@ -177,6 +177,55 @@ function Book() {
   );
 }
 
+function Guarantee() {
+  const g = [
+    ["On time, or ₹100 off", "If your Hero is late, we take it off the bill."],
+    ["Fixed price, upfront", "You approve the price before any work starts."],
+    ["30-day fix warranty", "Same problem comes back? We fix it free."],
+  ];
+  return (
+    <section id="guarantee" className="bg-[#1d3a8a] px-5 py-24 font-bricolage text-white md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-bricolage text-5xl font-extrabold text-white">The Hero guarantee</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {g.map(([t, d], i) => (
+            <Reveal key={t} variant="scale" delay={i * 0.1} className={`${i % 2 ? "rotate-1" : "-rotate-1"}`}>
+              <div className="rounded-3xl border-4 border-[#0f2460] bg-[#fff8f0] p-7 text-[#0f2460] shadow-[6px_6px_0_#ff6b00]">
+                <h3 className="text-2xl font-extrabold">{t}</h3>
+                <p className="mt-2 text-[#0f2460]/75">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const q = [
+    ["Mounted the TV, fixed two leaky taps and hung 12 frames in one visit. Legend.", "Rohit"],
+    ["The fixed price was exactly what I paid. No 'extra parts' story.", "Megha"],
+    ["Assembled a wardrobe that defeated me for two weekends, in 90 minutes.", "Imran"],
+  ];
+  return (
+    <section id="reviews" className="bg-[#fff8f0] px-5 py-24 font-bricolage md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-bricolage text-5xl font-extrabold text-[#1d3a8a]">Happy homes</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} delay={i * 0.1} className="rounded-3xl bg-white p-7 shadow-[0_8px_0_#ffb27a]">
+              <p className="text-[#ff6b00]">★★★★★</p>
+              <p className="mt-3 text-lg text-[#0f2460]">&ldquo;{t}&rdquo;</p>
+              <p className="mt-4 font-bold text-[#ff6b00]">— {n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1d3a8a] px-5 py-10 font-bricolage text-white/70 md:px-8">
@@ -198,6 +247,8 @@ export default function HomeService07() {
         <Prices />
         <How />
         <Heroes />
+        <Guarantee />
+        <Reviews />
         <Book />
       </main>
       <Footer />

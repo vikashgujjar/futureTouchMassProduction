@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float, CountUp } from "@/components/animations/Motion";
-import { BowlBuilder } from "./BowlBuilder";
+import { BowlBuilder } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Green Bowl Kitchen — "Fresh Healthy": mint white, leaf green, rounded blobs, Bricolage Grotesque + Figtree. */
 
@@ -175,6 +176,53 @@ function Order() {
   );
 }
 
+function Plans() {
+  const p = [
+    ["5 bowls / week", "₹1,995", "Weekday lunches, delivered by noon"],
+    ["10 bowls / week", "₹3,690", "Lunch and dinner, Monday to Friday"],
+    ["Office pack", "₹169 / bowl", "15+ bowls for your team, one invoice"],
+  ];
+  return (
+    <section id="plans" className="bg-white px-5 py-24 font-figtree md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-bricolage text-5xl font-extrabold text-[#14301c]">Weekly meal plans</h2>
+        <p className="mt-3 text-[#14301c]/70">Pause or skip any week. Swap bowls up to 9 p.m. the night before.</p>
+        <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
+          {p.map(([t, pr, d], i) => (
+            <StaggerItem key={t} className={`rounded-[2rem] p-8 ${i === 1 ? "bg-[#2e9e49] text-white" : "bg-[#f7fbf2] text-[#14301c]"}`}>
+              <h3 className="font-bricolage text-xl font-bold">{t}</h3>
+              <p className="mt-4 font-bricolage text-4xl font-extrabold">{pr}</p>
+              <p className="mt-3 text-sm opacity-80">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f7fbf2] px-5 py-24 font-figtree md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-bricolage text-5xl font-extrabold text-[#14301c]">Good questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Are your bowls gluten-free?", content: "Most are. Every bowl lists allergens, and our builder flags gluten, dairy and nuts as you pick." },
+              { title: "Where do you deliver?", content: "Within 6 km of our Koramangala and Indiranagar kitchens, in compostable bowls." },
+              { title: "Can I see the nutrition info?", content: "Yes. Calories, protein, carbs and fat update live as you build your bowl." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white"
+            buttonClassName="px-6 py-5 font-bricolage text-lg font-bold text-[#14301c]"
+            panelClassName="px-6 pb-5 text-[#14301c]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#f7fbf2] px-5 py-10 font-figtree text-sm text-[#14301c]/60 md:px-10">
@@ -196,6 +244,8 @@ export default function Restaurant06() {
         <Build />
         <Favourites />
         <Why />
+        <Plans />
+        <Faq />
         <Order />
       </main>
       <Footer />

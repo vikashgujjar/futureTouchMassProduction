@@ -168,6 +168,57 @@ function Tour() {
   );
 }
 
+function Etiquette() {
+  const e = [
+    ["Dress", "Athletic wear on the floor; smart casual in the lounge and dining room."],
+    ["Devices", "Phones on silent. Calls are taken in the library booths."],
+    ["Guests", "Four guest visits a year, introduced by the member in person."],
+    ["Courts", "Book up to seven days ahead; play in whites on grass weekends."],
+  ];
+  return (
+    <section id="etiquette" className="bg-[#0f2a22] px-6 py-28 font-jakarta text-[#f1ece1]">
+      <div className="mx-auto max-w-7xl">
+        <p className="text-xs tracking-[0.4em] text-[#c8a96a] uppercase">The house</p>
+        <h2 className="mt-4 font-prata text-4xl leading-snug md:text-5xl">Club etiquette</h2>
+        <div className="mt-14 grid gap-10 md:grid-cols-2">
+          {e.map(([t, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.1} className="border-t border-[#c8a96a]/40 pt-6">
+              <h3 className="font-prata text-2xl text-[#e2c98f]">{t}</h3>
+              <p className="mt-3 text-[#f1ece1]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Hours() {
+  const h = [
+    ["Gym & pool", "5:30 – 23:00", "Daily"],
+    ["Spa & hammam", "8:00 – 21:00", "Tue – Sun"],
+    ["Members' dining", "7:00 – 22:30", "Daily"],
+    ["Tennis & squash", "6:00 – 22:00", "Daily"],
+  ];
+  return (
+    <section id="hours" className="bg-[#f1ece1] px-6 py-28 font-jakarta">
+      <div className="mx-auto max-w-4xl text-center">
+        <p className="text-xs tracking-[0.4em] text-[#a8874d] uppercase">Opening hours</p>
+        <h2 className="mt-4 font-prata text-4xl leading-snug text-[#0f2a22] md:text-5xl">When the club is yours</h2>
+        <div className="mt-12 divide-y divide-[#0f2a22]/15 border-y border-[#0f2a22]/15 text-left">
+          {h.map(([n, t, d], i) => (
+            <Reveal key={n} delay={i * 0.07} className="grid grid-cols-[1fr_auto] gap-4 py-5 sm:grid-cols-[1fr_auto_120px]">
+              <span className="font-prata text-xl text-[#0f2a22]">{n}</span>
+              <span className="text-[#0f2a22]">{t}</span>
+              <span className="hidden text-right text-sm text-[#0f2a22]/60 sm:block">{d}</span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#c8a96a]/25 bg-[#0b2019] px-6 py-14 text-center font-jakarta text-xs tracking-[0.25em] text-[#f1ece1]/55 uppercase">
@@ -188,6 +239,8 @@ export default function Gym10() {
         <Club />
         <Facilities />
         <Membership />
+        <Etiquette />
+        <Hours />
         <Tour />
       </main>
       <Footer />

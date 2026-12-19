@@ -190,6 +190,57 @@ function Appointment() {
   );
 }
 
+function Exam() {
+  const s = [
+    ["Vision test", "Distance and near vision, with and without glasses."],
+    ["Eye pressure", "A painless check for glaucoma risk."],
+    ["Retina scan", "Wide-field imaging of the back of the eye."],
+    ["Doctor review", "Results explained, with a plan you can take home."],
+  ];
+  return (
+    <section id="eye-exam" className="bg-[#fbfcff] px-5 py-24 font-sora md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-sora text-4xl font-semibold text-[#0a1030] md:text-5xl">The 45-minute eye exam</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} variant="scale" delay={i * 0.08} className="text-center">
+              <div className="mx-auto grid size-28 place-items-center rounded-full border-2 border-[#2340ff]/20">
+                <div className="grid size-20 place-items-center rounded-full border-2 border-[#2340ff]/40">
+                  <span className="text-2xl font-semibold text-[#2340ff]">{i + 1}</span>
+                </div>
+              </div>
+              <h3 className="mt-5 text-lg font-semibold text-[#0a1030]">{t}</h3>
+              <p className="mt-2 text-sm text-[#0a1030]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#eef1ff] px-5 py-24 font-sora md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-sora text-4xl font-semibold text-[#0a1030] md:text-5xl">Eye care questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "How often should I get my eyes checked?", content: "Every two years for most adults, and every year after 40 or if you have diabetes." },
+              { title: "Will my pupils be dilated?", content: "Sometimes, for a full retina check. Vision is blurry for 3–4 hours, so bring sunglasses and avoid driving." },
+              { title: "Can I get my glasses the same day?", content: "Single-vision lenses are usually ready in two hours. Progressives take two to three days." },
+            ]}
+            itemClassName="mb-3 rounded-2xl bg-white"
+            buttonClassName="px-6 py-5 font-semibold text-[#0a1030]"
+            panelClassName="px-6 pb-5 text-[#0a1030]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#0a1030]/5 bg-[#fbfcff] px-5 py-10 font-sora text-sm text-[#0a1030]/55 md:px-10">
@@ -211,6 +262,8 @@ export default function Clinic06() {
         <Treatments />
         <Lasik />
         <Optical />
+        <Exam />
+        <Faq />
         <Appointment />
       </main>
       <Footer />

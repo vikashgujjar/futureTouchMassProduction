@@ -171,6 +171,60 @@ function Concierge() {
   );
 }
 
+function Standards() {
+  const s = [
+    ["Punctuality", "Your chauffeur arrives 15 minutes early, every time."],
+    ["Discretion", "Every chauffeur signs a confidentiality agreement."],
+    ["Presentation", "Black suit, polished shoes and a car detailed before every trip."],
+    ["Comfort", "Chilled water, Wi-Fi, chargers and today's papers in the back seat."],
+  ];
+  return (
+    <section id="standards" className="bg-[#141210] px-5 py-24 font-montserrat text-[#f3eee4] md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs tracking-[0.4em] text-[#c8a55a] uppercase">The Elite standard</p>
+        <h2 className="mt-4 font-cormorant text-5xl text-[#f3eee4] md:text-6xl">Four promises</h2>
+        <div className="mt-14 grid gap-10 md:grid-cols-2">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.1} className="flex gap-6 border-t border-[#c8a55a]/40 pt-6">
+              <span className="font-cormorant text-4xl text-[#c8a55a] italic">{["i", "ii", "iii", "iv"][i]}</span>
+              <div>
+                <h3 className="font-cormorant text-2xl">{t}</h3>
+                <p className="mt-2 text-sm text-[#f3eee4]/65">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Rates() {
+  const r = [
+    ["Airport transfer", "Sedan", "₹3,500"],
+    ["Half day · 4 hrs / 40 km", "Sedan", "₹6,000"],
+    ["Full day · 8 hrs / 80 km", "Sedan", "₹10,500"],
+    ["Full day · 8 hrs / 80 km", "Luxury SUV", "₹16,000"],
+  ];
+  return (
+    <section id="rates" className="bg-[#f3eee4] px-5 py-24 font-montserrat md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mt-4 text-center font-cormorant text-5xl text-[#0b0b0b] md:text-6xl">Indicative rates</h2>
+        <div className="mt-12 border-t border-[#8a6d2f]/50">
+          {r.map(([s, c, p], i) => (
+            <Reveal key={s + c} delay={i * 0.07} className="grid grid-cols-[1fr_auto] gap-4 border-b border-[#8a6d2f]/30 py-5 sm:grid-cols-[2fr_1fr_auto]">
+              <span className="font-cormorant text-xl text-[#0b0b0b]">{s}</span>
+              <span className="hidden text-sm text-[#0b0b0b]/60 sm:block">{c}</span>
+              <span className="text-[#8a6d2f]">{p}</span>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-center text-xs text-[#0b0b0b]/50">Including chauffeur, fuel and taxes. Tolls and parking billed at cost.</p>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#c8a55a]/20 bg-[#0b0b0b] px-5 py-12 text-center font-montserrat text-[10px] tracking-[0.35em] text-[#f3eee4]/45 uppercase md:px-10">
@@ -190,6 +244,8 @@ export default function CarRental04() {
         <Services />
         <Fleet />
         <Chauffeurs />
+        <Standards />
+        <Rates />
         <Concierge />
       </main>
       <Footer />

@@ -194,6 +194,78 @@ function Book() {
   );
 }
 
+function Report() {
+  const rows = [
+    ["VO₂ max", "52.4", "ml/kg/min", 78],
+    ["Lactate threshold", "164", "bpm", 66],
+    ["Countermovement jump", "48.1", "cm", 84],
+    ["Left/right force balance", "96", "%", 92],
+  ] as const;
+  return (
+    <section id="report" className="bg-[#0b1a33] px-5 py-24 text-white">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p className="font-plex-mono text-xs tracking-widest text-[#6fa0ff] uppercase">Sample output</p>
+          <h2 className="mt-3 font-sora text-4xl font-semibold tracking-tight">What your report looks like</h2>
+          <p className="mt-4 max-w-md text-white/70">Every test ends with a plain-language report, percentile bands for your sport and a 12-week focus list from your physiologist.</p>
+        </div>
+        <Reveal variant="right" className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
+          <div className="flex items-center justify-between font-plex-mono text-xs text-white/50">
+            <span>ATHLETE #PPL-0412 · MIDFIELD</span>
+            <span>Percentile</span>
+          </div>
+          <div className="mt-6 space-y-6">
+            {rows.map(([k, v, u, pct]) => (
+              <div key={k}>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-sm text-white/80">{k}</span>
+                  <span className="font-plex-mono text-lg">
+                    {v} <span className="text-xs text-white/50">{u}</span>
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 rounded-full bg-white/10">
+                  <div className="h-full rounded-full bg-[#1f6bff]" style={{ width: `${pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Packages() {
+  const p = [
+    ["Baseline", "₹6,500", ["VO₂ max test", "Body composition scan", "45-min debrief"]],
+    ["Season prep", "₹18,000", ["Everything in Baseline", "Force-plate jump profile", "Retest after 8 weeks"]],
+    ["Team", "On request", ["Squad testing days", "Coach dashboard", "Return-to-play screening"]],
+  ] as const;
+  return (
+    <section id="packages" className="bg-[#f4f7fb] px-5 py-24">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-sora text-4xl font-semibold tracking-tight text-[#0b1a33]">Testing packages</h2>
+        <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
+          {p.map(([name, price, items], i) => (
+            <StaggerItem key={name} className={`rounded-2xl p-8 ${i === 1 ? "bg-[#1f6bff] text-white" : "bg-white text-[#0b1a33]"}`}>
+              <p className="font-plex-mono text-xs tracking-widest uppercase opacity-70">{name}</p>
+              <p className="mt-3 font-sora text-3xl font-semibold">{price}</p>
+              <ul className="mt-6 space-y-2 text-sm">
+                {items.map((x) => (
+                  <li key={x} className="flex gap-2">
+                    <span className="font-plex-mono opacity-60">+</span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#0b1a33]/10 bg-[#f4f7fb] px-5 py-10 font-plex-mono text-xs text-[#0b1a33]/55">
@@ -216,6 +288,8 @@ export default function Gym04() {
         <Testing />
         <Protocols />
         <Athletes />
+        <Report />
+        <Packages />
         <Book />
       </main>
       <Footer />

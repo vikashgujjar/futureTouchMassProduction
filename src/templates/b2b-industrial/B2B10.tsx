@@ -182,6 +182,56 @@ function Quote() {
   );
 }
 
+function Materials() {
+  const m = [
+    ["MS plate", "6–100 mm", "IS 2062 E250 / E350"],
+    ["Structural sections", "ISMB, ISMC, angles", "Up to 600 mm deep"],
+    ["Hollow sections", "SHS / RHS / CHS", "Up to 300 × 300"],
+    ["Stainless", "SS 304 / 316", "Sheet, plate and pipe"],
+  ];
+  return (
+    <section id="materials" className="bg-[#1f1b18] px-5 py-24 font-plex-mono text-[#ece5dc] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-bebas text-7xl text-[#ece5dc] md:text-9xl">Stock we cut</h2>
+        <div className="mt-10 divide-y divide-[#ece5dc]/15 border-y border-[#ece5dc]/15">
+          {m.map(([t, s, g], i) => (
+            <Reveal key={t} variant="left" delay={i * 0.07} className="grid gap-2 py-5 md:grid-cols-3">
+              <h3 className="font-bebas text-3xl text-[#c2551a]">{t}</h3>
+              <p className="self-center">{s}</p>
+              <p className="self-center text-[#ece5dc]/60">{g}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Safety() {
+  const s = [
+    { to: 1460, suffix: "", label: "days without a lost-time injury" },
+    { to: 100, suffix: "%", label: "welders with current certification" },
+    { to: 12, suffix: "", label: "toolbox talks every month" },
+  ];
+  return (
+    <section id="safety" className="bg-[#ece5dc] px-5 py-24 font-plex-mono text-[#141210] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-bebas text-7xl md:text-9xl">Safety first shift</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {s.map((x, i) => (
+            <Reveal key={x.label} variant="up" delay={i * 0.1} className="border-4 border-[#141210] p-6">
+              <p className="font-bebas text-7xl text-[#c2551a]">
+                <CountUp to={x.to} suffix={x.suffix} />
+              </p>
+              <p className="text-sm uppercase">{x.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#141210] px-5 py-12 font-plex-mono text-xs text-[#ece5dc]/45 md:px-10">
@@ -207,6 +257,8 @@ export default function B2B10() {
         <Projects />
         <Process />
         <Shop />
+        <Materials />
+        <Safety />
         <Quote />
       </main>
       <Footer />

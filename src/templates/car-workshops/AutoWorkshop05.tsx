@@ -174,6 +174,44 @@ function Enquire() {
   );
 }
 
+function Records() {
+  const r = [
+    ["The photographic log", "Every stage of strip-down and rebuild, a thousand images or more, bound and digital."],
+    ["The ledger", "Parts, sources, hours and costs, line by line, in the order they happened."],
+    ["The provenance file", "Registration history, original documents and a written account of the car's life."],
+  ];
+  return (
+    <section id="records" className="border-t border-[#1d1b16]/20 bg-[#f4eedf] px-5 py-24">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="text-center font-playfair text-5xl text-[#1d1b16] italic">What you take home</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center font-lora text-[#1d1b16]/70">A restoration is only as valuable as its records. Every car leaves us with three volumes.</p>
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
+          {r.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.1} className="border-t-2 border-[#1f4d3a] pt-6 text-center">
+              <p className="font-playfair text-6xl text-[#1f4d3a] italic">{["i", "ii", "iii"][i]}</p>
+              <h3 className="mt-4 font-playfair text-2xl text-[#1d1b16]">{t}</h3>
+              <p className="mt-3 font-lora text-sm leading-relaxed text-[#1d1b16]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Words() {
+  return (
+    <section id="words" className="bg-[#1f4d3a] px-5 py-24 text-[#f4eedf]">
+      <Reveal as="figure" className="mx-auto max-w-3xl text-center">
+        <blockquote className="font-playfair text-3xl leading-snug italic md:text-4xl">
+          “It came to them as a barn find with a seized engine. Two years later it won its class at a concours, and it still starts on the first turn.”
+        </blockquote>
+        <figcaption className="mt-8 font-lora text-sm tracking-[0.3em] text-[#f4eedf]/70 uppercase">Owner of a 1967 roadster</figcaption>
+      </Reveal>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t-4 border-double border-[#1d1b16]/40 bg-[#f4eedf] px-5 py-12 text-center font-lora text-sm text-[#1d1b16]/70">
@@ -196,6 +234,8 @@ export default function AutoWorkshop05() {
         <Restorations />
         <Method />
         <Garage />
+        <Records />
+        <Words />
         <Enquire />
       </main>
       <Footer />

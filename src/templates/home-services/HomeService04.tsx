@@ -171,6 +171,58 @@ function Commission() {
   );
 }
 
+function Plants() {
+  const p = [
+    ["Plate XIV", "Frangipani", "Plumeria rubra", "Fragrant, drought-tolerant shade for courtyards."],
+    ["Plate XV", "Curry leaf", "Murraya koenigii", "A kitchen-garden essential that loves the sun."],
+    ["Plate XVI", "Vetiver", "Chrysopogon zizanioides", "Deep roots that hold soil through the monsoon."],
+    ["Plate XVII", "Jasmine", "Jasminum sambac", "Evening scent along walls and pergolas."],
+  ];
+  return (
+    <section id="plants" className="bg-[#f3efe2] px-5 py-24 font-instrument-sans md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs tracking-[0.3em] text-[#2f5d3a] uppercase">The planting list</p>
+        <h2 className="mt-4 font-fraunces text-4xl text-[#1b2a1e]">Native plants we love</h2>
+        <div className="mt-12 grid gap-px bg-[#1b2a1e]/15 sm:grid-cols-2 lg:grid-cols-4">
+          {p.map(([pl, n, latin, d], i) => (
+            <Reveal key={n} variant="fade" delay={i * 0.08} className="bg-[#f3efe2] p-6">
+              <p className="text-xs tracking-[0.2em] text-[#2f5d3a] uppercase">{pl}</p>
+              <h3 className="mt-4 font-fraunces text-3xl text-[#1b2a1e]">{n}</h3>
+              <p className="font-fraunces text-sm text-[#2f5d3a] italic">{latin}</p>
+              <p className="mt-3 text-sm text-[#1b2a1e]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Care() {
+  const c = [
+    ["Fortnightly visit", "₹4,500 / month", "Pruning, weeding, feeding and pest checks."],
+    ["Weekly visit", "₹7,800 / month", "Everything fortnightly, plus lawn mowing and seasonal planting."],
+    ["Estate care", "On request", "A resident gardener and monthly visits from our designer."],
+  ];
+  return (
+    <section id="garden-care" className="bg-[#1b2a1e] px-5 py-24 font-instrument-sans text-[#f3efe2] md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs tracking-[0.3em] text-[#a7c4a0] uppercase">After the build</p>
+        <h2 className="mt-4 font-fraunces text-4xl">Garden care plans</h2>
+        <div className="mt-12 divide-y divide-[#f3efe2]/15 border-y border-[#f3efe2]/15">
+          {c.map(([t, p, d], i) => (
+            <Reveal key={t} variant="left" delay={i * 0.08} className="grid gap-2 py-7 md:grid-cols-[1fr_1fr_2fr]">
+              <h3 className="font-fraunces text-2xl">{t}</h3>
+              <p className="text-[#a7c4a0]">{p}</p>
+              <p className="text-[#f3efe2]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1b2a1e] px-5 py-12 font-instrument-sans text-xs tracking-[0.2em] text-[#f3efe2]/50 uppercase md:px-10">
@@ -192,6 +244,8 @@ export default function HomeService04() {
         <Philosophy />
         <Gardens />
         <Seasons />
+        <Plants />
+        <Care />
         <Commission />
       </main>
       <Footer />

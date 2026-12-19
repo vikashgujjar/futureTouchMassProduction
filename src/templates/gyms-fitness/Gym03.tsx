@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
-import { Tilt } from "@/components/animations/Motion";
+import { Tilt, CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Pulse HIIT Studio — "Neon Energy": neon pink on black, kinetic marquees, intensity meters. */
 
@@ -168,6 +169,82 @@ function Book() {
   );
 }
 
+function Burn() {
+  const s = [
+    { to: 650, suffix: "", label: "avg kcal per 45-min class" },
+    { to: 32, suffix: "", label: "classes every week" },
+    { to: 18, suffix: "", label: "people max per class" },
+    { to: 96, suffix: "%", label: "members back next week" },
+  ];
+  return (
+    <section id="burn" className="bg-[#ff2fa6] px-5 py-20 font-dm-sans text-[#08070b]">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 md:grid-cols-4">
+        {s.map((x, i) => (
+          <Reveal key={x.label} variant="scale" delay={i * 0.08}>
+            <p className="font-unbounded text-5xl font-black md:text-6xl">
+              <CountUp to={x.to} suffix={x.suffix} />
+            </p>
+            <p className="mt-2 text-sm font-bold uppercase">{x.label}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Week() {
+  const days = [
+    ["Mon", "Tabata", "6:30 · 19:00"],
+    ["Tue", "Glute Lab", "7:00 · 19:30"],
+    ["Wed", "Box Burn", "6:30 · 20:00"],
+    ["Thu", "Core Riot", "7:00 · 19:00"],
+    ["Fri", "Full Send", "6:30 · 18:30"],
+    ["Sat", "Party HIIT", "9:00 · 11:00"],
+  ];
+  return (
+    <section id="week" className="bg-[#08070b] px-5 py-24 font-dm-sans text-white">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-unbounded text-4xl font-black md:text-6xl">
+          The <span className="text-[#ff2fa6]">week</span>
+        </h2>
+        <Stagger className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {days.map(([d, c, t]) => (
+            <StaggerItem key={d} className="flex items-center justify-between rounded-2xl border border-white/10 p-6 transition hover:border-[#ff2fa6]">
+              <div>
+                <p className="text-xs font-bold tracking-widest text-[#ff2fa6] uppercase">{d}</p>
+                <h3 className="mt-1 font-unbounded text-xl font-bold">{c}</h3>
+              </div>
+              <p className="text-sm text-white/60">{t}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#08070b] px-5 pb-24 font-dm-sans text-white">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="font-unbounded text-4xl font-black md:text-5xl">Before you sweat</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Is HIIT okay for beginners?", content: "Yes. Every move has an easier option, and coaches call them out live. You set the intensity; the playlist does the rest." },
+              { title: "What should I bring?", content: "Trainers, a towel and water. We have lockers, showers and a towel service if you forget." },
+              { title: "How do I cancel a booking?", content: "Free cancellation up to 6 hours before class in the app. Later than that, the credit is used." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border border-white/10 bg-white/5"
+            buttonClassName="px-6 py-5 font-unbounded text-base font-bold"
+            panelClassName="px-6 pb-5 text-white/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#ff2fa6]/30 bg-[#08070b] px-5 py-10 font-dm-sans text-sm text-white/50">
@@ -189,6 +266,9 @@ export default function Gym03() {
         <Hero />
         <Classes />
         <Packs />
+        <Burn />
+        <Week />
+        <Faq />
         <Book />
       </main>
       <Footer />

@@ -175,6 +175,51 @@ function Reach() {
   );
 }
 
+function FirstSession() {
+  const s = [
+    ["Before", "A short form about what's bringing you here. Share only what you're comfortable with."],
+    ["During", "Fifty minutes to talk, at your pace. Your therapist listens more than they speak."],
+    ["After", "Together you decide whether to continue, how often, and what you'd like to work on."],
+  ];
+  return (
+    <section id="first-session" className="bg-white px-5 py-24 font-dm-sans md:px-10">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="text-center font-newsreader text-5xl font-light text-[#2d2838]">What a first session feels like</h2>
+        <div className="mt-14 grid gap-8 md:grid-cols-3">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} variant="fade" duration={1.2} delay={i * 0.2} className="rounded-[3rem] bg-[#f3f0f8] p-8 text-center">
+              <h3 className="font-newsreader text-3xl text-[#7d9b76] italic">{t}</h3>
+              <p className="mt-4 text-[#2d2838]/75">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#e7eee4] px-5 py-24 font-dm-sans md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-newsreader text-5xl font-light text-[#2d2838]">Gentle answers</h2>
+        <Reveal variant="fade" duration={1.2} className="mt-10">
+          <Accordion
+            items={[
+              { title: "Is what I share confidential?", content: "Yes. Everything stays between you and your therapist, except in the rare case of a serious risk to your safety or someone else's, which we'd discuss with you first." },
+              { title: "Online or in person?", content: "Both. Many clients start online and visit the studio when they feel ready." },
+              { title: "How do I know therapy is working?", content: "We check in every few sessions about how you're feeling and what's changed. You're always free to pause or switch therapists." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white/70"
+            buttonClassName="px-6 py-5 font-newsreader text-xl text-[#2d2838]"
+            panelClassName="px-6 pb-5 text-[#2d2838]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#2d2838] px-5 py-12 font-dm-sans text-sm text-white/55 md:px-10">
@@ -196,6 +241,8 @@ export default function Clinic10() {
         <Help />
         <Approach />
         <Fees />
+        <FirstSession />
+        <Faq />
         <Reach />
       </main>
       <Footer />

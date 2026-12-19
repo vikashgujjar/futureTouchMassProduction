@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
-import { SwatchWall } from "./SwatchWall";
+import { SwatchWall } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* PaintPerfect — "Colour Swatch": off-white canvas, a living swatch palette, paint-chip cards, Syne + Figtree. */
 
@@ -178,6 +179,57 @@ function Quote() {
   );
 }
 
+function Finishes() {
+  const f = [
+    ["Matte", "Hides wall flaws, perfect for bedrooms.", "₹18 / sq ft", "#ef476f"],
+    ["Eggshell", "Soft sheen that wipes clean easily.", "₹22 / sq ft", "#ffd166"],
+    ["Satin", "Durable for kitchens and kids' rooms.", "₹26 / sq ft", "#06d6a0"],
+    ["Texture", "Hand-trowelled feature walls.", "₹65 / sq ft", "#118ab2"],
+  ];
+  return (
+    <section id="finishes" className="bg-white px-5 py-24 font-figtree md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-syne text-4xl sm:text-5xl font-extrabold text-[#1a1a2e]">Pick your finish</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {f.map(([t, d, p, c], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.08} className="overflow-hidden rounded-2xl border border-[#1a1a2e]/10 bg-white shadow-sm">
+              <div className="h-28" style={{ background: c }} />
+              <div className="p-5">
+                <h3 className="font-syne text-2xl font-extrabold text-[#1a1a2e]">{t}</h3>
+                <p className="mt-1 text-sm text-[#1a1a2e]/70">{d}</p>
+                <p className="mt-3 text-sm font-semibold text-[#1a1a2e]">{p}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-[#1a1a2e]/55">Labour and two coats of premium emulsion, with putty touch-ups. Furniture covering included.</p>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#fbfaf7] px-5 py-24 font-figtree md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-syne text-4xl sm:text-5xl font-extrabold text-[#1a1a2e]">Paint questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "How long does a 2BHK repaint take?", content: "Four to five days, including masking, putty, primer and two coats." },
+              { title: "Is the paint low-odour?", content: "Yes. We use low-VOC emulsions, so most families stay home during the work." },
+              { title: "Can I see colours on my wall first?", content: "Our team paints free sample patches of up to three shades before you decide." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border border-[#1a1a2e]/10 bg-white"
+            buttonClassName="px-6 py-5 font-syne font-bold text-[#1a1a2e]"
+            panelClassName="px-6 pb-5 text-[#1a1a2e]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#fbfaf7] px-5 py-10 font-figtree text-sm text-[#1a1a2e]/55 md:px-10">
@@ -200,6 +252,8 @@ export default function HomeService09() {
         <Ticker />
         <Services />
         <Process />
+        <Finishes />
+        <Faq />
         <Quote />
       </main>
       <Footer />

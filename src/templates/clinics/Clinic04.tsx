@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Heartline Cardiology — "Specialist Authority": navy, cardiac red, credentials-first, ECG line motif. Libre Baskerville + Inter Tight. */
 
@@ -186,6 +187,58 @@ function Consult() {
   );
 }
 
+function Outcomes() {
+  const s = [
+    { to: 4200, suffix: "+", label: "angioplasties performed" },
+    { to: 22, suffix: "", label: "years in interventional cardiology" },
+    { to: 98, suffix: "%", label: "patients discharged within 48 hours" },
+    { to: 24, suffix: "/7", label: "cath lab on call" },
+  ];
+  return (
+    <section id="outcomes" className="bg-[#0c1b3a] px-5 py-24 font-inter-tight text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <p className="text-xs tracking-[0.3em] text-[#c8102e] uppercase">Outcomes</p>
+        <h2 className="mt-4 font-baskerville text-3xl text-white md:text-4xl">Experience you can measure</h2>
+        <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
+          {s.map((x, i) => (
+            <Reveal key={x.label} variant="up" delay={i * 0.08} className="border-l-2 border-[#c8102e] pl-5">
+              <p className="font-baskerville text-4xl md:text-5xl">
+                <CountUp to={x.to} suffix={x.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-white/65">{x.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f6f7fb] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <div>
+          <p className="text-xs tracking-[0.3em] text-[#c8102e] uppercase">Patient questions</p>
+          <h2 className="mt-4 font-baskerville text-3xl text-[#0c1b3a] md:text-4xl">Before your consultation</h2>
+        </div>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "What should I bring?", content: "Previous ECGs, echo and angiography reports, a list of current medicines and any discharge summaries." },
+              { title: "Do I need a referral?", content: "No. You can book directly, though a note from your physician helps us understand the history." },
+              { title: "Can I get a second opinion on a surgery recommendation?", content: "Yes. Share your reports in advance and the consultation will focus on reviewing the recommended treatment." },
+            ]}
+            itemClassName="border-b border-[#0c1b3a]/15"
+            buttonClassName="py-5 text-left text-lg font-medium text-[#0c1b3a]"
+            panelClassName="pb-5 text-[#0c1b3a]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0c1b3a] px-5 py-10 font-inter-tight text-sm text-white/55 md:px-10">
@@ -208,6 +261,8 @@ export default function Clinic04() {
         <Credentials />
         <Procedures />
         <Signs />
+        <Outcomes />
+        <Faq />
         <Consult />
       </main>
       <Footer />

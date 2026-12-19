@@ -2,7 +2,7 @@ import { Bug, Shield, ShieldCheck, Rat, Home, Baby, Leaf } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { ScrollZoom, CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
@@ -196,6 +196,54 @@ function Inspect() {
   );
 }
 
+function Safety() {
+  const s = [
+    ["Licensed chemicals", "Only government-approved, low-odour formulations."],
+    ["Child & pet safe", "Gel baits and targeted sprays; re-enter rooms in two hours."],
+    ["Trained technicians", "Certified in safe handling, in full protective gear."],
+    ["Free re-service", "Pests back within the warranty? We return at no cost."],
+  ];
+  return (
+    <section id="safety" className="bg-[#0f1a12] px-5 py-24 font-inter-tight text-[#f4f7f2] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-archivo-black text-4xl text-[#f4f7f2] uppercase md:text-6xl">
+          Safe for <span className="text-[#5dd62c]">your family</span>
+        </h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-4">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="border-t-4 border-[#5dd62c] bg-[#1d2e21] p-6">
+              <h3 className="font-archivo-black text-xl uppercase">{t}</h3>
+              <p className="mt-2 text-sm text-[#f4f7f2]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f4f7f2] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-archivo-black text-4xl text-[#0f1a12] uppercase md:text-6xl">Straight answers</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do I need to leave the house?", content: "For cockroach gel and ant treatments, no. For general spray and termite drilling, leave the treated rooms for 2 to 4 hours." },
+              { title: "How soon will I see results?", content: "Cockroach activity drops within 3 to 5 days. Termite treatment protects your home for up to five years." },
+              { title: "Do you treat societies and offices?", content: "Yes, with monthly contracts, logbooks and compliance certificates for audits." },
+            ]}
+            itemClassName="mb-3 border-2 border-[#0f1a12] bg-white"
+            buttonClassName="px-5 py-4 font-archivo-black text-left uppercase"
+            panelClassName="px-5 pb-5 text-[#0f1a12]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f1a12] px-5 py-10 font-inter-tight text-sm text-[#f4f7f2]/55 md:px-10">
@@ -217,6 +265,8 @@ export default function HomeService02() {
         <Pests />
         <Process />
         <Plans />
+        <Safety />
+        <Faq />
         <Inspect />
       </main>
       <Footer />

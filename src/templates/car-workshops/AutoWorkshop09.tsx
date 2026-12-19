@@ -252,6 +252,72 @@ function Onboard() {
   );
 }
 
+function Sla() {
+  const rows = [
+    ["Breakdown response (city)", "≤ 90 min", "97.8%"],
+    ["Scheduled service turnaround", "≤ 8 hr", "99.1%"],
+    ["Parts availability (top 200 SKUs)", "≥ 95%", "96.4%"],
+    ["Repeat-repair rate", "≤ 2%", "1.3%"],
+  ];
+  return (
+    <section id="sla" className="bg-[#e6ebef] px-5 py-24 font-plex-sans text-[#101418]">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-plex-mono text-xs text-[#101418]/60">{"// service_levels.contract"}</p>
+        <h2 className="mt-2 text-4xl font-semibold tracking-tight">What we commit to</h2>
+        <Reveal className="mt-10 overflow-x-auto rounded-lg border border-[#101418]/15 bg-white">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead className="bg-[#101418] font-plex-mono text-xs text-[#e6ebef]">
+              <tr>
+                <th className="p-4 text-left font-normal">metric</th>
+                <th className="p-4 text-left font-normal">target</th>
+                <th className="p-4 text-right font-normal">last 12 mo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([m, t, a]) => (
+                <tr key={m} className="border-t border-[#101418]/10">
+                  <td className="p-4">{m}</td>
+                  <td className="p-4 font-plex-mono">{t}</td>
+                  <td className="p-4 text-right font-plex-mono">
+                    <span className="rounded bg-[#101418] px-2 py-1 text-[#b7f34a]">{a}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Case() {
+  const k = [
+    ["-31%", "maintenance cost / km"],
+    ["+6.2 pts", "fleet uptime"],
+    ["2.1 days", "avg time off-road → 0.7"],
+  ];
+  return (
+    <section id="case" className="bg-[#101418] px-5 py-24 font-plex-sans text-[#e6ebef]">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+        <Reveal>
+          <p className="font-plex-mono text-xs text-[#b7f34a]">CASE_STUDY · LAST-MILE LOGISTICS</p>
+          <h2 className="mt-2 text-4xl font-semibold tracking-tight">180 delivery vans, one year</h2>
+          <p className="mt-4 text-[#e6ebef]/65">A regional logistics operator moved its light-commercial fleet to a FleetCare contract with predictive maintenance from telematics data.</p>
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+          {k.map(([v, l], i) => (
+            <Reveal key={l} delay={i * 0.08} className="flex items-baseline justify-between gap-4 rounded-lg bg-[#161b21] p-5 ring-1 ring-white/5 sm:block lg:flex">
+              <span className="font-plex-mono text-3xl text-[#b7f34a]">{v}</span>
+              <span className="text-sm text-[#e6ebef]/60">{l}</span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#101418] px-5 py-10 font-plex-mono text-xs text-[#e6ebef]/45">
@@ -276,6 +342,8 @@ export default function AutoWorkshop09() {
         <Status />
         <Capabilities />
         <Contracts />
+        <Sla />
+        <Case />
         <Onboard />
       </main>
       <Footer />

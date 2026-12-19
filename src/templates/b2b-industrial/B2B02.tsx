@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { ScrollZoom } from "@/components/animations/Motion";
-import { SteelCalc } from "./SteelCalc";
+import { SteelCalc } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
 
 /* Bharat Steel Traders — "Heavy Industry": black, hazard yellow, steel grey, price ticker, weight calculator. Anton + Inter Tight. */
@@ -201,6 +201,33 @@ function Enquiry() {
   );
 }
 
+function Delivery() {
+  const d = [
+    ["Within city", "Same day", "Orders confirmed before 12 noon"],
+    ["Within state", "24–48 hrs", "Own fleet of 18 trucks and trailers"],
+    ["Pan-India", "3–6 days", "Through our transport partners, insured"],
+  ];
+  return (
+    <section id="delivery" className="bg-[#e9e9e9] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-anton text-6xl text-[#0d0d0d] uppercase md:text-8xl">
+          Delivery <span className="bg-[#ffcc00] px-2">times</span>
+        </h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {d.map(([z, t, n], i) => (
+            <Reveal key={z} variant="up" delay={i * 0.1} className="border-4 border-[#0d0d0d] bg-white p-7">
+              <p className="text-sm font-bold tracking-widest uppercase">{z}</p>
+              <p className="mt-3 font-anton text-6xl text-[#0d0d0d]">{t}</p>
+              <p className="mt-3 text-[#0d0d0d]/70">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-[#0d0d0d]/60">Cut-to-length and bending available on request. Loading and unloading by crane at site.</p>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#ffcc00]/30 bg-[#0d0d0d] px-5 py-10 font-inter-tight text-sm text-[#e9e9e9]/50 md:px-10">
@@ -223,6 +250,7 @@ export default function B2B02() {
         <Prices />
         <Calculator />
         <Why />
+        <Delivery />
         <Enquiry />
       </main>
       <Footer />

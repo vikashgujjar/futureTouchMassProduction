@@ -193,6 +193,79 @@ function Quote() {
   );
 }
 
+function Booth() {
+  const s = [
+    ["Strip", "#ff2e93", "Panels off, old paint sanded or chemically stripped to bare metal where needed."],
+    ["Prime", "#00e5ff", "Epoxy primer and high-build filler, block-sanded dead flat."],
+    ["Paint", "#c6ff00", "Base coats laid in our downdraft booth at a controlled 22°C."],
+    ["Clear", "#7b2cff", "Three coats of clear, wet-sanded and polished to a mirror."],
+  ];
+  return (
+    <section id="booth" className="bg-[#111014] px-5 py-24 font-bricolage text-[#f6f1ff]">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="text-5xl font-extrabold tracking-tight md:text-6xl">Inside the booth</h2>
+        <div className="mt-12 grid gap-5 md:grid-cols-4">
+          {s.map(([t, c, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
+              <span className="block h-2 w-16 rounded-full" style={{ background: c }} />
+              <p className="mt-6 text-sm text-[#f6f1ff]/50">Step {i + 1}</p>
+              <h3 className="text-3xl font-extrabold" style={{ color: c }}>{t}</h3>
+              <p className="mt-3 text-sm text-[#f6f1ff]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Finishes() {
+  const f = [
+    ["Gloss", "₹65,000+", "from-[#ff2e93] to-[#7b2cff]"],
+    ["Satin", "₹78,000+", "from-[#3a3a46] to-[#8b8b99]"],
+    ["Matte", "₹82,000+", "from-[#1f1f24] to-[#4a4a55]"],
+    ["Colour-shift", "₹1,25,000+", "from-[#00e5ff] via-[#7b2cff] to-[#c6ff00]"],
+  ];
+  return (
+    <section id="finishes" className="bg-[#f6f1ff] px-5 py-24 font-bricolage">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="text-5xl font-extrabold tracking-tight text-[#111014] md:text-6xl">Pick a finish</h2>
+        <p className="mt-3 text-[#111014]/60">Full respray prices for a mid-size hatchback. SUVs and sedans quoted after inspection.</p>
+        <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">
+          {f.map(([t, pr, g], i) => (
+            <Reveal key={t} delay={i * 0.07} variant="scale">
+              <div className={`aspect-square rounded-3xl bg-gradient-to-br ${g} shadow-lg`} />
+              <h3 className="mt-3 text-xl font-extrabold text-[#111014]">{t}</h3>
+              <p className="text-[#111014]/60">{pr}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Crew() {
+  return (
+    <section id="crew" className="bg-[#111014] px-5 py-24 font-bricolage text-[#f6f1ff]">
+      <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+        {[
+          ["Took my boring silver hatch to a chameleon purple. People stop me at signals now.", "Aditi", "#ff2e93"],
+          ["Matched a 20-year-old factory colour perfectly. You can't see where the repair ends.", "Karan", "#00e5ff"],
+          ["Matte black on the bike tank and fenders. Flawless, zero orange peel.", "Sid", "#c6ff00"],
+        ].map(([q, n, c], i) => (
+          <Reveal key={n} delay={i * 0.08}>
+            <figure className="h-full rounded-3xl border-2 p-7" style={{ borderColor: c }}>
+              <blockquote className="text-xl font-semibold leading-snug">“{q}”</blockquote>
+              <figcaption className="mt-5 font-extrabold" style={{ color: c }}>— {n}</figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#111014] font-bricolage text-[#f6f1ff]/60">
@@ -223,6 +296,9 @@ export default function AutoWorkshop08() {
         <Chips />
         <Builds />
         <Services />
+        <Booth />
+        <Finishes />
+        <Crew />
         <Quote />
       </main>
       <Footer />

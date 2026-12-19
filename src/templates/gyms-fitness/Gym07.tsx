@@ -185,6 +185,57 @@ function DropIn() {
   );
 }
 
+function OnRamp() {
+  const w = [
+    ["Week 1", "Movement basics", "Squat, hinge, press and the nine foundational lifts."],
+    ["Week 2", "Gymnastics & engine", "Pull-ups, ring rows, rowing and bike pacing."],
+    ["Week 3", "Barbell skills", "Clean, jerk and snatch progressions with an empty bar."],
+    ["Week 4", "First WODs", "Scaled class workouts with your coach beside you."],
+  ];
+  return (
+    <section id="on-ramp" className="bg-[#1a1a1a] px-5 py-24 font-work-sans text-[#ececec]">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-barlow-condensed text-6xl font-extrabold uppercase">
+          On-ramp <span className="text-[#ff7b00]">in 4 weeks</span>
+        </h2>
+        <p className="mt-4 max-w-xl text-[#ececec]/70">Eight small-group sessions before you join regular classes. ₹4,000, credited to your first month.</p>
+        <div className="mt-12 grid gap-4 md:grid-cols-4">
+          {w.map(([wk, t, d], i) => (
+            <Reveal key={wk} delay={i * 0.1} className="border-t-4 border-[#ff7b00] bg-[#232323] p-6">
+              <p className="font-barlow-condensed text-lg font-bold tracking-widest text-[#ff7b00] uppercase">{wk}</p>
+              <h3 className="mt-2 font-barlow-condensed text-3xl font-extrabold uppercase">{t}</h3>
+              <p className="mt-2 text-sm text-[#ececec]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Schedule() {
+  const s = [
+    ["Mon–Fri", "6:00 · 7:00 · 8:00 · 18:00 · 19:00 · 20:00"],
+    ["Saturday", "8:00 partner WOD · 10:00 open gym"],
+    ["Sunday", "9:00 community workout, all levels"],
+  ];
+  return (
+    <section id="schedule" className="bg-[#ececec] px-5 py-24 font-work-sans">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-barlow-condensed text-6xl font-extrabold text-[#1a1a1a] uppercase">Class times</h2>
+        <div className="mt-10 divide-y-2 divide-[#1a1a1a] border-y-2 border-[#1a1a1a]">
+          {s.map(([d, t], i) => (
+            <Reveal key={d} variant="left" delay={i * 0.08} className="grid gap-2 py-6 md:grid-cols-[220px_1fr]">
+              <p className="font-barlow-condensed text-3xl font-extrabold text-[#1a1a1a] uppercase">{d}</p>
+              <p className="self-center text-lg text-[#1a1a1a]/80">{t}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className={`${concrete} px-5 py-10 font-work-sans text-sm text-[#ececec]/55`}>
@@ -207,6 +258,8 @@ export default function Gym07() {
         <Wod />
         <Programs />
         <Community />
+        <OnRamp />
+        <Schedule />
         <DropIn />
       </main>
       <Footer />

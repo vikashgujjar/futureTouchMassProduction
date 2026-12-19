@@ -4,6 +4,7 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/animations/Reveal";
 import { getPhotos } from "@/lib/images";
+import { CountUp } from "@/components/animations/Motion";
 
 /* Linen Loom — "Slow Fashion Natural": oat & olive journal, Newsreader + Instrument Sans, provenance stories. */
 
@@ -172,6 +173,56 @@ function Letter() {
   );
 }
 
+function Footprint() {
+  const s = [
+    { to: 0, suffix: "", label: "synthetic fibres in any garment" },
+    { to: 85, suffix: "%", label: "less water than conventional cotton" },
+    { to: 42, suffix: "", label: "weaving families paid above fair-trade rates" },
+    { to: 100, suffix: "%", label: "plastic-free packaging" },
+  ];
+  return (
+    <section id="footprint" className="bg-[#efe9dd] px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <p className="font-instrument-sans text-xs tracking-[0.3em] text-[#5c6b3a] uppercase">Field notes</p>
+        <h2 className="mt-3 font-newsreader text-4xl text-[#2a2720]">Our footprint, honestly</h2>
+        <div className="mt-12 grid gap-px bg-[#2a2720]/15 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map((x, i) => (
+            <Reveal key={x.label} variant="fade" delay={i * 0.08} className="bg-[#efe9dd] p-6">
+              <p className="font-newsreader text-6xl text-[#5c6b3a]">
+                <CountUp to={x.to} suffix={x.suffix} />
+              </p>
+              <p className="mt-3 font-instrument-sans text-sm text-[#2a2720]/75">{x.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Mending() {
+  return (
+    <section id="mending" className="bg-[#5c6b3a] px-5 py-24 text-[#efe9dd]">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <Reveal>
+          <h2 className="font-newsreader text-4xl">Free mending, for life</h2>
+          <p className="mt-5 font-instrument-sans text-[#efe9dd]/80">Loose seam, worn elbow, missing button? Post it back or drop it at the studio and we&apos;ll repair it by hand, free, for as long as you own it.</p>
+        </Reveal>
+        <Reveal variant="right" delay={0.1} className="rounded-sm border border-[#efe9dd]/30 p-8 font-instrument-sans">
+          <ol className="space-y-5">
+            {["Book a mend in your account", "Send it with the prepaid label", "Get it back within 14 days"].map((s, i) => (
+              <li key={s} className="flex items-baseline gap-4">
+                <span className="font-newsreader text-3xl italic">{i + 1}</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#2a2720]/15 bg-[#efe9dd] px-5 py-10 font-instrument-sans text-sm text-[#2a2720]/60">
@@ -194,6 +245,8 @@ export default function Boutique05() {
         <Shop />
         <Provenance />
         <Journal />
+        <Footprint />
+        <Mending />
         <Letter />
       </main>
       <Footer />

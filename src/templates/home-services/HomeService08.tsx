@@ -2,7 +2,7 @@ import { Building2, Factory, Hospital, GraduationCap, ShieldCheck, FileCheck2, U
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
@@ -187,6 +187,54 @@ function Proposal() {
   );
 }
 
+function Metrics() {
+  const s = [
+    { to: 4, suffix: "M+", label: "sq ft cleaned every day" },
+    { to: 1800, suffix: "+", label: "trained staff on site" },
+    { to: 99, suffix: "%", label: "audit scores met" },
+    { to: 15, suffix: " min", label: "average response to issues" },
+  ];
+  return (
+    <section id="metrics" className="bg-[#0f1f2e] px-5 py-24 font-manrope text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-manrope text-4xl font-extrabold">Measured, reported, monthly</h2>
+        <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
+          {s.map((x, i) => (
+            <Reveal key={x.label} delay={i * 0.08} className="border-t-2 border-[#34d399] pt-5">
+              <p className="text-4xl font-extrabold text-[#34d399]">
+                <CountUp to={x.to} suffix={x.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-white/65">{x.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f4f6f8] px-5 py-24 font-manrope md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-manrope text-4xl font-extrabold text-[#0f1f2e]">Buyer FAQ</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "How quickly can you mobilise a new site?", content: "Typically in 10 to 14 days, including staff deployment, equipment and SOP sign-off." },
+              { title: "Are staff on your payroll?", content: "Yes. All staff are employed directly with PF, ESI and minimum-wage compliance, with monthly challans shared." },
+              { title: "How is quality tracked?", content: "QR-code checklists at every washroom and zone, with live dashboards and monthly audits." },
+            ]}
+            itemClassName="mb-3 rounded-xl bg-white"
+            buttonClassName="px-5 py-4 font-bold text-[#0f1f2e]"
+            panelClassName="px-5 pb-5 text-[#0f1f2e]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f1f2e] px-5 py-10 font-manrope text-sm text-white/55 md:px-10">
@@ -208,6 +256,8 @@ export default function HomeService08() {
         <Services />
         <Sectors />
         <Compliance />
+        <Metrics />
+        <Faq />
         <Proposal />
       </main>
       <Footer />

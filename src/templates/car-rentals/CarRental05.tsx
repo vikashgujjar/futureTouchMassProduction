@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* AirportGo — "Transit Signage": wayfinding yellow on black, arrow pictograms, departure-board rows. Barlow Condensed + Inter Tight. */
 
@@ -225,6 +226,55 @@ function Book() {
   );
 }
 
+function Steps() {
+  const s = [
+    ["01", "Flight lands", "We track your flight number and adjust for delays automatically."],
+    ["02", "Walk out", "Your driver waits at the arrivals exit with a yellow name board."],
+    ["03", "Meet at pillar", "Car is parked at the pick-up lane, pillar number by SMS."],
+    ["04", "Ride", "Fixed fare, no surge. Pay by UPI or card when you arrive."],
+  ];
+  return (
+    <section id="steps" className="bg-[#111111] px-5 py-24 font-inter-tight text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-barlow-condensed text-6xl font-bold text-white uppercase">
+          Landing <span className="text-[#ffd000]">→</span> leaving
+        </h2>
+        <div className="mt-12 grid gap-1 md:grid-cols-4">
+          {s.map(([n, t, d], i) => (
+            <Reveal key={n} variant="right" delay={i * 0.08} className="bg-[#1b1b1b] p-6">
+              <span className="inline-block bg-[#ffd000] px-2 font-barlow-condensed text-2xl font-bold text-[#111111]">{n}</span>
+              <h3 className="mt-4 font-barlow-condensed text-3xl font-bold uppercase">{t}</h3>
+              <p className="mt-2 text-sm text-white/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#1b1b1b] px-5 py-24 font-inter-tight text-white md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-barlow-condensed text-6xl font-bold text-white uppercase">Help desk</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What if my flight is delayed?", content: "We track it live. Waiting is free for 60 minutes after landing on international flights and 30 minutes on domestic." },
+              { title: "Is the fare really fixed?", content: "Yes. The fare you see at booking is what you pay, including tolls and airport parking." },
+              { title: "Do you have child seats?", content: "Free on request for ages 1 to 6. Add it when you book." },
+            ]}
+            itemClassName="mb-2 border-l-4 border-[#ffd000] bg-[#2b2b2b]"
+            buttonClassName="px-5 py-4 font-barlow-condensed text-2xl font-bold uppercase"
+            panelClassName="px-5 pb-5 text-white/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#111111] px-5 py-10 font-barlow-condensed text-lg tracking-wide text-white/55 uppercase md:px-10">
@@ -247,6 +297,8 @@ export default function CarRental05() {
         <Arrivals />
         <Fares />
         <Terminals />
+        <Steps />
+        <Faq />
         <Book />
       </main>
       <Footer />

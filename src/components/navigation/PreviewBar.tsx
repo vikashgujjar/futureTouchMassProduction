@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, LayoutGrid, Rows3 } from "lucide-react";
 import { useEffect, useState } from "react";
 

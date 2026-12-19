@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 import type { CategorySlug } from "@/types/template";
 import { TemplateCard, type CardData } from "./TemplateCard";

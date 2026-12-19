@@ -228,6 +228,30 @@ function Book() {
   );
 }
 
+function FirstVisit() {
+  const steps = [
+    ["Nadi pariksha", "A pulse reading and conversation with our vaidya to understand your constitution."],
+    ["Oil selection", "Herbal oils warmed and blended for your dosha and the season."],
+    ["Your therapy", "60–90 minutes of synchronised four-hand or single-therapist treatment."],
+    ["Rest & tea", "Time in the courtyard with a herbal infusion before you step back out."],
+  ];
+  return (
+    <section id="first-visit" className="bg-[#3b2a1f] px-6 py-24 text-[#efe4d4] md:px-12">
+      <h2 className="mb-14 font-marcellus text-4xl md:text-5xl">Your first visit</h2>
+      <ol className="grid gap-6 md:grid-cols-4">
+        {steps.map(([t, d], i) => (
+          <Reveal as="li" key={t} delay={i * 0.1} className="rounded-[2rem] border border-[#efe4d4]/15 p-6">
+            <span className="grid size-12 place-items-center rounded-full bg-[#b8583a] font-marcellus text-xl">{i + 1}</span>
+            <h3 className="mt-6 font-marcellus text-2xl">{t}</h3>
+            <p className="mt-2 font-mulish text-sm text-[#efe4d4]/70">{d}</p>
+          </Reveal>
+        ))}
+      </ol>
+      <p className="mt-10 font-mulish text-sm text-[#e09a7c]">Please arrive 15 minutes early, and avoid a heavy meal two hours before your therapy.</p>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer id="visit" className="bg-[#3b2a1f] px-6 py-16 text-[#efe4d4] md:px-12">
@@ -272,6 +296,7 @@ export default function BeautySalon09() {
           <Therapies />
           <Quote />
           <Retreats />
+          <FirstVisit />
           <Book />
         </main>
         <Footer />

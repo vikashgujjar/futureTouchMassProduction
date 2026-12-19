@@ -227,6 +227,58 @@ function Book() {
   );
 }
 
+function Method() {
+  const steps = [
+    ["01", "Consult", "Ten minutes, hair dry. We look at growth patterns, density and how you actually style it."],
+    ["02", "Wash", "Cleanse and condition matched to scalp and porosity, not a default shampoo."],
+    ["03", "Cut", "Sectioned dry or wet depending on texture. Checked in movement before we finish."],
+    ["04", "Teach", "We show you the two-minute routine that keeps the shape between visits."],
+  ];
+  return (
+    <section id="method" className="bg-[#111] px-5 py-24 font-space-grotesk text-[#f6f5f2] md:px-8">
+      <div className="grid grid-cols-12 gap-y-6 border-b border-[#f6f5f2]/30 pb-4">
+        <h2 className="col-span-12 text-5xl font-bold tracking-tight md:col-span-6 md:text-7xl">Method</h2>
+        <p className="col-span-12 self-end text-sm text-[#f6f5f2]/60 md:col-span-4 md:col-start-9">Every appointment follows the same four steps. 60 minutes, no rushing.</p>
+      </div>
+      <ol className="grid border-l border-[#f6f5f2]/30 md:grid-cols-4">
+        {steps.map(([n, t, d], i) => (
+          <Reveal as="li" key={n} delay={i * 0.08} className="border-r border-b border-[#f6f5f2]/30 p-6">
+            <span className="text-sm text-[#e3321b]">{n}</span>
+            <h3 className="mt-10 text-3xl font-bold">{t}</h3>
+            <p className="mt-3 text-sm text-[#f6f5f2]/65">{d}</p>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Facts() {
+  const facts = [
+    ["Opened", "2016"],
+    ["Chairs", "6"],
+    ["Cuts a year", "9,400"],
+    ["Return rate", "82%"],
+  ];
+  return (
+    <section id="facts" className="bg-[#f6f5f2] px-5 py-24 font-space-grotesk text-[#111] md:px-8">
+      <h2 className="border-b border-black pb-4 text-5xl font-bold tracking-tight md:text-7xl">Facts</h2>
+      <dl className="grid grid-cols-2 md:grid-cols-4">
+        {facts.map(([k, v], i) => (
+          <Reveal key={k} delay={i * 0.06} className="border-b border-black py-8 pr-4 md:border-r md:pl-4 md:first:pl-0 md:last:border-r-0">
+            <dt className="text-sm text-[#111]/60">{k}</dt>
+            <dd className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">{v}</dd>
+          </Reveal>
+        ))}
+      </dl>
+      <p className="mt-6 max-w-xl text-sm text-[#111]/60">
+        <span className="mr-2 inline-block size-2.5 bg-[#e3321b] align-middle" aria-hidden />
+        Return rate: clients who book again within four months.
+      </p>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#f6f5f2] px-5 pt-16 pb-8 font-space-grotesk text-sm text-[#111] md:px-8">
@@ -269,6 +321,8 @@ export default function BeautySalon03() {
         <Index />
         <Studio />
         <Team />
+        <Method />
+        <Facts />
         <Book />
       </main>
       <Footer />

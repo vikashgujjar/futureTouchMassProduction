@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float, CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* CoolAir HVAC — "Cool Tech": ice blue, navy, frosted glass panels, thermostat readout, AMC tiers. Space Grotesk. */
 
@@ -174,6 +175,52 @@ function Book() {
   );
 }
 
+function Signs() {
+  const s = [
+    ["Weak cooling", "Room takes over 30 minutes to cool, or never quite gets there."],
+    ["Water dripping", "Leaks from the indoor unit usually mean a blocked drain pipe."],
+    ["Strange noises", "Rattling, buzzing or squealing from either unit."],
+    ["Rising bills", "A clogged coil can raise power use by 15% or more."],
+  ];
+  return (
+    <section id="signs" className="bg-[#eef6ff] px-5 py-24 font-space-grotesk md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-space-grotesk text-4xl font-bold text-[#0b1d3d] md:text-5xl">Signs your AC needs a service</h2>
+        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d]) => (
+            <StaggerItem key={t} className="rounded-2xl border border-white/60 bg-white/60 p-6 shadow-[0_10px_40px_-20px_#2563eb] backdrop-blur">
+              <h3 className="text-lg font-bold text-[#1e40af]">{t}</h3>
+              <p className="mt-2 text-sm text-[#0b1d3d]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24 font-space-grotesk md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-space-grotesk text-4xl font-bold text-[#0b1d3d] md:text-5xl">AC questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "How often should I service my AC?", content: "Every 3 to 4 months in heavy summer use, and before the season starts. Filters should be rinsed every two weeks." },
+              { title: "Is a gas top-up needed every year?", content: "No. A sealed system shouldn't lose gas. If it's low, there's a leak, and we find and fix it first." },
+              { title: "Do you service all brands?", content: "Yes, split, window and cassette units from all major brands, plus inverter models." },
+            ]}
+            itemClassName="mb-3 rounded-2xl bg-[#eef6ff]"
+            buttonClassName="px-6 py-5 font-semibold text-[#0b1d3d]"
+            panelClassName="px-6 pb-5 text-[#0b1d3d]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0b1d3d] px-5 py-10 font-space-grotesk text-sm text-white/55 md:px-10">
@@ -195,6 +242,8 @@ export default function HomeService03() {
         <Services />
         <Amc />
         <Brands />
+        <Signs />
+        <Faq />
         <Book />
       </main>
       <Footer />

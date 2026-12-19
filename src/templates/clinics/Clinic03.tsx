@@ -2,7 +2,7 @@ import { Sparkles, Smile, ShieldCheck, Clock, Star } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
@@ -194,6 +194,53 @@ function Book() {
   );
 }
 
+function Tech() {
+  const t = [
+    ["Digital X-ray", "Up to 90% less radiation than film, with images on screen in seconds."],
+    ["Intraoral scanner", "3D scans instead of messy impression trays for aligners and crowns."],
+    ["Rotary endodontics", "Faster, more comfortable root canals, often in a single visit."],
+    ["Sterilisation room", "Class-B autoclave with every pouch sealed and dated."],
+  ];
+  return (
+    <section id="technology" className="bg-white px-5 py-24 font-outfit md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-outfit text-5xl font-bold text-[#0b2a26]">Gentle by design</h2>
+        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.map(([h, d]) => (
+            <StaggerItem key={h} className="rounded-3xl border border-[#14b8a6]/30 bg-[#f2fbf8] p-7">
+              <span className="inline-block rounded-full bg-[#14b8a6] px-3 py-1 text-xs font-semibold text-white">In-clinic</span>
+              <h3 className="mt-4 text-xl font-bold text-[#0b2a26]">{h}</h3>
+              <p className="mt-2 text-sm text-[#0b2a26]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f2fbf8] px-5 py-24 font-outfit md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-outfit text-5xl font-bold text-[#0b2a26]">Smile questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Does teeth whitening damage enamel?", content: "Professional whitening under supervision is safe for enamel. Some people feel short-term sensitivity, which settles within a day or two." },
+              { title: "How long do clear aligners take?", content: "Most cases take 6 to 18 months. You'll see a 3D preview of the result before you start." },
+              { title: "Do you offer EMI?", content: "Yes, zero-cost EMI over 6 or 12 months on treatments above ₹15,000." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white px-2"
+            buttonClassName="px-6 py-4 text-lg font-semibold text-[#0b2a26]"
+            panelClassName="px-6 pb-5 text-[#0b2a26]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-white px-5 pb-10 font-outfit text-sm text-[#0b2a26]/55 md:px-10">
@@ -215,6 +262,8 @@ export default function Clinic03() {
         <Treatments />
         <Stories />
         <Pricing />
+        <Tech />
+        <Faq />
         <Book />
       </main>
       <Footer />

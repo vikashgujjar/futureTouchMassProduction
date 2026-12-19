@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp, Parallax } from "@/components/animations/Motion";
-import { BandCalc } from "./BandCalc";
+import { BandCalc } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Elevate IELTS & Careers — "Career Pathway": soft violet, deep indigo, a five-step route line, band calculator. Sora + Newsreader. */
 
@@ -170,6 +171,57 @@ function Counsel() {
   );
 }
 
+function Batches() {
+  const b = [
+    ["Weekday morning", "Mon–Fri · 7:00–9:00", "6 weeks", "₹14,500"],
+    ["Weekday evening", "Mon–Fri · 19:00–21:00", "6 weeks", "₹14,500"],
+    ["Weekend intensive", "Sat–Sun · 10:00–14:00", "5 weekends", "₹16,000"],
+    ["1-to-1 online", "Flexible", "20 hours", "₹22,000"],
+  ];
+  return (
+    <section id="batches" className="bg-white px-5 py-24 font-sora md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-sora text-4xl font-semibold text-[#170f3a] md:text-5xl">
+          IELTS batches <span className="font-newsreader font-normal text-[#5b2be0] italic">this month</span>
+        </h2>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {b.map(([t, w, d, p], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.08} className="rounded-3xl bg-[#f8f6ff] p-6">
+              <h3 className="text-lg font-semibold text-[#170f3a]">{t}</h3>
+              <p className="mt-2 text-sm text-[#170f3a]/65">{w}</p>
+              <p className="text-sm text-[#170f3a]/65">{d}</p>
+              <p className="mt-4 text-2xl font-semibold text-[#5b2be0]">{p}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-[#170f3a]/55">Includes 8 full mock tests with band-score feedback. Exam fee paid separately.</p>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f8f6ff] px-5 py-24 font-sora md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-sora text-4xl font-semibold text-[#170f3a] md:text-5xl">Questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Academic or General Training?", content: "Academic for university admissions; General Training for work visas and most permanent-residence applications. We'll confirm in your counselling session." },
+              { title: "How long is an IELTS score valid?", content: "Two years from the test date for most universities and immigration authorities." },
+              { title: "Do you help with university applications?", content: "Yes. Our counsellors shortlist universities, review your SOP and guide you through visa documentation." },
+            ]}
+            itemClassName="mb-3 rounded-2xl bg-white"
+            buttonClassName="px-6 py-5 font-semibold text-[#170f3a]"
+            panelClassName="px-6 pb-5 text-[#170f3a]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#170f3a] px-5 py-10 font-sora text-sm text-white/55 md:px-10">
@@ -191,6 +243,8 @@ export default function Academy10() {
         <Pathway />
         <Bands />
         <Destinations />
+        <Batches />
+        <Faq />
         <Counsel />
       </main>
       <Footer />

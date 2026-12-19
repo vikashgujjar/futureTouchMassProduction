@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { ScrollZoom } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
@@ -185,6 +185,53 @@ function Start() {
   );
 }
 
+function Packages() {
+  const p = [
+    ["Single room", "from ₹2.5 L", "Concept, 3D render, furniture and styling for one room."],
+    ["2BHK", "from ₹9 L", "Full design, modular kitchen, wardrobes and site supervision."],
+    ["Villa", "On request", "Architecture tie-up, custom joinery and art curation."],
+  ];
+  return (
+    <section id="packages" className="bg-white px-5 py-24 font-hanken md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-gloock text-5xl text-[#2a211c] md:text-6xl">Design packages</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {p.map(([t, pr, d], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.1} className={`p-8 ${i === 1 ? "bg-[#c2643f] text-white" : "bg-[#f7f3ee] text-[#2a211c]"}`}>
+              <h3 className="font-gloock text-3xl">{t}</h3>
+              <p className="mt-2 text-lg font-semibold opacity-90">{pr}</p>
+              <p className="mt-4 text-sm opacity-75">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-[#2a211c]/55">Indicative, excluding civil work. Final quote after a site visit.</p>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f7f3ee] px-5 py-24 font-hanken md:px-10">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-gloock text-5xl text-[#2a211c] md:text-6xl">Questions</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "How long does a 2BHK take?", content: "About 10 weeks from design sign-off to handover, with modular furniture made in our factory in parallel." },
+              { title: "Can I reuse my existing furniture?", content: "Yes. We often restore or reupholster pieces with sentimental value and design around them." },
+              { title: "Is there a warranty?", content: "Ten years on modular kitchens and wardrobes, and one year on all site work." },
+            ]}
+            itemClassName="border-b border-[#2a211c]/15"
+            buttonClassName="py-5 font-gloock text-xl text-[#2a211c]"
+            panelClassName="pb-5 text-[#2a211c]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#2a211c] px-5 py-12 font-hanken text-sm text-[#f7f3ee]/55 md:px-10">
@@ -206,6 +253,8 @@ export default function HomeService05() {
         <Rooms />
         <Process />
         <Studio />
+        <Packages />
+        <Faq />
         <Start />
       </main>
       <Footer />

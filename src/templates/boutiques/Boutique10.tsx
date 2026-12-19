@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Rang Mahal Textiles — "Vibrant Bazaar": saffron, rani pink & teal colour blocks, Abril Fatface + Poppins. */
 
@@ -161,6 +162,82 @@ function Bulk() {
   );
 }
 
+function Process() {
+  const s = [
+    ["Spin", "Cotton and silk yarn hand-spun on the charkha.", "#ff9f1c"],
+    ["Dye", "Natural dyes: indigo, madder, turmeric and pomegranate.", "#e6007e"],
+    ["Weave", "Pit looms in Varanasi, Chanderi and Pochampally.", "#0b5563"],
+    ["Finish", "Washed, sun-dried and checked metre by metre.", "#ffd23f"],
+  ];
+  return (
+    <section id="process" className="bg-[#fff3e0] px-5 py-24 font-poppins">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-abril text-6xl text-[#0b5563]">From yarn to bolt</h2>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d, c], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.08} className="h-full">
+              <div className="h-full rounded-3xl p-8" style={{ background: c, color: c === "#0b5563" || c === "#e6007e" ? "#fff" : "#0b0b0b" }}>
+                <p className="font-abril text-5xl">{i + 1}</p>
+                <h3 className="mt-4 text-2xl font-bold">{t}</h3>
+                <p className="mt-2 text-sm opacity-85">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Prices() {
+  const t = [
+    ["10–49 m", "List price"],
+    ["50–199 m", "12% off"],
+    ["200–499 m", "20% off"],
+    ["500 m +", "Quoted per order"],
+  ];
+  return (
+    <section id="trade-prices" className="bg-[#0b5563] px-5 py-24 font-poppins text-white">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+        <div>
+          <h2 className="font-abril text-6xl">Trade pricing</h2>
+          <p className="mt-4 max-w-md text-white/75">For boutiques, designers and interior studios. Mix weaves within one order; the discount applies to the total metres.</p>
+        </div>
+        <div className="overflow-hidden rounded-3xl border-2 border-[#ffd23f]">
+          {t.map(([q, d], i) => (
+            <Reveal key={q} variant="right" delay={i * 0.07} className={`flex justify-between px-6 py-5 ${i % 2 ? "bg-white/5" : ""}`}>
+              <span className="font-semibold">{q}</span>
+              <span className="text-[#ffd23f]">{d}</span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#fff3e0] px-5 py-24 font-poppins">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-abril text-6xl text-[#e6007e]">Good to know</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Can I order swatches first?", content: "Yes. A swatch card of up to 12 weaves costs ₹600, refunded on your first bulk order." },
+              { title: "How long does a bulk order take?", content: "In-stock weaves ship in 5 days. Custom colours take 4–6 weeks on the loom." },
+              { title: "Will colours match between batches?", content: "Natural dyes vary slightly. Order everything you need in one batch for a perfect match." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border-2 border-[#0b5563] bg-white"
+            buttonClassName="px-6 py-4 font-semibold text-[#0b5563]"
+            panelClassName="px-6 pb-5 text-[#0b5563]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0b5563] font-poppins text-sm text-white/70">
@@ -186,6 +263,9 @@ export default function Boutique10() {
         <Strip />
         <Weaves />
         <Weavers />
+        <Process />
+        <Prices />
+        <Faq />
         <Bulk />
       </main>
       <Footer />

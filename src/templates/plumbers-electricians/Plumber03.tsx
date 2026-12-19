@@ -253,6 +253,38 @@ function Book() {
   );
 }
 
+function Areas() {
+  const areas = ["Lajpat Nagar", "Defence Colony", "Greater Kailash", "Malviya Nagar", "Hauz Khas", "Saket", "Kalkaji", "Green Park", "Jangpura", "South Extension"];
+  return (
+    <section id="areas" className="bg-white px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-young-serif text-4xl text-[#1f2a2a] md:text-5xl">Where we work</h2>
+        <p className="mt-3 text-center font-caveat text-2xl text-[#0f766e]">same neighbourhoods since 1992!</p>
+        <Reveal className="mt-10 flex flex-wrap justify-center gap-3">
+          {areas.map((a) => (
+            <span key={a} className="rounded-full border-2 border-[#0f766e]/20 bg-[#f8f1e4] px-5 py-2 font-nunito font-semibold text-[#1f2a2a]">
+              {a}
+            </span>
+          ))}
+        </Reveal>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {[
+            ["Mon – Sat", "8 am – 8 pm", "Regular visits and fittings"],
+            ["Sunday", "9 am – 2 pm", "Repairs only"],
+            ["Emergencies", "Any time", "Leaks, bursts and blockages"],
+          ].map(([d, h, n], i) => (
+            <Reveal key={d} delay={i * 0.08} className="rounded-3xl bg-[#f8f1e4] p-6 text-center font-nunito">
+              <p className="font-young-serif text-2xl text-[#1f2a2a]">{d}</p>
+              <p className="mt-1 text-xl font-bold text-[#0f766e]">{h}</p>
+              <p className="mt-1 text-sm text-[#1f2a2a]/65">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#f8f1e4] px-5 py-14 font-nunito text-[#1f2a2a]/70">
@@ -286,6 +318,7 @@ export default function Plumber03() {
         <Pledge />
         <Family />
         <Neighbours />
+        <Areas />
         <Book />
       </main>
       <Footer />

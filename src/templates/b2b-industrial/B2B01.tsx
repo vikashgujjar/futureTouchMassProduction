@@ -207,6 +207,57 @@ function Rfq() {
   );
 }
 
+function Industries() {
+  const i = [
+    ["IND-01", "Automotive", "Transmission shafts, brake components, EV motor housings"],
+    ["IND-02", "Aerospace", "Brackets and fittings in titanium and 7075 aluminium"],
+    ["IND-03", "Medical", "Implant-grade stainless and PEEK instrument parts"],
+    ["IND-04", "Energy", "Valve bodies, flanges and turbine components"],
+  ];
+  return (
+    <section id="industries" className="bg-[#eef0f2] px-5 py-24 font-plex-sans md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-jetbrains text-xs tracking-widest text-[#ff5f1f] uppercase">{"// sectors served"}</p>
+        <h2 className="mt-3 font-plex-sans text-4xl font-semibold text-[#14181c] md:text-5xl">Industries we machine for</h2>
+        <div className="mt-12 grid gap-px border border-[#14181c]/15 bg-[#14181c]/15 sm:grid-cols-2 lg:grid-cols-4">
+          {i.map(([c, t, d], n) => (
+            <Reveal key={c} delay={n * 0.08} className="bg-white p-6">
+              <p className="font-jetbrains text-xs text-[#ff5f1f]">{c}</p>
+              <h3 className="mt-3 text-xl font-semibold text-[#14181c]">{t}</h3>
+              <p className="mt-2 text-sm text-[#14181c]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Workflow() {
+  const s = [
+    ["01", "Drawing review", "DFM feedback within 24 hours of your RFQ."],
+    ["02", "First article", "Sample parts with a full dimensional report."],
+    ["03", "Production", "SPC on critical dimensions, every batch."],
+    ["04", "Dispatch", "Packed to spec with CoC and material certs."],
+  ];
+  return (
+    <section id="workflow" className="bg-[#14181c] px-5 py-24 font-plex-sans text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-plex-sans text-4xl font-semibold md:text-5xl">From drawing to dispatch</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-4">
+          {s.map(([n, t, d], i) => (
+            <Reveal key={n} variant="right" delay={i * 0.08} className="border-l border-dashed border-[#ff5f1f]/60 pl-5">
+              <p className="font-jetbrains text-3xl text-[#ff5f1f]">{n}</p>
+              <h3 className="mt-3 text-lg font-semibold">{t}</h3>
+              <p className="mt-2 text-sm text-white/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#14181c] px-5 py-10 font-jetbrains text-xs text-white/50 md:px-10">
@@ -228,6 +279,8 @@ export default function B2B01() {
         <Capabilities />
         <Machines />
         <Quality />
+        <Industries />
+        <Workflow />
         <Rfq />
       </main>
       <Footer />

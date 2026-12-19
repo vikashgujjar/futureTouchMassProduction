@@ -172,6 +172,59 @@ function Prenota() {
   );
 }
 
+function Sunday() {
+  const c = [
+    ["Antipasti", "Bruschetta, burrata and marinated vegetables for the table"],
+    ["Primi", "Nonna's lasagne, baked in the big copper tray"],
+    ["Secondi", "Slow-roast chicken with rosemary potatoes"],
+    ["Dolci", "Tiramisù and a pot of moka coffee"],
+  ];
+  return (
+    <section id="sunday" className="bg-[#efe0c9] px-5 py-24 font-work-sans md:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <div>
+          <p className="font-caveat text-3xl text-[#c0522b]">ogni domenica</p>
+          <h2 className="font-young-serif text-4xl text-[#2b1d14] md:text-5xl">Sunday family lunch</h2>
+          <p className="mt-4 text-[#2b1d14]/75">Long tables, sharing platters and no menus. Four courses, served the way Nonna did. ₹1,450 per person, children under 10 eat free.</p>
+        </div>
+        <Reveal variant="right" className="rounded-sm border-2 border-dashed border-[#c0522b]/40 bg-[#f6ead9] p-8">
+          {c.map(([t, d]) => (
+            <div key={t} className="border-b border-[#2b1d14]/10 py-4 last:border-0">
+              <h3 className="font-young-serif text-xl text-[#c0522b]">{t}</h3>
+              <p className="text-[#2b1d14]/75">{d}</p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Hours() {
+  const h = [
+    ["Pranzo", "Tue – Sun", "12:00 – 15:30"],
+    ["Cena", "Tue – Sun", "19:00 – 23:00"],
+    ["Chiuso", "Monday", "Nonna rests"],
+  ];
+  return (
+    <section id="hours" className="bg-[#f6ead9] px-5 py-24 font-work-sans md:px-8">
+      <div className="mx-auto max-w-4xl text-center">
+        <h2 className="font-young-serif text-4xl text-[#2b1d14] md:text-5xl">When we&apos;re open</h2>
+        <p className="mt-2 font-caveat text-2xl text-[#7a4a2a]">12 Hauz Khas Village, New Delhi</p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          {h.map(([t, d, tm], i) => (
+            <Reveal key={t} variant="up" delay={i * 0.08} className="rounded-2xl bg-[#efe0c9] p-6">
+              <p className="font-caveat text-3xl text-[#c0522b]">{t}</p>
+              <p className="mt-1 font-young-serif text-lg text-[#2b1d14]">{d}</p>
+              <p className="text-sm text-[#2b1d14]/70">{tm}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#2b1d14] px-5 py-10 font-work-sans text-sm text-[#f6ead9]/60 md:px-8">
@@ -193,6 +246,8 @@ export default function Restaurant03() {
         <Nonna />
         <Pasta />
         <Specials />
+        <Sunday />
+        <Hours />
         <Prenota />
       </main>
       <Footer />

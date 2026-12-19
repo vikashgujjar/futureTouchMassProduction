@@ -200,6 +200,53 @@ function Reserve() {
   );
 }
 
+function Woods() {
+  const w = [
+    ["Oak", "Long, steady heat for the 14-hour brisket and lamb shoulder."],
+    ["Mango wood", "Sweet, mellow smoke that suits fish and vegetables."],
+    ["Coconut husk", "Fierce, fast flame for flatbreads and charred greens."],
+  ];
+  return (
+    <section id="woods" className="bg-[#1c1714] px-5 py-24 font-inter-tight md:px-10 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs tracking-[0.35em] text-[#e8743b] uppercase">What we burn</p>
+        <h2 className="mt-4 font-dm-serif text-5xl leading-tight text-[#f3ebe1] md:text-6xl">Three woods, one fire</h2>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {w.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.1} className="rounded-2xl border border-[#e8743b]/25 bg-[#141110] p-8 shadow-[0_0_60px_-30px_#e8743b]">
+              <h3 className="font-dm-serif text-3xl text-[#f3ebe1]">{t}</h3>
+              <p className="mt-3 text-[#f3ebe1]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const q = [
+    ["The smoked pork belly with burnt honey is the best thing I've eaten this year.", "Ritika · Google review"],
+    ["Sit at the counter and watch the fire. It's dinner and theatre.", "Dev · Google review"],
+    ["Proper wood-fire cooking, no shortcuts. The bread alone is worth the trip.", "Ankur · Google review"],
+  ];
+  return (
+    <section id="reviews" className="bg-[#141110] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-dm-serif text-5xl leading-tight text-[#f3ebe1] md:text-6xl">From the counter</h2>
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
+          {q.map(([t, n], i) => (
+            <Reveal key={n} variant="fade" delay={i * 0.1} className="border-l-2 border-[#e8743b] pl-6">
+              <p className="font-dm-serif text-xl text-[#f3ebe1]">&ldquo;{t}&rdquo;</p>
+              <p className="mt-4 text-sm text-[#f3ebe1]/50">{n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#f3ebe1]/10 bg-[#0c0a09] px-5 py-10 font-inter-tight text-sm text-[#f3ebe1]/50 md:px-10">
@@ -221,6 +268,8 @@ export default function Restaurant01() {
         <Fire />
         <Menu />
         <Room />
+        <Woods />
+        <Reviews />
         <Reserve />
       </main>
       <Footer />

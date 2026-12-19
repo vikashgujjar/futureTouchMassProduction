@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Little Sprouts Pediatrics — "Playful Pediatric": sunny yellow, sky blue, floating shapes, chunky rounded cards. Fredoka. */
 
@@ -182,6 +183,53 @@ function Book() {
   );
 }
 
+function Comfort() {
+  const c = [
+    ["Play corner", "Blocks, books and a fish tank to make the wait fly by.", "#ffcc33"],
+    ["Brave stickers", "Every vaccine earns a sticker and a spot on the brave wall.", "#3aa0ff"],
+    ["Feeding room", "A quiet, private room for nursing and changing.", "#bfe3ff"],
+    ["Sick & well rooms", "Separate waiting areas so healthy babies stay healthy.", "#ffcc33"],
+  ];
+  return (
+    <section id="comfort" className="bg-white px-5 py-24 font-fredoka md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-fredoka text-5xl font-semibold text-[#1f2d4d]">Made for little ones</h2>
+        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {c.map(([t, d, col]) => (
+            <StaggerItem key={t} className="rounded-[2rem] border-4 border-[#1f2d4d] bg-white p-6 shadow-[6px_6px_0_#1f2d4d]">
+              <div className="size-12 rounded-2xl" style={{ background: col }} />
+              <h3 className="mt-4 text-2xl font-semibold text-[#1f2d4d]">{t}</h3>
+              <p className="mt-2 text-[#1f2d4d]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#eaf5ff] px-5 py-24 font-fredoka md:px-8">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-fredoka text-5xl font-semibold text-[#1f2d4d]">Parent questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What if my child gets sick at night?", content: "Call our 24-hour paediatric helpline. A doctor will advise you and, if needed, meet you at our partner hospital's emergency." },
+              { title: "Do you follow the national vaccine schedule?", content: "Yes, along with the Indian Academy of Pediatrics recommendations. We send reminders a week before each dose." },
+              { title: "Can we book a newborn home visit?", content: "Yes, for babies in their first two weeks, within 8 km of the clinic." },
+            ]}
+            itemClassName="mb-3 rounded-3xl border-4 border-[#1f2d4d] bg-white"
+            buttonClassName="px-6 py-4 text-lg font-semibold text-[#1f2d4d]"
+            panelClassName="px-6 pb-5 text-[#1f2d4d]/75"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1f2d4d] px-5 py-10 font-fredoka text-white/65 md:px-8">
@@ -203,6 +251,8 @@ export default function Clinic05() {
         <Care />
         <Vaccines />
         <Team />
+        <Comfort />
+        <Faq />
         <Book />
       </main>
       <Footer />

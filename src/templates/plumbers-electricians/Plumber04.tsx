@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
-import { Parallax } from "@/components/animations/Motion";
+import { Parallax, CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Spark Electric Co. — "High-Voltage Mono": black, one electric yellow, giant condensed type. */
 
@@ -194,6 +195,49 @@ function Hire() {
   );
 }
 
+function Numbers() {
+  const n = [
+    [3800, "+", "Homes rewired"],
+    [0, "", "Failed inspections"],
+    [24, "/7", "Emergency line"],
+    [15, " yrs", "Licensed"],
+  ];
+  return (
+    <section id="numbers" className="bg-[#ffe600] px-5 py-24 text-[#0a0a0a] md:px-10">
+      <div className="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {n.map(([v, s, l]) => (
+          <Reveal key={l as string} className="border-l-4 border-[#0a0a0a] pl-5">
+            <CountUp to={v as number} suffix={s as string} className="font-bebas text-8xl leading-none md:text-9xl" />
+            <p className="font-inter-tight text-sm font-semibold uppercase">{l as string}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#0a0a0a] px-5 py-24 text-white md:px-10">
+      <h2 className="font-bebas text-7xl md:text-9xl">
+        Asked <span className="text-[#ffe600]">a lot</span>
+      </h2>
+      <Reveal className="mt-10 max-w-4xl">
+        <Accordion
+          items={[
+            { title: "Are your electricians licensed?", content: "Every electrician holds a state wireman licence, and our supervisor holds a Class-A contractor licence. Ask for the number on arrival; we're happy to show it." },
+            { title: "Do you handle MCB tripping that keeps coming back?", content: "Yes. We trace the faulty circuit with an insulation tester instead of just swapping the breaker, and fix the actual cause." },
+            { title: "Can you add circuits for an AC or EV charger?", content: "Yes. We check your sanctioned load first, then run a dedicated circuit with the right cable size and protection." },
+          ]}
+          itemClassName="border-b border-white/20"
+          buttonClassName="py-6 font-bebas text-3xl tracking-wide md:text-4xl"
+          panelClassName="pb-6 font-inter-tight text-white/70"
+        />
+      </Reveal>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="overflow-hidden bg-[#ffe600] px-5 pt-12 text-[#0a0a0a] md:px-10">
@@ -218,6 +262,8 @@ export default function Plumber04() {
         <Services />
         <Work />
         <Rates />
+        <Numbers />
+        <Faq />
         <Hire />
       </main>
       <Footer />

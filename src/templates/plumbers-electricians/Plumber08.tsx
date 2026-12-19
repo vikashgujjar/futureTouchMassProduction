@@ -5,7 +5,8 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp, Parallax } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
-import { SolarCalculator } from "./SolarCalculator";
+import { SolarCalculator } from "@/templates/widgets";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* BrightSpark Solar — "Solar Energy": sunrise cream, orange & forest green, live savings calculator. */
 
@@ -204,6 +205,58 @@ function Survey() {
   );
 }
 
+function Subsidy() {
+  const rows = [
+    ["1 kW", "₹30,000"],
+    ["2 kW", "₹60,000"],
+    ["3 kW and above", "₹78,000 (maximum)"],
+  ];
+  return (
+    <section id="subsidy" className="bg-[#fff6e8] px-5 py-24 font-outfit">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <Reveal>
+          <p className="text-sm font-semibold tracking-widest text-[#ff8a00] uppercase">Government subsidy</p>
+          <h2 className="mt-2 text-4xl font-bold tracking-tight text-[#173b2b] md:text-5xl">We file the paperwork. You get the subsidy.</h2>
+          <p className="mt-4 text-[#173b2b]/70">Homes installing rooftop solar can claim a central government subsidy, paid directly to your bank account after commissioning. We handle the portal registration, DISCOM approval and net-meter application.</p>
+        </Reveal>
+        <Reveal delay={0.1} className="overflow-hidden rounded-3xl bg-white shadow-xl shadow-[#ff8a00]/10">
+          <div className="bg-[#173b2b] px-6 py-4 text-sm font-semibold text-white">Residential subsidy by system size</div>
+          {rows.map(([k, v]) => (
+            <div key={k} className="flex justify-between border-b border-[#173b2b]/10 px-6 py-4 last:border-0">
+              <span className="text-[#173b2b]">{k}</span>
+              <span className="font-bold text-[#ff8a00]">{v}</span>
+            </div>
+          ))}
+          <p className="px-6 pb-5 text-xs text-[#173b2b]/55">Indicative figures for grid-connected homes. Final amount is set by the scheme at the time of approval.</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 py-24 font-outfit">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center text-4xl font-bold tracking-tight text-[#173b2b] md:text-5xl">Solar questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Will it work on cloudy or rainy days?", content: "Yes, at lower output. Over a year, monsoon months are balanced by strong summers. Our generation estimates already include local weather data." },
+              { title: "What happens during a power cut?", content: "Grid-tied systems switch off for safety during outages. Add a hybrid inverter with batteries if you need backup." },
+              { title: "How long do panels last?", content: "Panels carry a 25-year performance warranty and usually keep producing well beyond that. Inverters typically last 10–12 years." },
+              { title: "Do I need my society's permission?", content: "For a shared roof, yes. We prepare the structural note and NOC draft your society committee needs." },
+            ]}
+            itemClassName="mb-3 rounded-2xl bg-[#fff6e8] px-6"
+            buttonClassName="py-5 text-lg font-semibold text-[#173b2b]"
+            panelClassName="pb-5 text-[#173b2b]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0f2a1e] px-5 py-14 font-outfit text-white/60">
@@ -235,6 +288,8 @@ export default function Plumber08() {
         <Calculator />
         <Process />
         <Installs />
+        <Subsidy />
+        <Faq />
         <Survey />
       </main>
       <Footer />

@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* EV Care Hub — "Electric Future": clean white, electric green data accents, Space Grotesk. */
 
@@ -211,6 +212,62 @@ function Book() {
   );
 }
 
+function Plans() {
+  const p = [
+    ["Essential", "₹2,499", "/yr", ["Annual battery health report", "Brake & suspension check", "Software update assist"]],
+    ["Plus", "₹5,999", "/yr", ["Everything in Essential", "Coolant & cabin filter", "Free pickup & drop, twice"]],
+    ["Fleet", "Custom", "", ["Uptime-based SLA", "Telematics battery alerts", "Dedicated service bay"]],
+  ] as const;
+  return (
+    <section id="plans" className="bg-[#0d1f17] px-5 py-24 font-space-grotesk text-white">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="max-w-xl text-4xl font-bold tracking-tight">EV care plans</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {p.map(([n, pr, per, f], i) => (
+            <Reveal key={n} delay={i * 0.08} className={`rounded-2xl p-7 ${i === 1 ? "bg-[#16c172] text-[#0d1f17]" : "bg-white/5 ring-1 ring-white/10"}`}>
+              <p className="font-plex-mono text-xs uppercase opacity-70">{n}</p>
+              <p className="mt-4 text-5xl font-bold">
+                {pr}
+                <span className="text-base font-normal opacity-60">{per}</span>
+              </p>
+              <ul className="mt-6 space-y-2 text-sm">
+                {f.map((x) => (
+                  <li key={x} className="flex gap-2">
+                    <span aria-hidden>⚡</span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f7f9f8] px-5 py-24 font-space-grotesk">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-4xl font-bold tracking-tight text-[#0d1f17]">EV owners ask</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Will servicing outside the dealer void my warranty?", content: "No. Routine maintenance at an independent workshop doesn't void your warranty as long as approved parts and procedures are used. We document everything." },
+              { title: "How do you test battery health?", content: "We read the battery management system data and measure cell-level voltages under load, then give you a written state-of-health report." },
+              { title: "Can you repair a battery pack?", content: "For many packs, yes: we can replace faulty modules instead of the whole pack, often at a fraction of the cost." },
+            ]}
+            itemClassName="mb-3 rounded-xl border border-[#0d1f17]/10 bg-white px-5"
+            buttonClassName="py-5 text-lg font-semibold text-[#0d1f17]"
+            panelClassName="pb-5 text-[#0d1f17]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#0d1f17]/10 bg-[#f7f9f8] px-5 py-12 font-space-grotesk text-sm text-[#0d1f17]/60">
@@ -235,6 +292,8 @@ export default function AutoWorkshop06() {
         <Services />
         <Battery />
         <Brands />
+        <Plans />
+        <Faq />
         <Book />
       </main>
       <Footer />

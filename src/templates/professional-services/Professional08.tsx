@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { Float, Tilt } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Pixel & Pine — "Creative Agency": off-black, neon lime, stickers, playful tilted case cards. Bricolage Grotesque + Space Grotesk. */
 
@@ -177,6 +178,57 @@ function Hi() {
   );
 }
 
+function Process() {
+  const s = [
+    ["Sprint 0", "Discover", "Workshops, audits and a one-page brief we both sign."],
+    ["Sprints 1–2", "Make", "Design and build in weekly demos. No big reveal."],
+    ["Sprint 3", "Launch", "QA, launch day and a party, obviously."],
+    ["After", "Grow", "Monthly reports, tests and tweaks."],
+  ];
+  return (
+    <section id="process" className="bg-[#101010] px-5 py-28 font-space-grotesk text-[#f7f7f2] md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-bricolage text-6xl font-extrabold text-[#f7f7f2] md:text-8xl">
+          How we <span className="bg-[#c6ff00] px-2 text-[#101010]">roll</span>
+        </h2>
+        <div className="mt-14 grid gap-6 md:grid-cols-4">
+          {s.map(([w, t, d], i) => (
+            <Reveal key={t} variant="rotate" delay={i * 0.08} className={i % 2 ? "rotate-1" : "-rotate-1"}>
+              <div className="rounded-3xl border-2 border-[#f7f7f2] bg-[#1b1b1b] p-6">
+                <span className="inline-block rounded-full bg-[#c6ff00] px-3 py-1 text-xs font-bold text-[#101010]">{w}</span>
+                <h3 className="mt-4 font-bricolage text-3xl font-extrabold">{t}</h3>
+                <p className="mt-2 text-sm text-[#f7f7f2]/70">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f7f7f2] px-5 py-24 font-space-grotesk md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-bricolage text-6xl font-extrabold text-[#101010] md:text-8xl">FAQ</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "What's your minimum budget?", content: "Projects start at ₹6 lakh for a brand identity and ₹12 lakh for a website. Retainers from ₹2.5 lakh a month." },
+              { title: "How long does a website take?", content: "Usually 8 to 12 weeks from kickoff to launch, depending on content and integrations." },
+              { title: "Do you work with startups?", content: "Love to. We keep two slots each quarter for early-stage founders, with flexible payment terms." },
+            ]}
+            itemClassName="mb-3 rounded-2xl border-2 border-[#101010] bg-white"
+            buttonClassName="px-6 py-5 font-bricolage text-xl font-bold text-[#101010]"
+            panelClassName="px-6 pb-5 text-[#101010]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#101010] px-5 py-10 font-space-grotesk text-sm text-[#f7f7f2]/50 md:px-10">
@@ -199,6 +251,8 @@ export default function Professional08() {
         <Work />
         <Services />
         <Team />
+        <Process />
+        <Faq />
         <Hi />
       </main>
       <Footer />

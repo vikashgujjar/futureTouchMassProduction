@@ -1,7 +1,7 @@
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Marquee } from "@/components/animations/Marquee";
 import { ScrollZoom } from "@/components/animations/Motion";
@@ -180,6 +180,55 @@ function Trial() {
   );
 }
 
+function Levels() {
+  const l = [
+    ["Level 1", "Groove", "Basic footwork, rhythm and counting to the beat."],
+    ["Level 2", "Flow", "Combinations, turns and your first full routine."],
+    ["Level 3", "Stage", "Choreography, expression and performance practice."],
+    ["Level 4", "Company", "Audition-only. Competitions and the annual showcase."],
+  ];
+  return (
+    <section id="levels" className="bg-[#f7f1f5] px-5 py-24 font-outfit md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-syne text-5xl font-extrabold text-[#0d0a0f] uppercase md:text-7xl">Level up</h2>
+        <div className="mt-12 grid gap-4 md:grid-cols-4">
+          {l.map(([n, t, d], i) => (
+            <Reveal key={n} variant="skew" delay={i * 0.08} className="-skew-x-6 bg-[#0d0a0f] p-6 text-[#f7f1f5]">
+              <div className="skew-x-6">
+                <p className="text-sm font-semibold tracking-widest text-[#ff2d87] uppercase">{n}</p>
+                <h3 className="mt-2 font-syne text-3xl font-extrabold uppercase">{t}</h3>
+                <p className="mt-2 text-sm text-[#f7f1f5]/70">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#0d0a0f] px-5 py-24 font-outfit text-[#f7f1f5] md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-syne text-5xl font-extrabold uppercase md:text-7xl">FAQ</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "I've never danced. Where do I start?", content: "Book a free trial in any Level 1 class. Your instructor will suggest the right style and batch after." },
+              { title: "What should I wear?", content: "Comfortable clothes you can move in. Sneakers for hip-hop, bare feet for contemporary and Kathak." },
+              { title: "Can I switch styles?", content: "Yes. Your monthly pass works across styles at the same level." },
+            ]}
+            itemClassName="mb-3 border-l-4 border-[#ff2d87] bg-white/5"
+            buttonClassName="px-5 py-4 font-syne font-bold uppercase"
+            panelClassName="px-5 pb-5 text-[#f7f1f5]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#0d0a0f] px-5 py-10 font-outfit text-sm text-[#f7f1f5]/50 md:px-10">
@@ -202,6 +251,8 @@ export default function Academy04() {
         <Styles />
         <Timetable />
         <Showcase />
+        <Levels />
+        <Faq />
         <Trial />
       </main>
       <Footer />

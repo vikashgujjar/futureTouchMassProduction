@@ -246,6 +246,34 @@ function Book() {
   );
 }
 
+function Reviews() {
+  const r = [
+    { t: "my brows have never been this even. i'm obsessed 😭", n: "@tanvi.k", bg: "bg-[#d4ff4f]", rot: "-rotate-2" },
+    { t: "glass skin facial = actual glass skin. booked again on the spot", n: "@meher_", bg: "bg-white", rot: "rotate-1" },
+    { t: "fun playlist, zero judgement, and they fixed my DIY bleach 🙏", n: "@arjun.v", bg: "bg-[#b79cff]", rot: "-rotate-1" },
+    { t: "lash lift lasted 7 weeks. SEVEN.", n: "@riyaaa", bg: "bg-[#d4ff4f]", rot: "rotate-2" },
+  ];
+  return (
+    <section id="reviews" className="bg-[#1b1530] px-4 py-24 text-white">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="mb-4 font-unbounded text-4xl font-black md:text-6xl">
+          the <span className="text-[#d4ff4f]">reviews</span> are in
+        </h2>
+        <p className="mb-12 font-outfit text-white/70">4.9 ★ from 2,300+ glow-ups. no bots, we checked.</p>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {r.map((x, i) => (
+            <Reveal key={x.n} delay={i * 0.08} variant="scale" className={`${x.bg} ${x.rot} rounded-3xl border-[3px] border-[#1b1530] p-6 font-outfit text-[#1b1530] shadow-[6px_6px_0_#d4ff4f]`}>
+              <p className="text-lg tracking-tight" aria-label="5 out of 5 stars">★★★★★</p>
+              <p className="mt-3 text-lg font-semibold">{x.t}</p>
+              <p className="mt-4 text-sm font-bold">{x.n}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="overflow-hidden bg-gradient-to-br from-[#b79cff] via-[#e9e1ff] to-[#d4ff4f] px-4 pt-16 pb-8 font-outfit text-[#1b1530]">
@@ -286,6 +314,7 @@ export default function BeautySalon05() {
         <Menu />
         <Club />
         <Wall />
+        <Reviews />
         <Book />
       </main>
       <Footer />

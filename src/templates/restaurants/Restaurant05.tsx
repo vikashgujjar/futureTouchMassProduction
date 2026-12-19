@@ -209,6 +209,63 @@ function Subscribe() {
   );
 }
 
+function Recipe() {
+  const r = [
+    ["Dose", "18 g"],
+    ["Yield", "36 g"],
+    ["Time", "28 s"],
+    ["Temp", "93 °C"],
+    ["Grind", "Fine, 2.4"],
+    ["Ratio", "1 : 2"],
+  ];
+  return (
+    <section id="recipe" className="bg-[#e7d8c4] px-5 py-24 font-space-grotesk md:px-10">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <div>
+          <p className="text-xs tracking-[0.3em] text-[#6b3e26] uppercase">Lab note #047</p>
+          <h2 className="mt-3 font-fraunces text-5xl text-[#1f150f] md:text-6xl">Today&apos;s espresso recipe</h2>
+          <p className="mt-4 text-[#1f150f]/70">Our house blend, dialled in at 7 a.m. Ethiopia Guji for brightness, Chikmagalur for body.</p>
+        </div>
+        <Reveal variant="right" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#1f150f]/15 bg-[#1f150f]/15 sm:grid-cols-3">
+          {r.map(([k, v]) => (
+            <div key={k} className="bg-[#f1e7da] p-5">
+              <p className="text-xs tracking-widest text-[#6b3e26] uppercase">{k}</p>
+              <p className="mt-2 font-fraunces text-2xl text-[#1f150f]">{v}</p>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Workshops() {
+  const w = [
+    ["Home espresso 101", "Sat 10:00", "₹2,200", "Dialling in, milk texture and cleaning your machine."],
+    ["Pour-over clinic", "Sun 11:00", "₹1,500", "V60, Kalita and Chemex side by side."],
+    ["Cupping session", "First Fri 18:00", "₹900", "Taste six origins blind and score them like a buyer."],
+  ];
+  return (
+    <section id="workshops" className="bg-[#1f150f] px-5 py-24 font-space-grotesk text-[#f1e7da] md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-fraunces text-5xl text-[#f1e7da] md:text-6xl">Brew workshops</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {w.map(([t, d, p, s], i) => (
+            <Reveal key={t} delay={i * 0.1} className="rounded-2xl border border-[#d9a273]/30 p-7">
+              <div className="flex justify-between text-xs tracking-widest text-[#d9a273] uppercase">
+                <span>{d}</span>
+                <span>{p}</span>
+              </div>
+              <h3 className="mt-4 font-fraunces text-2xl">{t}</h3>
+              <p className="mt-2 text-sm text-[#f1e7da]/65">{s}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1f150f] px-5 py-10 font-space-grotesk text-sm text-[#f1e7da]/60 md:px-10">
@@ -230,6 +287,8 @@ export default function Restaurant05() {
         <Origins />
         <Brew />
         <Cafe />
+        <Recipe />
+        <Workshops />
         <Subscribe />
       </main>
       <Footer />

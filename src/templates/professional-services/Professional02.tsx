@@ -3,7 +3,8 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/animations/Reveal";
 import { ScrollZoom } from "@/components/animations/Motion";
-import { ProjectIndex, type IndexProject } from "./ProjectIndex";
+import { ProjectIndex } from "@/templates/widgets";
+import type { IndexProject } from "./ProjectIndex";
 import { getPhotos } from "@/lib/images";
 
 /* Form Studio Architects — "Architect Minimal": gallery white, black hairlines, grey captions, project index. Syne + Inter Tight. */
@@ -151,6 +152,55 @@ function Contact() {
   );
 }
 
+function Principles() {
+  const p = [
+    ["Light first", "Every plan starts with the sun path. Rooms are placed where light falls best."],
+    ["Honest materials", "Exposed concrete, lime plaster and local stone, left to age gracefully."],
+    ["Climate as client", "Courtyards, jaalis and cross-ventilation before any air-conditioning."],
+    ["Less, better", "Fewer, more generous rooms rather than more square footage."],
+  ];
+  return (
+    <section id="principles" className="bg-white px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-syne text-4xl font-bold text-[#111111] md:text-6xl">Principles</h2>
+        <div className="mt-14 grid border-t border-[#111111] md:grid-cols-4">
+          {p.map(([t, d], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.08} className="border-b border-[#111111] py-8 md:border-r md:border-b-0 md:px-6 md:first:pl-0 md:last:border-r-0">
+              <p className="text-xs text-[#8a8a8a]">P.0{i + 1}</p>
+              <h3 className="mt-4 font-syne text-2xl font-bold text-[#111111]">{t}</h3>
+              <p className="mt-3 text-sm text-[#111111]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Recognition() {
+  const r = [
+    ["2025", "Courtyard House, Ahmedabad", "Residential project of the year, regional architecture awards"],
+    ["2024", "Stepwell Library, Jodhpur", "Shortlisted, public building category"],
+    ["2023", "Brick Pavilion, Pune", "Commendation for sustainable design"],
+  ];
+  return (
+    <section id="recognition" className="bg-[#fafafa] px-5 py-24 font-inter-tight md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-syne text-4xl font-bold text-[#111111] md:text-6xl">Recognition</h2>
+        <div className="mt-12 border-t border-[#111111]">
+          {r.map(([y, p, a], i) => (
+            <Reveal key={p} variant="left" delay={i * 0.07} className="grid gap-2 border-b border-[#111111]/20 py-5 md:grid-cols-[100px_1fr_1.5fr]">
+              <span className="text-[#8a8a8a]">{y}</span>
+              <span className="font-syne font-bold text-[#111111]">{p}</span>
+              <span className="text-sm text-[#111111]/65">{a}</span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#111111] px-5 pb-8 font-inter-tight text-xs text-[#8a8a8a] md:px-10">
@@ -171,6 +221,8 @@ export default function Professional02() {
         <Index />
         <Studio />
         <Process />
+        <Principles />
+        <Recognition />
         <Contact />
       </main>
       <Footer />

@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp, Float } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Insight HR Partners — "People First": warm white, coral, rounded shapes, human photography. Urbanist + Newsreader. */
 
@@ -186,6 +187,57 @@ function Contact() {
   );
 }
 
+function Candidates() {
+  const s = [
+    ["Share your story", "Send your CV or just a LinkedIn link. No cover letters needed."],
+    ["A real conversation", "A 30-minute call about what you want next, not just your last title."],
+    ["Only relevant roles", "We put you forward only with your yes, and never without telling you the company."],
+    ["Feedback, always", "Win or lose, you hear back within five working days of every interview."],
+  ];
+  return (
+    <section id="candidates" className="bg-white px-5 py-24 font-urbanist md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-urbanist text-5xl font-bold text-[#2a1f2d]">
+          For candidates, <span className="font-newsreader font-normal text-[#ff5a4e] italic">with care</span>
+        </h2>
+        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2">
+          {s.map(([t, d], i) => (
+            <StaggerItem key={t} className="flex gap-5 rounded-[2rem] bg-[#fff8f5] p-7">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#ffd9d3] font-newsreader text-xl text-[#ff5a4e] italic">{i + 1}</span>
+              <div>
+                <h3 className="text-xl font-bold text-[#2a1f2d]">{t}</h3>
+                <p className="mt-1 text-[#2a1f2d]/70">{d}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#fff8f5] px-5 py-24 font-urbanist md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-urbanist text-5xl font-bold text-[#2a1f2d]">Good to know</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "Do candidates pay anything?", content: "Never. Our fees are paid by employers only." },
+              { title: "How do you charge employers?", content: "A success fee of 8.33% of the first-year CTC, with a 90-day free replacement guarantee." },
+              { title: "How fast can you fill a role?", content: "We share a shortlist within 10 working days for most mid-level roles." },
+            ]}
+            itemClassName="mb-3 rounded-3xl bg-white"
+            buttonClassName="px-6 py-5 text-lg font-bold text-[#2a1f2d]"
+            panelClassName="px-6 pb-5 text-[#2a1f2d]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#2a1f2d] px-5 py-10 font-urbanist text-sm text-white/55 md:px-10">
@@ -207,6 +259,8 @@ export default function Professional10() {
         <Employers />
         <Roles />
         <Approach />
+        <Candidates />
+        <Faq />
         <Contact />
       </main>
       <Footer />

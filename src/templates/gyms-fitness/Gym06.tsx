@@ -172,6 +172,50 @@ function Book() {
   );
 }
 
+function Benefits() {
+  const b = [
+    ["Posture", "Longer through the spine and softer through the shoulders, usually within six weeks."],
+    ["Core strength", "Deep abdominal and pelvic-floor work that supports everything else you do."],
+    ["Mobility", "Hips and hamstrings that move freely, without forcing a stretch."],
+    ["Recovery", "Low-impact strength that's kind to joints, backs and post-natal bodies."],
+  ];
+  return (
+    <section id="benefits" className="bg-white px-5 py-24 font-figtree">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-fraunces text-5xl font-light text-[#3d2b26]">What changes</h2>
+        <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {b.map(([t, d], i) => (
+            <StaggerItem key={t} className="rounded-[2rem] bg-[#f8ece6] p-8 text-center">
+              <div className="mx-auto grid size-14 place-items-center rounded-full bg-[#efd3c7] font-fraunces text-2xl text-[#c97c68] italic">{i + 1}</div>
+              <h3 className="mt-5 font-fraunces text-2xl text-[#3d2b26]">{t}</h3>
+              <p className="mt-3 text-sm text-[#3d2b26]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Kind() {
+  const q = [
+    ["After two kids my back finally stopped aching. The six-person classes mean someone is always checking my form.", "Meghna, member for 1 year"],
+    ["I came for rehab after a knee surgery and stayed because it's the calmest hour of my week.", "Rohan, member for 8 months"],
+  ];
+  return (
+    <section id="kind-words" className="bg-[#efd3c7] px-5 py-24 font-figtree">
+      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
+        {q.map(([t, n], i) => (
+          <Reveal key={n} variant="fade" delay={i * 0.12} className="rounded-[2.5rem] bg-[#f8ece6] p-10">
+            <p className="font-fraunces text-2xl leading-snug font-light text-[#3d2b26]">&ldquo;{t}&rdquo;</p>
+            <p className="mt-6 text-sm font-semibold text-[#c97c68]">{n}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#3d2b26] px-5 py-14 text-center font-figtree text-sm text-[#f8ece6]/70">
@@ -190,6 +234,8 @@ export default function Gym06() {
         <Hero />
         <Method />
         <Packs />
+        <Benefits />
+        <Kind />
         <Faq />
         <Book />
       </main>

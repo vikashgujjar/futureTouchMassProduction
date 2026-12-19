@@ -247,6 +247,57 @@ function Consult() {
   );
 }
 
+function HowItWorks() {
+  const steps = [
+    ["Walkthrough", "A 45-minute home visit to map rooms, switches and what you want automated."],
+    ["Design", "A room-by-room plan in the app, with a fixed price before anything is drilled."],
+    ["Install", "Retrofit smart switches into existing boxes. No re-plastering in most homes."],
+    ["Handover", "We set up scenes, voice control and family access, then train everyone."],
+  ];
+  return (
+    <section id="how" className="bg-white px-5 py-24 font-red-hat">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="max-w-xl text-4xl font-black tracking-tight text-[#16153a] md:text-5xl">From walkthrough to “lights off” in a week</h2>
+        <div className="mt-12 grid gap-5 md:grid-cols-4">
+          {steps.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="rounded-3xl border border-[#16153a]/10 bg-[#f5f4f0] p-6">
+              <div className="flex items-center justify-between">
+                <span className="rounded-full bg-[#4338ca] px-3 py-1 text-xs font-bold text-white">Day {[1, 2, 4, 6][i]}</span>
+                <span className="text-sm font-bold text-[#16153a]/30">0{i + 1}</span>
+              </div>
+              <h3 className="mt-8 text-2xl font-black text-[#16153a]">{t}</h3>
+              <p className="mt-2 text-sm text-[#16153a]/65">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Voices() {
+  return (
+    <section id="voices" className="bg-[#16153a] px-5 py-24 font-red-hat text-white">
+      <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
+        {[
+          ["“Goodnight” turns off 23 lights, locks the door and sets the AC to 26°. My dad uses it more than I do.", "Ritika & Sameer", "3BHK, Wakad"],
+          ["They kept our old switch plates and made them smart. Nobody can tell, except the electricity bill.", "Farhan Q.", "Villa, Baner"],
+        ].map(([q, n, h], i) => (
+          <Reveal key={n} delay={i * 0.1} as="figure" className="rounded-3xl bg-white/5 p-8 ring-1 ring-white/10">
+            <div className="flex items-center gap-2 text-xs text-white/60">
+              <span className="size-2 rounded-full bg-[#4ade80]" aria-hidden /> Scene active
+            </div>
+            <blockquote className="mt-5 text-2xl font-bold leading-snug">{q}</blockquote>
+            <figcaption className="mt-6 text-sm text-white/60">
+              {n} · {h}
+            </figcaption>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#16153a] px-5 py-14 font-red-hat text-white/60">
@@ -275,6 +326,8 @@ export default function Plumber06() {
         <Solutions />
         <Scenes />
         <Packages />
+        <HowItWorks />
+        <Voices />
         <Consult />
       </main>
       <Footer />

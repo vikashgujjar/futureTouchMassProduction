@@ -176,6 +176,59 @@ function Consult() {
   );
 }
 
+function Routine() {
+  const r = [
+    ["Morning", ["Gentle cleanser", "Vitamin C serum", "Moisturiser", "SPF 50 sunscreen"]],
+    ["Evening", ["Cleanser", "Prescribed active", "Barrier cream"]],
+    ["Weekly", ["Hydrating mask", "Pillowcase change", "Progress photo"]],
+  ] as const;
+  return (
+    <section id="routine" className="bg-white px-5 py-24 font-manrope md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-tenor text-4xl text-[#3a2b2b]">A dermatologist&apos;s basic routine</h2>
+        <p className="mt-3 max-w-lg text-[#3a2b2b]/65">A starting point we personalise at your consultation, based on your skin type and concerns.</p>
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
+          {r.map(([t, steps], i) => (
+            <Reveal key={t} variant="fade" delay={i * 0.1} className="border-t border-[#b97c7c] pt-6">
+              <h3 className="font-tenor text-2xl text-[#3a2b2b]">{t}</h3>
+              <ol className="mt-4 space-y-2">
+                {steps.map((s, n) => (
+                  <li key={s} className="flex gap-3 text-[#3a2b2b]/75">
+                    <span className="text-[#b97c7c]">{String(n + 1).padStart(2, "0")}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f5eee8] px-5 py-24 font-manrope md:px-10">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-tenor text-4xl text-[#3a2b2b]">Questions</h2>
+        <Reveal className="mt-10">
+          <Accordion
+            items={[
+              { title: "How many sessions will I need?", content: "It depends on the treatment and your skin. Most peels and laser plans run 4 to 6 sessions, a few weeks apart." },
+              { title: "Is there downtime?", content: "Most treatments have little or none. A few laser and peel treatments cause redness for one to three days." },
+              { title: "Will I be prescribed products?", content: "Only what your skin needs. We don't sell an in-house product line, so advice stays unbiased." },
+            ]}
+            itemClassName="border-b border-[#3a2b2b]/15"
+            buttonClassName="py-5 font-tenor text-lg text-[#3a2b2b]"
+            panelClassName="pb-5 text-[#3a2b2b]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#3a2b2b] px-5 py-12 font-manrope text-xs tracking-[0.2em] text-[#f5eee8]/55 uppercase md:px-10">
@@ -197,6 +250,8 @@ export default function Clinic07() {
         <Concerns />
         <Treatments />
         <Doctors />
+        <Routine />
+        <Faq />
         <Consult />
       </main>
       <Footer />

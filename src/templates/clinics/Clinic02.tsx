@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
-import { TestFinder } from "./TestFinder";
+import { TestFinder } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* PathLab Diagnostics — "Lab Precision": clinical white, cobalt, monospace data labels, grid lines. IBM Plex Sans + Plex Mono. */
 
@@ -169,6 +170,58 @@ function Book() {
   );
 }
 
+function Journey() {
+  const s = [
+    ["T+0", "Collection", "Phlebotomist at your door in a 30-minute slot."],
+    ["T+1h", "Cold chain", "Barcoded tubes in a 2–8 °C box, GPS-tracked to the lab."],
+    ["T+4h", "Analysis", "Automated analysers with two-level quality control on every run."],
+    ["T+8h", "Report", "Pathologist-signed PDF on WhatsApp and email."],
+  ];
+  return (
+    <section id="sample-journey" className="bg-white px-5 py-24 font-plex-sans md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-plex-mono text-xs tracking-widest text-[#1554e5] uppercase">Chain of custody</p>
+        <h2 className="mt-3 font-plex-sans text-4xl font-semibold text-[#0a1a3a]">Your sample&apos;s journey</h2>
+        <div className="mt-12 grid gap-px overflow-hidden border border-[#0a1a3a]/10 bg-[#0a1a3a]/10 md:grid-cols-4">
+          {s.map(([t, h, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="bg-[#f5f8ff] p-6">
+              <p className="font-plex-mono text-sm text-[#1554e5]">{t}</p>
+              <h3 className="mt-3 text-xl font-semibold text-[#0a1a3a]">{h}</h3>
+              <p className="mt-2 text-sm text-[#0a1a3a]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Prep() {
+  return (
+    <section id="prep" className="bg-[#f5f8ff] px-5 py-24 font-plex-sans md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <div>
+          <p className="font-plex-mono text-xs tracking-widest text-[#1554e5] uppercase">Before your test</p>
+          <h2 className="mt-3 font-plex-sans text-4xl font-semibold text-[#0a1a3a]">How to prepare</h2>
+        </div>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "Fasting tests (glucose, lipid profile)", content: "No food for 10–12 hours before collection. Plain water is fine and helps the draw." },
+              { title: "Thyroid profile", content: "Morning collection is best. Take your thyroid tablet after the sample is drawn, unless your doctor says otherwise." },
+              { title: "Urine culture", content: "Collect a mid-stream first-morning sample in the sterile container we provide." },
+              { title: "On regular medication?", content: "Continue as usual unless your doctor has asked you to pause. Tell the phlebotomist what you take." },
+            ]}
+            itemClassName="border-b border-[#0a1a3a]/15"
+            buttonClassName="py-5 text-left text-lg font-medium text-[#0a1a3a]"
+            panelClassName="pb-5 text-[#0a1a3a]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#0a1a3a]/10 bg-white px-5 py-10 font-plex-mono text-xs text-[#0a1a3a]/55 md:px-10">
@@ -190,6 +243,8 @@ export default function Clinic02() {
         <Tests />
         <Packages />
         <Quality />
+        <Journey />
+        <Prep />
         <Book />
       </main>
       <Footer />

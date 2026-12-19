@@ -1,7 +1,12 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-import { motion, type Variants } from "motion/react";
-import type { ReactNode } from "react";
+/*
+ * Entrance animations rendered as plain markup + CSS (see "Reveal system" in globals.css).
+ * These are server components: content is visible from the first paint and nothing here
+ * needs hydrating. <RevealObserver> (mounted once in the root layout) replays the
+ * animation for elements that start below the fold as they scroll into view.
+ */
 
 export type RevealVariant =
   | "up"
@@ -16,22 +21,6 @@ export type RevealVariant =
   | "rotate"
   | "skew";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
-const variants: Record<RevealVariant, Variants> = {
-  up: { hidden: { opacity: 0, y: 48 }, show: { opacity: 1, y: 0 } },
-  down: { hidden: { opacity: 0, y: -40 }, show: { opacity: 1, y: 0 } },
-  left: { hidden: { opacity: 0, x: -64 }, show: { opacity: 1, x: 0 } },
-  right: { hidden: { opacity: 0, x: 64 }, show: { opacity: 1, x: 0 } },
-  fade: { hidden: { opacity: 0 }, show: { opacity: 1 } },
-  scale: { hidden: { opacity: 0, scale: 0.9 }, show: { opacity: 1, scale: 1 } },
-  blur: { hidden: { opacity: 0, filter: "blur(16px)", y: 16 }, show: { opacity: 1, filter: "blur(0px)", y: 0 } },
-  clip: { hidden: { clipPath: "inset(100% 0 0 0)" }, show: { clipPath: "inset(0% 0 0 0)" } },
-  "clip-x": { hidden: { clipPath: "inset(0 100% 0 0)" }, show: { clipPath: "inset(0 0% 0 0)" } },
-  rotate: { hidden: { opacity: 0, rotate: -6, y: 40 }, show: { opacity: 1, rotate: 0, y: 0 } },
-  skew: { hidden: { opacity: 0, skewY: 6, y: 50 }, show: { opacity: 1, skewY: 0, y: 0 } },
-};
-
 type RevealProps = {
   children: ReactNode;
   variant?: RevealVariant;
@@ -39,38 +28,38 @@ type RevealProps = {
   duration?: number;
   className?: string;
   as?: "div" | "section" | "li" | "article" | "span" | "figure" | "header" | "footer";
+  /** Kept for API compatibility; visibility is decided by RevealObserver. */
   amount?: number;
 };
 
+const timing = (delay: number, duration?: number): CSSProperties | undefined => {
+  if (!delay && duration === undefined) return undefined;
+  const vars: Record<string, string> = {};
+  if (delay) vars["--rv-delay"] = `${delay}s`;
+  if (duration !== undefined) vars["--rv-dur"] = `${duration}s`;
+  return vars as CSSProperties;
+};
+
 /**
- * Scroll-triggered entrance animation. Honours prefers-reduced-motion.
+ * Scroll-triggered entrance animation. Honours prefers-reduced-motion (global CSS rule).
  *
- * Clip variants hide the element from the IntersectionObserver while clipped,
- * so for those the outer element (which receives `className`) is observed and
- * an inner full-size layer is clipped. Use clip variants around media.
+ * Clip variants clip an inner full-size layer so the outer element (which receives
+ * `className`) keeps its box. Use clip variants around media.
  */
-export function Reveal({ children, variant = "up", delay = 0, duration = 0.9, className, as = "div", amount = 0.2 }: RevealProps) {
-  const Comp = motion[as];
-  const transition = { duration, delay, ease };
+export function Reveal({ children, variant = "up", delay = 0, duration, className, as = "div" }: RevealProps) {
+  const Comp = as;
   if (variant === "clip" || variant === "clip-x") {
-    const Inner = as === "span" ? motion.span : motion.div;
+    const Inner = as === "span" ? "span" : "div";
     return (
-      <Comp className={className} initial="hidden" whileInView="show" viewport={{ once: true, amount }} variants={{ hidden: {}, show: {} }}>
-        <Inner className="block h-full w-full" variants={variants[variant]} transition={transition}>
+      <Comp className={className} data-rv-root="">
+        <Inner className={`rv rv-${variant} block h-full w-full`} style={timing(delay, duration)}>
           {children}
         </Inner>
       </Comp>
     );
   }
   return (
-    <Comp
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount }}
-      variants={variants[variant]}
-      transition={transition}
-    >
+    <Comp className={cn("rv", `rv-${variant}`, className)} style={timing(delay, duration)} data-rv-root="">
       {children}
     </Comp>
   );
@@ -86,15 +75,10 @@ type StaggerProps = {
 
 /** Parent that staggers the entrance of its `StaggerItem` children. */
 export function Stagger({ children, className, stagger = 0.1, delay = 0, as = "div" }: StaggerProps) {
-  const Comp = motion[as];
+  const Comp = as;
+  const style = { "--rv-step": `${stagger}s`, "--rv-base": `${delay}s` } as CSSProperties;
   return (
-    <Comp
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
-    >
+    <Comp className={cn("rv-stagger", className)} style={style} data-rv-root="">
       {children}
     </Comp>
   );
@@ -111,9 +95,9 @@ export function StaggerItem({
   variant?: RevealVariant;
   as?: "div" | "li" | "article";
 }) {
-  const Comp = motion[as];
+  const Comp = as;
   return (
-    <Comp className={className} variants={variants[variant]} transition={{ duration: 0.8, ease }}>
+    <Comp className={cn("rv", `rv-${variant}`, className)} style={{ "--rv-dur": "0.8s" } as CSSProperties}>
       {children}
     </Comp>
   );

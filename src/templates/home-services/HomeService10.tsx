@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/ui/ContactForm";
 import { Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { Float } from "@/components/animations/Motion";
-import { PlanPicker } from "./PlanPicker";
+import { PlanPicker } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
 
 /* TotalHome Care — "Subscription Plans": indigo, peach, app-style cards, billing toggle. Plus Jakarta Sans. */
@@ -175,6 +175,50 @@ function Join() {
   );
 }
 
+function AppSteps() {
+  const s = [
+    ["Pick a plan", "Choose Basic, Plus or Complete, monthly or yearly."],
+    ["Free home check", "A technician inspects plumbing, electrics and appliances."],
+    ["Book in a tap", "Repairs and routine visits from the app, usually within 24 hours."],
+    ["Track everything", "Service history, invoices and reminders in one place."],
+  ];
+  return (
+    <section id="app-steps" className="bg-white px-5 py-24 font-jakarta md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-jakarta text-4xl font-extrabold text-[#1b1846] md:text-5xl">How membership works</h2>
+        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {s.map(([t, d], i) => (
+            <StaggerItem key={t} className="rounded-3xl bg-[#f6f5ff] p-6">
+              <span className="grid size-10 place-items-center rounded-xl bg-[#4f46e5] font-bold text-white">{i + 1}</span>
+              <h3 className="mt-4 text-lg font-bold text-[#1b1846]">{t}</h3>
+              <p className="mt-2 text-sm text-[#1b1846]/70">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Members() {
+  const q = [
+    ["Our geyser, AC and washing machine are all covered. One app, no more searching for a repairman.", "Ananya · Plus member"],
+    ["They noticed a loose earthing wire during the home check. That alone was worth the year.", "Vivek · Complete member"],
+  ];
+  return (
+    <section id="members" className="bg-[#f6f5ff] px-5 py-24 font-jakarta md:px-10">
+      <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
+        {q.map(([t, n], i) => (
+          <Reveal key={n} variant="up" delay={i * 0.1} className="rounded-3xl bg-white p-8 shadow-[0_20px_60px_-30px_#4f46e5]">
+            <p className="text-xl font-semibold text-[#1b1846]">&ldquo;{t}&rdquo;</p>
+            <p className="mt-5 text-sm font-semibold text-[#4f46e5]">{n}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1b1846] px-5 pb-10 font-jakarta text-sm text-white/55 md:px-10">
@@ -195,6 +239,8 @@ export default function HomeService10() {
         <Hero />
         <Covered />
         <Plans />
+        <AppSteps />
+        <Members />
         <Faq />
         <Join />
       </main>

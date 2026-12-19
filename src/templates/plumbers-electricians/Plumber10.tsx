@@ -195,6 +195,58 @@ function Commissions() {
   );
 }
 
+function Process() {
+  const s = [
+    ["I.", "The visit", "We walk the house with you, listening to how you live in each room."],
+    ["II.", "The drawing", "A hand-annotated lighting and circuit plan, revised until it's right."],
+    ["III.", "The work", "Chased, wired and made good by the same two craftsmen, start to finish."],
+    ["IV.", "The switch-on", "Every circuit tested and certified, then the first lamp lit together."],
+  ];
+  return (
+    <section id="process" className="border-t border-[#1c1a17]/20 bg-[#f3efe9] px-5 py-24">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-newsreader text-5xl text-[#1c1a17] italic">How a commission unfolds</h2>
+        <div className="mt-14 grid gap-10 md:grid-cols-4">
+          {s.map(([n, t, d], i) => (
+            <Reveal key={n} delay={i * 0.1}>
+              <p className="font-newsreader text-4xl text-[#b4652d]">{n}</p>
+              <h3 className="mt-3 font-newsreader text-2xl text-[#1c1a17]">{t}</h3>
+              <p className="mt-2 font-hanken text-sm leading-relaxed text-[#1c1a17]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Materials() {
+  const m = [
+    ["Switches", "Solid brass toggles, hand-finished in antique, satin or polished."],
+    ["Flex", "Cloth-braided twisted flex in linen, rust or graphite."],
+    ["Fittings", "Porcelain ceiling roses and bakelite-style lampholders."],
+    ["Cable", "Low-smoke, zero-halogen copper throughout, sized generously."],
+  ];
+  return (
+    <section id="materials" className="relative overflow-hidden bg-[#1c1a17] px-5 py-24 text-[#f3efe9]">
+      <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[1fr_1.4fr]">
+        <Reveal>
+          <h2 className="font-newsreader text-5xl italic">The materials</h2>
+          <p className="mt-4 font-hanken text-[#f3efe9]/65">Things you touch every day should feel good in the hand and outlast the paint on the walls.</p>
+        </Reveal>
+        <dl className="divide-y divide-[#f3efe9]/15">
+          {m.map(([k, v], i) => (
+            <Reveal key={k} delay={i * 0.07} className="grid grid-cols-[7rem_1fr] gap-4 py-5">
+              <dt className="font-hanken text-xs tracking-[0.25em] text-[#d99a6c] uppercase">{k}</dt>
+              <dd className="font-newsreader text-xl">{v}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer id="studio" className="bg-[#1c1a17] px-5 pt-20 pb-10 font-hanken text-[#f3efe9]/60">
@@ -231,6 +283,8 @@ export default function Plumber10() {
         <Craft />
         <Quote />
         <Journal />
+        <Process />
+        <Materials />
         <Commissions />
       </main>
       <Footer />

@@ -3,8 +3,9 @@ import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
-import { BulkCatalog } from "./BulkCatalog";
+import { BulkCatalog } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* Metro Wholesale Supplies — "Catalog Wholesale": white, signal red, dense catalogue table with tier pricing. Work Sans. */
 
@@ -153,6 +154,53 @@ function Account() {
   );
 }
 
+function HowToOrder() {
+  const s = [
+    ["Open an account", "GST number and a 2-minute form. Approved the same day."],
+    ["Build your list", "Search the catalogue, see tier prices and add to your quote list."],
+    ["Confirm & pay", "Pay online, or use 30-day credit once your account is verified."],
+    ["Next-day delivery", "Orders before 4 p.m. dispatch the same evening across the metro."],
+  ];
+  return (
+    <section id="how-to-order" className="bg-white px-5 py-20 font-work-sans md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-work-sans text-2xl font-extrabold text-[#1b1b1b]">How ordering works</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-4">
+          {s.map(([t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="border-t-4 border-[#d62828] bg-[#f6f6f6] p-6">
+              <p className="text-sm font-extrabold text-[#d62828]">STEP {i + 1}</p>
+              <h3 className="mt-2 text-lg font-bold text-[#1b1b1b]">{t}</h3>
+              <p className="mt-2 text-sm text-[#1b1b1b]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-white px-5 pb-24 font-work-sans md:px-10">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-work-sans text-2xl font-extrabold text-[#1b1b1b]">Trade account FAQ</h2>
+        <Reveal className="mt-6">
+          <Accordion
+            items={[
+              { title: "Who can open a trade account?", content: "Any registered business with a GST number: offices, retailers, restaurants, schools and contractors." },
+              { title: "Do you offer credit terms?", content: "Yes, 30-day credit after three months of regular orders, subject to a simple credit check." },
+              { title: "Can I return items?", content: "Unopened stock can be returned within 14 days for a full credit note." },
+            ]}
+            itemClassName="border-b border-[#1b1b1b]/15"
+            buttonClassName="py-4 font-bold text-[#1b1b1b]"
+            panelClassName="pb-4 text-[#1b1b1b]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#1b1b1b] px-5 py-10 font-work-sans text-sm text-white/50 md:px-10">
@@ -174,6 +222,8 @@ export default function B2B09() {
         <Categories />
         <Catalogue />
         <Why />
+        <HowToOrder />
+        <Faq />
         <Account />
       </main>
       <Footer />

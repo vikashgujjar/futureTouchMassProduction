@@ -2,9 +2,9 @@ import { FlaskConical, Car, Package, HeartPulse, Atom } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Tabs } from "@/components/ui/Disclosure";
+import { Tabs, Accordion } from "@/components/ui/Disclosure";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
-import { Float, SplitWords } from "@/components/animations/Motion";
+import { Float, SplitWords, CountUp } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
 
 /* Nova Polymers — "Material Science": white, violet, molecule dots, property tables. Sora. */
@@ -197,6 +197,54 @@ function Tds() {
   );
 }
 
+function Capacity() {
+  const s = [
+    { to: 48000, suffix: "", label: "tonnes per year compounding capacity" },
+    { to: 6, suffix: "", label: "twin-screw extrusion lines" },
+    { to: 120, suffix: "+", label: "custom grades in production" },
+    { to: 72, suffix: " hr", label: "colour-match turnaround" },
+  ];
+  return (
+    <section id="capacity" className="bg-[#150b33] px-5 py-24 font-sora text-white md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-sora text-4xl font-semibold md:text-5xl">Built to scale</h2>
+        <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
+          {s.map((x, i) => (
+            <Reveal key={x.label} variant="scale" delay={i * 0.08} className="rounded-2xl border border-[#b794ff]/30 bg-white/5 p-6">
+              <p className="text-3xl font-semibold text-[#b794ff] md:text-4xl">
+                <CountUp to={x.to} suffix={x.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-white/65">{x.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#fbfaff] px-5 py-24 font-sora md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-sora text-4xl font-semibold text-[#150b33] md:text-5xl">Technical FAQ</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "Can you develop a custom grade?", content: "Yes. Share the target properties and processing method, and our lab sends trial samples within three weeks." },
+              { title: "What's the minimum order?", content: "One tonne for standard grades, and five tonnes for custom compounds and colour masterbatches." },
+              { title: "Do you provide food-contact grades?", content: "Selected PP and HDPE grades are compliant for food contact, with a declaration of conformity on request." },
+            ]}
+            itemClassName="mb-3 rounded-2xl bg-white ring-1 ring-[#c4b0f5]/50"
+            buttonClassName="px-6 py-5 font-semibold text-[#150b33]"
+            panelClassName="px-6 pb-5 text-[#150b33]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-[#150b33] px-5 py-10 font-sora text-sm text-white/55 md:px-10">
@@ -218,6 +266,8 @@ export default function B2B04() {
         <Grades />
         <Applications />
         <Lab />
+        <Capacity />
+        <Faq />
         <Tds />
       </main>
       <Footer />

@@ -230,6 +230,70 @@ function Contact() {
   );
 }
 
+function Procedure() {
+  const steps = [
+    ["SURVEY", "On-site inspection, IR thermal scan of the DB and earth-resistance test."],
+    ["LOAD CALC", "Connected load and diversity worked out; cable and breaker sizes specified."],
+    ["INSTALL", "Concealed or surface runs, colour-coded, labelled circuit by circuit."],
+    ["TEST & CERTIFY", "Insulation resistance, RCD trip time and polarity, with a signed test sheet."],
+  ];
+  return (
+    <section id="procedure" className="bg-[#071425] px-5 py-24 text-[#d8ecff] [background-image:linear-gradient(rgba(56,225,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(56,225,255,0.07)_1px,transparent_1px)] [background-size:32px_32px]">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-plex-sans text-xs tracking-[0.3em] text-[#38e1ff]">SPEC 04 · METHOD STATEMENT</p>
+        <h2 className="mt-2 font-chakra text-4xl font-bold uppercase md:text-5xl">How we wire it</h2>
+        <ol className="mt-12 grid gap-px border border-[#38e1ff]/30 bg-[#38e1ff]/30 md:grid-cols-4">
+          {steps.map(([t, d], i) => (
+            <Reveal as="li" key={t} delay={i * 0.08} className="bg-[#0a1b31] p-6">
+              <span className="font-chakra text-5xl font-bold text-[#38e1ff]/40">0{i + 1}</span>
+              <h3 className="mt-4 font-chakra text-xl font-bold">{t}</h3>
+              <p className="mt-2 font-plex-sans text-sm text-[#d8ecff]/70">{d}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function RateCard() {
+  const rates = [
+    ["Point wiring (new)", "per point", "₹650"],
+    ["DB upgrade with RCBO", "per DB", "from ₹7,800"],
+    ["Earthing pit (chemical)", "per pit", "₹6,500"],
+    ["EV charger point, 7.4 kW", "fixed", "₹9,900"],
+    ["Fault-finding visit", "first hour", "₹499"],
+  ];
+  return (
+    <section id="rates" className="bg-[#0a1b31] px-5 py-24 text-[#d8ecff]">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="font-chakra text-4xl font-bold uppercase md:text-5xl">Rate card</h2>
+        <Reveal className="mt-10 border border-[#38e1ff]/40">
+          <table className="w-full font-plex-sans text-sm">
+            <thead>
+              <tr className="border-b border-[#38e1ff]/40 text-left text-xs tracking-widest text-[#38e1ff]">
+                <th className="p-4 font-normal">ITEM</th>
+                <th className="hidden p-4 font-normal sm:table-cell">UNIT</th>
+                <th className="p-4 text-right font-normal">RATE</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rates.map(([a, u, r]) => (
+                <tr key={a} className="border-b border-[#38e1ff]/15 last:border-0">
+                  <td className="p-4">{a}</td>
+                  <td className="hidden p-4 text-[#d8ecff]/60 sm:table-cell">{u}</td>
+                  <td className="p-4 text-right font-chakra text-lg text-[#38e1ff]">{r}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+        <p className="mt-4 font-plex-sans text-xs text-[#d8ecff]/50">Rates exclude materials and GST. Materials are billed at MRP with receipts.</p>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-[#38e1ff]/25 bg-[#071425] px-5 py-12 font-plex-sans text-sm text-[#d8ecff]/60">
@@ -257,6 +321,8 @@ export default function Plumber02() {
         <Services />
         <Projects />
         <Standards />
+        <Procedure />
+        <RateCard />
         <Contact />
       </main>
       <Footer />

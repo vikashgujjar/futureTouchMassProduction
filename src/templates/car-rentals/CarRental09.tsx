@@ -4,8 +4,9 @@ import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { CountUp } from "@/components/animations/Motion";
-import { LeaseCalculator } from "./LeaseCalculator";
+import { LeaseCalculator } from "@/templates/widgets";
 import { getPhotos } from "@/lib/images";
+import { Accordion } from "@/components/ui/Disclosure";
 
 /* FleetLease Corporate — "Corporate Lease": navy + sky, data tables, SLA grid, enterprise calm. IBM Plex Sans. */
 
@@ -203,6 +204,54 @@ function Proposal() {
   );
 }
 
+function Onboarding() {
+  const s = [
+    ["Week 1", "Fleet audit", "We review your current vehicles, costs and employee policy."],
+    ["Week 2", "Proposal", "Car classes, lease terms and a fixed monthly cost per vehicle."],
+    ["Weeks 3–5", "Delivery", "Vehicles registered, insured and delivered to each employee."],
+    ["Ongoing", "Account manager", "One contact, monthly reports and quarterly reviews."],
+  ];
+  return (
+    <section id="onboarding" className="bg-white px-5 py-24 font-plex-sans md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="font-plex-sans text-4xl font-semibold text-[#0b1b33]">From first call to keys</h2>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-[#0b1b33]/10 bg-[#0b1b33]/10 md:grid-cols-4">
+          {s.map(([w, t, d], i) => (
+            <Reveal key={t} delay={i * 0.08} className="bg-[#f3f7fb] p-6">
+              <p className="text-xs font-semibold tracking-widest text-[#0a3d91] uppercase">{w}</p>
+              <h3 className="mt-3 text-xl font-semibold text-[#0b1b33]">{t}</h3>
+              <p className="mt-2 text-sm text-[#0b1b33]/70">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="bg-[#f3f7fb] px-5 py-24 font-plex-sans md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-plex-sans text-4xl font-semibold text-[#0b1b33]">Procurement FAQ</h2>
+        <Reveal>
+          <Accordion
+            items={[
+              { title: "Is leasing GST-efficient?", content: "Lease rentals for business use are typically eligible for input tax credit. Your tax adviser can confirm for your company." },
+              { title: "What's the minimum fleet size?", content: "Five vehicles. Fleets of 50 or more get a dedicated account manager and volume pricing." },
+              { title: "What happens at the end of the term?", content: "Return, extend or replace with a new model. You can also buy the vehicle at a pre-agreed residual value." },
+              { title: "Can employees choose their car?", content: "Yes. You set the allowed classes and budget, and employees pick from the approved list." },
+            ]}
+            itemClassName="border-b border-[#0b1b33]/15"
+            buttonClassName="py-5 text-lg font-medium text-[#0b1b33]"
+            panelClassName="pb-5 text-[#0b1b33]/70"
+          />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0b1b33] px-5 py-10 font-plex-sans text-sm text-white/50 md:px-10">
@@ -224,6 +273,8 @@ export default function CarRental09() {
         <Solutions />
         <Calculator />
         <Sla />
+        <Onboarding />
+        <Faq />
         <Proposal />
       </main>
       <Footer />
