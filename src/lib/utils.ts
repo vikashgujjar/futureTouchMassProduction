@@ -15,3 +15,6 @@ export function isLight(hex: string): boolean {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6;
 }
+
+/** Inline CSS custom properties, typed: style={vars({ "--i": 2 })}. */
+export const vars = (v: Record<`--${string}`, string | number>) => v as React.CSSProperties;

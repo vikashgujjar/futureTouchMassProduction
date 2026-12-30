@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AnimatePresence, m as motion } from "motion/react";
 import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -72,15 +71,11 @@ export function ContactForm({
 
   return (
     <div className={cn("relative", className)}>
-      <AnimatePresence mode="wait" initial={false}>
         {state === "done" ? (
-          <motion.div
+          <div
             key="done"
             role="status"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className={cn("flex flex-col items-start gap-3 py-8", successClassName)}
+            className={cn("ui-rise flex flex-col items-start gap-3 py-8", successClassName)}
           >
             <span className="grid size-12 place-items-center rounded-full bg-current/10">
               <Check className="size-6" aria-hidden />
@@ -90,9 +85,9 @@ export function ContactForm({
             <button type="button" className="mt-2 text-sm underline underline-offset-4" onClick={() => setState("idle")}>
               Send another request
             </button>
-          </motion.div>
+          </div>
         ) : (
-          <motion.form key="form" noValidate onSubmit={onSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid grid-cols-2 gap-4">
+          <form key="form" noValidate onSubmit={onSubmit} className="grid grid-cols-2 gap-4">
             {fields.map((f) => {
               const id = `f-${f.name}`;
               const err = errors[f.name];
@@ -140,9 +135,8 @@ export function ContactForm({
                 {state === "sending" ? "Sending…" : submitLabel}
               </button>
             </div>
-          </motion.form>
+          </form>
         )}
-      </AnimatePresence>
     </div>
   );
 }

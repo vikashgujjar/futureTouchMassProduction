@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/lib/fonts";
-import { MotionProvider } from "@/components/animations/Motion";
 import { RevealObserver } from "@/components/animations/RevealObserver";
 import "./globals.css";
 
@@ -34,7 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        {children}
         <RevealObserver />
       </body>
     </html>

@@ -3,6 +3,7 @@
 import { AnimatePresence, m as motion } from "motion/react";
 import { useDeferredValue, useMemo, useState } from "react";
 import type { CategorySlug } from "@/types/template";
+import { MotionProvider } from "./MotionProvider";
 import { TemplateCard, type CardData } from "./TemplateCard";
 import { TemplateFilters } from "./TemplateFilters";
 import { TemplateSearch } from "./TemplateSearch";
@@ -42,7 +43,7 @@ export function TemplateGrid({ templates, categories, showFilters = true, initia
   const visible = filtered.slice(0, limit);
 
   return (
-    <div>
+    <MotionProvider>
       <div className="mb-10 flex flex-col gap-5">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <TemplateSearch
@@ -85,7 +86,7 @@ export function TemplateGrid({ templates, categories, showFilters = true, initia
         </div>
       ) : (
         <motion.ul layout className="grid gap-x-6 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {visible.map((t, i) => (
               <motion.li
                 key={t.slug}
@@ -113,6 +114,6 @@ export function TemplateGrid({ templates, categories, showFilters = true, initia
           </button>
         </div>
       )}
-    </div>
+    </MotionProvider>
   );
 }

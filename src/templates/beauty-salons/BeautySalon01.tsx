@@ -1,223 +1,158 @@
-import { ArrowUpRight, Camera, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { MobileMenu } from "@/components/ui/MobileMenu";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Reveal } from "@/components/animations/Reveal";
-import { Parallax, SplitWords } from "@/components/animations/Motion";
 import { getPhotos } from "@/lib/images";
-
-/* Maison Velour — "Editorial Noir": a fashion-magazine hair house. */
+/* Maison Velour — a realistic hair and beauty salon landing page: real photos, a priced service menu with durations,
+   the team by name, hours, address, WhatsApp and phone in plain view. Cormorant Garamond + DM Sans, ivory and bronze. */
 
 const p = getPhotos("beauty-salon-01");
-
-const left = [
-  { label: "Atelier", href: "#atelier" },
-  { label: "Menu", href: "#menu" },
+const links = [
+  { label: "Services", href: "#services" },
+  { label: "Team", href: "#team" },
+  { label: "Reviews", href: "#reviews" },
+  { label: "Contact", href: "#contact" },
 ];
-const right = [
-  { label: "Artists", href: "#artists" },
-  { label: "Portfolio", href: "#portfolio" },
-];
+const phone = "+91 98110 44120";
+const tel = "tel:+919811044120";
+const wa = "https://wa.me/919811044120";
+const address = "24, Middle Lane, Khan Market, New Delhi 110003";
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Maison Velour, ${address}`)}`;
 
 const services = [
-  { no: "I", name: "Signature Cut & Finish", note: "Consultation, precision cut, wash and editorial blow-dry.", price: "₹3,800", photo: p.s.hair },
-  { no: "II", name: "Couture Colour", note: "Hand-painted balayage, glossing and bond repair.", price: "from ₹9,500", photo: p.s.color },
-  { no: "III", name: "Bridal & Occasion", note: "Trial, hair and HD makeup for the day itself.", price: "from ₹24,000", photo: p.s.bridal },
-  { no: "IV", name: "Skin Rituals", note: "Oxygen facials and lymphatic sculpting.", price: "₹5,200", photo: p.s.skin },
+  { name: "Signature Cut & Finish", note: "Consultation, precision cut, wash and blow-dry", time: "75 min", price: "₹3,800", photo: p.s.hair },
+  { name: "Colour & Balayage", note: "Hand-painted balayage, gloss and bond repair", time: "3 – 4 hrs", price: "from ₹9,500", photo: p.s.color },
+  { name: "Bridal & Occasion", note: "Trial, hair and HD makeup on the day", time: "Trial + day", price: "from ₹24,000", photo: p.s.bridal },
+  { name: "Facials", note: "Oxygen facial and lymphatic massage", time: "60 – 90 min", price: "₹5,200", photo: p.s.skin },
+];
+const extras: [string, string, string][] = [
+  ["Gloss refresh", "45 min", "₹2,400"],
+  ["Blow-dry", "45 min", "₹1,600"],
+  ["Scalp treatment", "30 min", "₹1,800"],
+  ["Bond repair treatment", "30 min", "₹2,200"],
+  ["Fringe & neckline trim", "15 min", "₹600"],
+  ["Brow shaping & tint", "30 min", "₹1,400"],
+];
+const team = [
+  { name: "Ira Malhotra", role: "Founder & creative director", photo: p.team[0] },
+  { name: "Kiara Sethi", role: "Colour specialist", photo: p.team[1] },
+  { name: "Ananya Rao", role: "Bridal hair & makeup", photo: p.team[2] },
+];
+const reviews = [
+  { q: "I came in with a photograph and left with a better idea. Nobody has cut my hair like that in years.", n: "Meher J." },
+  { q: "The colour consultation alone was worth it. Honest about what my hair could take, and what it couldn't.", n: "Devika S." },
+  { q: "Ananya did my trial and my wedding morning. Not one pin moved through three ceremonies.", n: "Simran B." },
 ];
 
 function Header() {
-  const all = [...left, ...right, { label: "Reserve", href: "#reserve" }];
   return (
-    <header className="absolute inset-x-0 top-0 z-40 text-[#f4efe6]">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6 py-6 md:px-12">
-        <nav aria-label="Primary left" className="hidden gap-10 text-[11px] tracking-[0.32em] uppercase lg:flex">
-          {left.map((l) => (
-            <a key={l.href} href={l.href} className="transition-colors hover:text-[#c9a86a]">
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <a href="#top" className="col-start-2 text-center font-bodoni text-2xl tracking-[0.18em] uppercase md:text-3xl">
-          Maison <span className="italic">Velour</span>
-        </a>
-        <div className="flex items-center justify-end gap-10">
-          <nav aria-label="Primary right" className="hidden gap-10 text-[11px] tracking-[0.32em] uppercase lg:flex">
-            {right.map((l) => (
-              <a key={l.href} href={l.href} className="transition-colors hover:text-[#c9a86a]">
-                {l.label}
-              </a>
-            ))}
+    <header className="sticky top-0 z-40 bg-[#fffdf9]/95 font-dm-sans backdrop-blur">
+      <div className="hidden border-b border-[#2e2722]/10 text-[13px] text-[#2e2722]/70 md:block">
+        <div className="mx-auto flex max-w-6xl justify-between px-8 py-2">
+          <span>Tue – Sun, 10 am – 8 pm · Khan Market, New Delhi</span>
+          <span className="flex gap-5"><a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-[#2e2722]">WhatsApp</a><a href={tel} className="hover:text-[#2e2722]">{phone}</a></span>
+        </div>
+      </div>
+      <div className="border-b border-[#2e2722]/10">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+          <a href="#top" className="font-cormorant text-[30px] leading-none font-semibold text-[#2e2722]">Maison Velour</a>
+          <nav aria-label="Primary" className="hidden items-center gap-8 text-[15px] text-[#2e2722]/80 md:flex">
+            {links.map((l) => <a key={l.href} href={l.href} className="hover:text-[#2e2722]">{l.label}</a>)}
+            <a href="#book" className="rounded-full bg-[#2e2722] px-5 py-2.5 font-medium text-white hover:bg-[#8a6a43]">Book now</a>
           </nav>
-          <a
-            href="#reserve"
-            className="hidden border border-[#c9a86a] px-5 py-2.5 text-[11px] tracking-[0.3em] text-[#c9a86a] uppercase transition hover:bg-[#c9a86a] hover:text-[#0e0d0c] lg:inline-block"
-          >
-            Reserve
-          </a>
           <MobileMenu
-            links={all}
-            variant="fullscreen"
-            buttonClassName="text-[#f4efe6]"
-            panelClassName="bg-[#0e0d0c] text-[#f4efe6] items-center text-center"
-            linkClassName="font-bodoni text-5xl italic hover:text-[#c9a86a]"
-            footer={<p className="text-xs tracking-[0.3em] text-[#c9a86a] uppercase">Khan Market · New Delhi</p>}
+            links={[...links, { label: "Book now", href: "#book" }]}
+            variant="dropdown"
+            buttonClassName="text-[#2e2722]"
+            panelClassName="bg-[#fffdf9] text-[#2e2722] border-t border-[#2e2722]/10"
+            linkClassName="font-cormorant text-3xl"
+            footer={<a href={wa} target="_blank" rel="noopener noreferrer" className="block rounded-full bg-[#2e2722] py-3 text-center font-medium text-white">WhatsApp us</a>}
           />
         </div>
       </div>
-      <div className="mx-auto h-px max-w-[1440px] bg-[#c9a86a]/40" />
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section id="top" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-[#0e0d0c] text-[#f4efe6]">
-      <Parallax offset={60} className="absolute inset-0">
-        <Photo photo={p.hero} priority sizes="100vw" frameClassName="h-full w-full" className="opacity-70" />
-      </Parallax>
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0e0d0c]/70 via-transparent to-[#0e0d0c]" />
-      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-end px-6 pb-16 md:px-12 md:pb-20">
-        <p className="mb-6 text-[11px] tracking-[0.4em] text-[#c9a86a] uppercase">Vol. XII — Autumn / Winter 2026</p>
-        <h1 className="font-bodoni text-[clamp(3.5rem,11vw,11rem)] leading-[0.85] tracking-[-0.03em]">
-          <SplitWords text="The art of" />
-          <br />
-          <SplitWords text="being seen." delay={0.25} wordClassName="italic text-[#c9a86a]" />
-        </h1>
-        <div className="mt-10 flex flex-col justify-between gap-8 border-t border-[#f4efe6]/20 pt-6 md:flex-row md:items-end">
-          <p className="max-w-md font-manrope text-sm leading-relaxed text-[#f4efe6]/75">
-            A members-style hair house in Khan Market. Cut, colour and bridal artistry by a team trained in London,
-            Milan and Mumbai — by appointment only.
-          </p>
-          <a href="#reserve" className="group inline-flex items-center gap-4 font-manrope text-xs tracking-[0.3em] uppercase">
-            Request an appointment
-            <span className="grid size-12 place-items-center rounded-full border border-[#c9a86a] text-[#c9a86a] transition group-hover:bg-[#c9a86a] group-hover:text-[#0e0d0c]">
-              <ArrowUpRight className="size-5" aria-hidden />
-            </span>
-          </a>
-        </div>
-      </div>
-      <p className="absolute top-1/2 right-6 hidden origin-right -rotate-90 text-[10px] tracking-[0.5em] text-[#f4efe6]/50 uppercase md:block">
-        Est. 2011 · New Delhi
-      </p>
-    </section>
-  );
-}
-
-function Atelier() {
-  return (
-    <section id="atelier" className="bg-[#f4efe6] py-24 text-[#0e0d0c] md:py-36">
-      <div className="mx-auto grid max-w-[1440px] gap-16 px-6 md:grid-cols-12 md:px-12">
-        <Reveal className="md:col-span-5" variant="clip">
-          <Photo photo={p.tall} sizes="(min-width:768px) 40vw, 100vw" frameClassName="aspect-[3/4]" />
-          <p className="mt-3 font-manrope text-[11px] tracking-[0.25em] text-[#0e0d0c]/60 uppercase">Plate 01 — The colour bar</p>
-        </Reveal>
-        <div className="flex flex-col justify-center md:col-span-6 md:col-start-7">
-          <Reveal>
-            <p className="mb-8 font-manrope text-[11px] tracking-[0.35em] text-[#9b7b4a] uppercase">The Atelier</p>
-            <h2 className="font-bodoni text-5xl leading-[0.95] md:text-7xl">
-              Hair as <em>portraiture.</em>
-            </h2>
-            <p className="mt-10 font-manrope text-lg leading-relaxed text-[#0e0d0c]/80 first-letter:float-left first-letter:mr-3 first-letter:font-bodoni first-letter:text-7xl first-letter:leading-[0.8]">
-              Every appointment begins with a conversation about light, bone structure and the way you live. Our
-              artists cut for movement rather than the mirror, and colour for skin tone rather than trends.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="mt-12 grid grid-cols-3 gap-6 border-t border-[#0e0d0c]/15 pt-8">
-            {[
-              ["15", "Years in Delhi"],
-              ["9", "Senior artists"],
-              ["4.9", "Google rating"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <p className="font-bodoni text-4xl md:text-5xl">{n}</p>
-                <p className="mt-1 font-manrope text-xs text-[#0e0d0c]/60">{l}</p>
-              </div>
-            ))}
-          </Reveal>
+    <section id="top" className="relative isolate overflow-hidden bg-[#2e2722] font-dm-sans text-white">
+      <Photo photo={p.hero} priority sizes="100vw" frameClassName="absolute inset-0 -z-10" className="object-cover opacity-60" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#2e2722]/85 via-[#2e2722]/40 to-transparent" />
+      <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">
+        <p className="text-[15px] text-white/80">Hair & beauty salon · Khan Market, New Delhi</p>
+        <h1 className="mt-3 max-w-xl font-cormorant text-[clamp(2.8rem,6vw,4.8rem)] leading-[1.02] font-semibold">Beautiful hair, honest advice.</h1>
+        <p className="mt-5 max-w-md text-lg text-white/85">Cuts, colour, bridal and facials since 2011. Every appointment begins with a consultation, and one artist looks after you start to finish.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#book" className="rounded-full bg-white px-6 py-3.5 font-medium text-[#2e2722] hover:bg-[#f3ebe0]">Book an appointment</a>
+          <a href="#services" className="rounded-full border border-white/50 px-6 py-3.5 font-medium hover:bg-white/10">Services & prices</a>
         </div>
       </div>
     </section>
   );
 }
 
-function Menu() {
+function Services() {
   return (
-    <section id="menu" className="bg-[#0e0d0c] py-24 text-[#f4efe6] md:py-36">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        <Reveal className="mb-16 flex items-end justify-between gap-6">
-          <h2 className="font-bodoni text-6xl leading-none md:text-8xl">
-            The <em className="text-[#c9a86a]">Menu</em>
-          </h2>
-          <p className="hidden max-w-xs font-manrope text-sm text-[#f4efe6]/60 md:block">
-            Prices are a guide; your artist will confirm after consultation.
-          </p>
-        </Reveal>
-        <ul className="border-t border-[#f4efe6]/15">
-          {services.map((s, i) => (
-            <Reveal key={s.no} as="li" delay={i * 0.05} className="group border-b border-[#f4efe6]/15">
-              <div className="grid items-center gap-6 py-8 md:grid-cols-12">
-                <span className="font-bodoni text-2xl text-[#c9a86a] italic md:col-span-1">{s.no}</span>
-                <div className="md:col-span-5">
-                  <h3 className="font-bodoni text-3xl transition-transform duration-500 group-hover:translate-x-3 md:text-4xl">{s.name}</h3>
-                  <p className="mt-2 font-manrope text-sm text-[#f4efe6]/60">{s.note}</p>
-                </div>
-                <Photo
-                  photo={s.photo}
-                  sizes="(min-width:768px) 20vw, 100vw"
-                  frameClassName="aspect-[16/10] md:col-span-3 grayscale transition duration-700 group-hover:grayscale-0"
-                />
-                <p className="font-manrope text-sm tracking-[0.2em] uppercase md:col-span-3 md:text-right">{s.price}</p>
+    <section id="services" className="scroll-mt-24 bg-[#fffdf9] px-5 py-20 font-dm-sans md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-cormorant text-4xl font-semibold text-[#2e2722] md:text-5xl">Services & prices</h2>
+        <p className="mt-2 text-[#2e2722]/65">Prices include GST. Colour is priced by hair length and confirmed at your consultation.</p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((s) => (
+            <article key={s.name} className="overflow-hidden rounded-xl bg-white shadow-[0_1px_3px_rgb(0_0_0/0.07)]">
+              <Photo photo={s.photo} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" frameClassName="aspect-[4/3]" />
+              <div className="p-5">
+                <h3 className="text-lg font-semibold text-[#2e2722]">{s.name}</h3>
+                <p className="mt-1 text-sm text-[#2e2722]/65">{s.note}</p>
+                <p className="mt-4 flex justify-between border-t border-[#2e2722]/10 pt-3 text-sm"><span className="font-semibold text-[#2e2722]">{s.price}</span><span className="text-[#2e2722]/55">{s.time}</span></p>
               </div>
-            </Reveal>
+            </article>
           ))}
-        </ul>
+        </div>
+        <div className="mt-12 rounded-xl border border-[#2e2722]/10 bg-white p-6 md:p-8">
+          <h3 className="font-cormorant text-2xl font-semibold text-[#2e2722]">Quick services & add-ons</h3>
+          <ul className="mt-4 grid gap-x-12 md:grid-cols-2">
+            {extras.map(([n, t, pr]) => <li key={n} className="flex items-baseline gap-3 border-b border-dashed border-[#2e2722]/15 py-3"><span className="flex-1 text-[#2e2722]">{n} <span className="text-sm text-[#2e2722]/50">· {t}</span></span><span className="font-semibold text-[#2e2722]">{pr}</span></li>)}
+          </ul>
+          <p className="mt-4 text-sm text-[#2e2722]/60">Colour services need a patch test 48 hours before. It takes five minutes and is free.</p>
+        </div>
       </div>
     </section>
   );
 }
 
-function Statement() {
+function About() {
   return (
-    <section className="relative h-[80vh] min-h-[520px] overflow-hidden">
-      <Parallax offset={90} className="absolute inset-0">
-        <Photo photo={p.about} sizes="100vw" frameClassName="h-full w-full" />
-      </Parallax>
-      <div className="absolute inset-0 bg-[#0e0d0c]/55" />
-      <Reveal variant="blur" className="relative mx-auto flex h-full max-w-4xl items-center px-6 text-center">
-        <blockquote className="font-bodoni text-4xl leading-tight text-[#f4efe6] italic md:text-6xl">
-          “The most beautiful thing a stylist can do is make you look more like yourself.”
-          <footer className="mt-8 font-manrope text-xs tracking-[0.35em] text-[#c9a86a] not-italic uppercase">
-            Ira Malhotra — Founder & Creative Director
-          </footer>
-        </blockquote>
-      </Reveal>
+    <section className="bg-[#f3ebe0] px-5 py-20 font-dm-sans md:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <div>
+          <h2 className="font-cormorant text-4xl font-semibold text-[#2e2722] md:text-5xl">A small salon on Middle Lane</h2>
+          <div className="mt-5 space-y-4 text-lg leading-relaxed text-[#2e2722]/80">
+            <p>Ira Malhotra opened Maison Velour in 2011 with two chairs. There are nine of us now, with a colour bar, a bridal room and a quiet room for facials.</p>
+            <p>We take one guest per artist and we never rush. If a treatment isn&apos;t right for your hair, we&apos;ll tell you.</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <Photo photo={p.about} sizes="(min-width:768px) 25vw, 50vw" frameClassName="aspect-[3/4] rounded-xl" />
+          <Photo photo={p.tall} sizes="(min-width:768px) 25vw, 50vw" frameClassName="mt-10 aspect-[3/4] rounded-xl" />
+        </div>
+      </div>
     </section>
   );
 }
 
-function Artists() {
-  const team = [
-    { name: "Ira Malhotra", role: "Creative Director" },
-    { name: "Kabir Sethi", role: "Colour Specialist" },
-    { name: "Ananya Rao", role: "Bridal Lead" },
-  ];
+function Team() {
   return (
-    <section id="artists" className="bg-[#f4efe6] py-24 text-[#0e0d0c] md:py-36">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        <Reveal>
-          <p className="font-manrope text-[11px] tracking-[0.35em] text-[#9b7b4a] uppercase">Masthead</p>
-          <h2 className="mt-4 font-bodoni text-5xl md:text-7xl">The artists</h2>
-        </Reveal>
-        <div className="mt-16 grid gap-10 md:grid-cols-3">
-          {team.map((m, i) => (
-            <Reveal key={m.name} delay={i * 0.12} className={i === 1 ? "md:mt-24" : ""}>
-              <Photo photo={p.team[i]} sizes="(min-width:768px) 30vw, 100vw" frameClassName="aspect-[3/4]" />
-              <div className="mt-5 flex items-baseline justify-between border-b border-[#0e0d0c]/20 pb-3">
-                <h3 className="font-bodoni text-2xl italic">{m.name}</h3>
-                <span className="font-manrope text-[11px] tracking-[0.25em] uppercase">{m.role}</span>
-              </div>
-            </Reveal>
+    <section id="team" className="scroll-mt-24 bg-[#fffdf9] px-5 py-20 font-dm-sans md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-cormorant text-4xl font-semibold text-[#2e2722] md:text-5xl">Meet the team</h2>
+        <div className="mt-10 grid gap-8 sm:grid-cols-3">
+          {team.map((t) => (
+            <figure key={t.name} className="text-center">
+              <Photo photo={t.photo} sizes="(min-width:640px) 30vw, 100vw" frameClassName="mx-auto aspect-square max-w-[280px] rounded-full" />
+              <figcaption className="mt-4"><span className="block text-lg font-semibold text-[#2e2722]">{t.name}</span><span className="text-[#2e2722]/60">{t.role}</span></figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -225,24 +160,28 @@ function Artists() {
   );
 }
 
-function Portfolio() {
-  const spans = ["md:col-span-5 md:row-span-2", "md:col-span-4", "md:col-span-3", "md:col-span-7", "md:col-span-6", "md:col-span-6"];
+function Gallery() {
   return (
-    <section id="portfolio" className="bg-[#0e0d0c] py-24 md:py-36">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-4 text-[#f4efe6]">
-          <h2 className="font-bodoni text-5xl md:text-7xl">
-            Portfolio <span className="text-[#c9a86a] italic">’26</span>
-          </h2>
-          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-manrope text-xs tracking-[0.2em] uppercase hover:text-[#c9a86a] sm:tracking-[0.3em]">
-            <Camera className="size-4" aria-hidden /> @maisonvelour
-          </a>
-        </Reveal>
-        <div className="grid auto-rows-[220px] grid-cols-2 gap-3 md:auto-rows-[260px] md:grid-cols-12">
-          {p.gallery.map((g, i) => (
-            <Reveal key={g.id || i} variant="clip" delay={i * 0.06} className={spans[i]}>
-              <Photo photo={g} sizes="(min-width:768px) 33vw, 50vw" frameClassName="h-full w-full" className="transition duration-700 hover:scale-105" />
-            </Reveal>
+    <section className="bg-[#fffdf9] px-5 pb-20 font-dm-sans md:px-8">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4">
+        {[p.gallery[3], p.gallery[2], p.gallery[0], p.s.nails].map((g) => <Photo key={g.src} photo={g} sizes="(min-width:768px) 25vw, 50vw" frameClassName="aspect-square rounded-xl" />)}
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  return (
+    <section id="reviews" className="scroll-mt-24 bg-[#2e2722] px-5 py-20 font-dm-sans text-white md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-center font-cormorant text-4xl font-semibold md:text-5xl">What our clients say</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {reviews.map((r) => (
+            <figure key={r.n} className="rounded-xl bg-white/[0.06] p-6">
+              <p aria-hidden className="text-[#d6b37a]">★★★★★</p>
+              <blockquote className="mt-3 leading-relaxed text-white/85">&ldquo;{r.q}&rdquo;</blockquote>
+              <figcaption className="mt-4 text-sm font-semibold">{r.n}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -250,66 +189,39 @@ function Portfolio() {
   );
 }
 
-function Reserve() {
+function Contact() {
   return (
-    <section id="reserve" className="bg-[#f4efe6] text-[#0e0d0c]">
-      <div className="mx-auto grid max-w-[1440px] md:grid-cols-2">
-        <Photo photo={p.cta} sizes="(min-width:768px) 50vw, 100vw" frameClassName="min-h-[420px]" />
-        <div className="px-6 py-20 md:px-16 md:py-28">
-          <p className="font-manrope text-[11px] tracking-[0.35em] text-[#9b7b4a] uppercase">Reservations</p>
-          <h2 className="mt-4 font-bodoni text-5xl leading-none md:text-6xl">
-            Request your <em>chair.</em>
-          </h2>
-          <p className="mt-6 max-w-md font-manrope text-sm text-[#0e0d0c]/70">
-            Our concierge confirms every request personally within two working hours.
-          </p>
+    <section id="contact" className="scroll-mt-24 bg-[#fffdf9] px-5 py-20 font-dm-sans md:px-8">
+      <div id="book" className="mx-auto grid max-w-6xl scroll-mt-24 gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <h2 className="font-cormorant text-4xl font-semibold text-[#2e2722] md:text-5xl">Book or get in touch</h2>
+          <p className="mt-3 text-[#2e2722]/70">Send a request and we&apos;ll confirm by phone or WhatsApp, usually within a few hours.</p>
+          <ul className="mt-8 space-y-5 text-[#2e2722]">
+            <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-[#8a6a43]" aria-hidden /><span><b className="font-semibold">Tuesday – Sunday</b>, 10 am – 8 pm<br /><span className="text-[#2e2722]/60">Closed Mondays</span></span></li>
+            <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-[#8a6a43]" aria-hidden /><span>{address}<br /><span className="text-[#2e2722]/60">First floor, no lift</span><br /><a href={maps} target="_blank" rel="noopener noreferrer" className="font-medium text-[#8a6a43] underline underline-offset-4">Get directions</a></span></li>
+            <li className="flex gap-3"><Phone className="mt-0.5 size-5 shrink-0 text-[#8a6a43]" aria-hidden /><a href={tel} className="hover:underline">{phone}</a></li>
+            <li className="flex gap-3"><MessageCircle className="mt-0.5 size-5 shrink-0 text-[#8a6a43]" aria-hidden /><a href={wa} target="_blank" rel="noopener noreferrer" className="hover:underline">Message us on WhatsApp</a></li>
+          </ul>
+        </div>
+        <div className="rounded-xl bg-white p-6 shadow-[0_1px_3px_rgb(0_0_0/0.08)] md:p-8">
           <ContactForm
-            className="mt-10 font-manrope"
             fields={[
-              { name: "name", label: "Full name", type: "text", required: true, half: true },
-              { name: "phone", label: "Phone", type: "tel", required: true, half: true },
-              { name: "service", label: "Service", type: "select", options: services.map((s) => s.name), required: true },
+              { name: "name", label: "Name", type: "text", required: true, half: true },
+              { name: "phone", label: "Mobile number", type: "tel", required: true, half: true },
+              { name: "service", label: "Service", type: "select", options: [...services.map((s) => s.name), "Quick service / add-on", "Not sure yet"], required: true, half: true },
+              { name: "artist", label: "Preferred artist", type: "select", options: ["No preference", ...team.map((t) => t.name)], half: true },
               { name: "date", label: "Preferred date", type: "date", required: true, half: true },
-              { name: "time", label: "Preferred time", type: "time", half: true },
+              { name: "time", label: "Preferred time", type: "select", options: ["Morning", "Afternoon", "Evening"], half: true },
+              { name: "notes", label: "Anything we should know? (optional)", type: "textarea", rows: 3 },
             ]}
-            inputClassName="border-0 border-b border-[#0e0d0c]/30 py-3 focus:border-[#0e0d0c]"
-            labelClassName="text-[11px] tracking-[0.25em] uppercase text-[#0e0d0c]/60"
-            buttonClassName="mt-4 bg-[#0e0d0c] px-10 py-4 text-[11px] tracking-[0.35em] text-[#f4efe6] uppercase transition hover:bg-[#c9a86a] hover:text-[#0e0d0c]"
+            labelClassName="text-sm font-medium text-[#2e2722]"
+            inputClassName="rounded-lg border border-[#2e2722]/20 bg-white px-3 py-2.5 text-[#2e2722] focus:border-[#8a6a43]"
+            buttonClassName="w-full rounded-full bg-[#2e2722] py-3.5 font-medium text-white hover:bg-[#8a6a43]"
             submitLabel="Request appointment"
-            successTitle="Your request is with our concierge."
-            successMessage="Expect a call from +91 98110 44120 within two working hours."
+            successTitle="Thank you!"
+            successMessage="We'll call or WhatsApp you shortly to confirm."
+            successClassName="text-[#2e2722]"
           />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Clientele() {
-  const notes = [
-    { q: "I came in with a photograph and left with a better idea. Nobody has cut my hair like that in a decade.", n: "Ira M.", r: "Client since 2019" },
-    { q: "The colour consultation alone was worth it. Honest about what my hair could take, and what it couldn't.", n: "Devika S.", r: "Balayage & gloss" },
-    { q: "Quiet, unhurried, exacting. It feels like a fitting at a couture house, not a salon appointment.", n: "Aarav K.", r: "Precision cut" },
-  ];
-  return (
-    <section id="clientele" className="bg-[#f4efe6] py-24 text-[#0e0d0c] md:py-36">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-        <Reveal className="mb-16 flex flex-wrap items-end justify-between gap-6 border-b border-[#0e0d0c]/15 pb-8">
-          <h2 className="font-bodoni text-5xl leading-[0.95] md:text-7xl">
-            In their <span className="text-[#9b7b4a] italic">words</span>
-          </h2>
-          <p className="font-manrope text-xs tracking-[0.3em] text-[#0e0d0c]/60 uppercase">4.9 average · 1,240 reviews</p>
-        </Reveal>
-        <div className="grid gap-12 md:grid-cols-3">
-          {notes.map((t, i) => (
-            <Reveal key={t.n} delay={i * 0.1} as="figure">
-              <span className="font-bodoni text-7xl leading-none text-[#c9a86a]" aria-hidden>“</span>
-              <blockquote className="-mt-6 font-bodoni text-2xl leading-snug italic md:text-3xl">{t.q}</blockquote>
-              <figcaption className="mt-8 font-manrope text-xs tracking-[0.3em] uppercase">
-                {t.n} <span className="text-[#0e0d0c]/50">· {t.r}</span>
-              </figcaption>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>
@@ -318,56 +230,28 @@ function Clientele() {
 
 function Footer() {
   return (
-    <footer className="overflow-hidden bg-[#0e0d0c] pt-20 text-[#f4efe6]">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-6 md:grid-cols-4 md:px-12">
-        <div>
-          <p className="font-manrope text-[11px] tracking-[0.3em] text-[#c9a86a] uppercase">Visit</p>
-          <p className="mt-4 flex gap-2 font-manrope text-sm text-[#f4efe6]/75">
-            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden /> 24, Middle Lane, Khan Market, New Delhi 110003
-          </p>
-        </div>
-        <div>
-          <p className="font-manrope text-[11px] tracking-[0.3em] text-[#c9a86a] uppercase">Hours</p>
-          <p className="mt-4 font-manrope text-sm text-[#f4efe6]/75">Tue – Sun · 10:00 – 20:00<br />Mondays closed</p>
-        </div>
-        <div>
-          <p className="font-manrope text-[11px] tracking-[0.3em] text-[#c9a86a] uppercase">Concierge</p>
-          <a href="tel:+919811044120" className="mt-4 flex items-center gap-2 font-manrope text-sm text-[#f4efe6]/75 hover:text-[#c9a86a]">
-            <Phone className="size-4" aria-hidden /> +91 98110 44120
-          </a>
-          <a href="mailto:concierge@maisonvelour.in" className="mt-2 block font-manrope text-sm text-[#f4efe6]/75 hover:text-[#c9a86a]">
-            concierge@maisonvelour.in
-          </a>
-        </div>
-        <div className="md:text-right">
-          <a href="#top" className="font-manrope text-[11px] tracking-[0.3em] uppercase hover:text-[#c9a86a]">
-            Back to top ↑
-          </a>
-        </div>
+    <footer className="border-t border-[#2e2722]/10 bg-[#f3ebe0] px-5 py-10 font-dm-sans text-sm text-[#2e2722]/70 md:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 md:flex-row md:items-center">
+        <p><span className="font-cormorant text-2xl font-semibold text-[#2e2722]">Maison Velour</span><br />{address}</p>
+        <p>Tue – Sun, 10 am – 8 pm · <a href={tel} className="text-[#2e2722] hover:underline">{phone}</a></p>
+        <p>© 2026 Velour Hair House LLP</p>
       </div>
-      <p aria-hidden className="mt-16 text-center font-bodoni text-[17vw] leading-[0.8] tracking-[-0.04em] whitespace-nowrap text-[#f4efe6]/90">
-        Maison <span className="italic text-[#c9a86a]">Velour</span>
-      </p>
-      <p className="border-t border-[#f4efe6]/10 py-6 text-center font-manrope text-[11px] tracking-[0.25em] text-[#f4efe6]/40 uppercase">
-        © 2026 Maison Velour Hair House
-      </p>
     </footer>
   );
 }
 
 export default function BeautySalon01() {
   return (
-    <div className="bg-[#0e0d0c] font-manrope">
+    <div className="bg-[#fffdf9]">
       <Header />
       <main>
         <Hero />
-        <Atelier />
-        <Menu />
-        <Statement />
-        <Artists />
-        <Portfolio />
-        <Clientele />
-        <Reserve />
+        <Services />
+        <About />
+        <Team />
+        <Gallery />
+        <Reviews />
+        <Contact />
       </main>
       <Footer />
     </div>

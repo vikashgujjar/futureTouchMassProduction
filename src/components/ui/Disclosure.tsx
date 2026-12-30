@@ -1,8 +1,7 @@
 "use client";
 
-import { AnimatePresence, m as motion } from "motion/react";
 import { Plus } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type AccordionItem = { title: string; content: ReactNode; meta?: ReactNode };
@@ -47,22 +46,11 @@ export function Accordion({
                 {icon ? icon(isOpen) : <Plus className={cn("size-5 shrink-0 transition-transform duration-300", isOpen && "rotate-45")} aria-hidden />}
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`${base}-p${i}`}
-                  role="region"
-                  aria-labelledby={`${base}-b${i}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className={panelClassName}>{it.content}</div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div id={`${base}-p${i}`} role="region" aria-labelledby={`${base}-b${i}`} data-open={isOpen} inert={!isOpen} className="ui-fold">
+              <div>
+                <div className={panelClassName}>{it.content}</div>
+              </div>
+            </div>
           </div>
         );
       })}
@@ -91,7 +79,31 @@ export function Tabs({
   panelClassName?: string;
 }) {
   const [active, setActive] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const indicator = useRef<HTMLSpanElement>(null);
+  const from = useRef<DOMRect | null>(null);
   const base = useId();
+
+  const select = (i: number) => {
+    from.current = indicator.current?.getBoundingClientRect() ?? null;
+    setTouched(true);
+    setActive(i);
+  };
+
+  // The indicator is re-rendered inside the new tab: slide it over from where it was.
+  useLayoutEffect(() => {
+    const el = indicator.current;
+    const a = from.current;
+    if (!el || !a || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const b = el.getBoundingClientRect();
+    const x = a.left + a.width / 2 - b.left - b.width / 2;
+    const y = a.top + a.height / 2 - b.top - b.height / 2;
+    el.animate(
+      [{ translate: `${x}px ${y}px`, scale: `${a.width / b.width} ${a.height / b.height}` }, { translate: "0 0", scale: "1 1" }],
+      { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  }, [active]);
+
   return (
     <div className={className}>
       <div role="tablist" className={cn("flex flex-wrap gap-2", listClassName)}>
@@ -103,31 +115,25 @@ export function Tabs({
             id={`${base}-t${i}`}
             aria-selected={active === i}
             aria-controls={`${base}-tp${i}`}
-            onClick={() => setActive(i)}
+            onClick={() => select(i)}
             className={cn("relative isolate", tabClassName, active === i && activeClassName)}
           >
             {active === i && indicatorClassName && (
-              <motion.span layoutId={`${base}-ind`} className={cn("absolute inset-0 -z-10", indicatorClassName)} transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+              <span ref={indicator} className={cn("absolute inset-0 -z-10", indicatorClassName)} />
             )}
             {t.label}
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={active}
-          role="tabpanel"
-          id={`${base}-tp${active}`}
-          aria-labelledby={`${base}-t${active}`}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.3 }}
-          className={panelClassName}
-        >
-          {tabs[active].content}
-        </motion.div>
-      </AnimatePresence>
+      <div
+        key={active}
+        role="tabpanel"
+        id={`${base}-tp${active}`}
+        aria-labelledby={`${base}-t${active}`}
+        className={cn(touched && "ui-rise", panelClassName)}
+      >
+        {tabs[active].content}
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { getSiblings, getTemplate } from "@/data/templates";
 import { builtSlugs, templateRegistry } from "@/lib/template-registry";
 import { getThumb } from "@/lib/images";
 import { pad2 } from "@/lib/utils";
+import { IndustryShell } from "@/templates/industry-shell";
 
 export function generateStaticParams() {
   return builtSlugs().map((slug) => ({ slug }));
@@ -52,9 +53,9 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[sl
 
   return (
     <>
-      <div id="main">
+      <IndustryShell industry={t.category}>
         <Template />
-      </div>
+      </IndustryShell>
       <PreviewBar
         title={`${t.business} · ${t.style}`}
         position={`${pad2(t.number)} / 10`}

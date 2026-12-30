@@ -41,6 +41,8 @@ const timing = (delay: number, duration?: number): CSSProperties | undefined => 
 };
 
 /**
+ * `suppressHydrationWarning`: RevealObserver adds data-rv, sometimes before React has finished hydrating.
+ *
  * Scroll-triggered entrance animation. Honours prefers-reduced-motion (global CSS rule).
  *
  * Clip variants clip an inner full-size layer so the outer element (which receives
@@ -51,7 +53,7 @@ export function Reveal({ children, variant = "up", delay = 0, duration, classNam
   if (variant === "clip" || variant === "clip-x") {
     const Inner = as === "span" ? "span" : "div";
     return (
-      <Comp className={className} data-rv-root="">
+      <Comp className={className} data-rv-root="" suppressHydrationWarning>
         <Inner className={`rv rv-${variant} block h-full w-full`} style={timing(delay, duration)}>
           {children}
         </Inner>
@@ -59,7 +61,7 @@ export function Reveal({ children, variant = "up", delay = 0, duration, classNam
     );
   }
   return (
-    <Comp className={cn("rv", `rv-${variant}`, className)} style={timing(delay, duration)} data-rv-root="">
+    <Comp className={cn("rv", `rv-${variant}`, className)} style={timing(delay, duration)} data-rv-root="" suppressHydrationWarning>
       {children}
     </Comp>
   );
@@ -78,7 +80,7 @@ export function Stagger({ children, className, stagger = 0.1, delay = 0, as = "d
   const Comp = as;
   const style = { "--rv-step": `${stagger}s`, "--rv-base": `${delay}s` } as CSSProperties;
   return (
-    <Comp className={cn("rv-stagger", className)} style={style} data-rv-root="">
+    <Comp className={cn("rv-stagger", className)} style={style} data-rv-root="" suppressHydrationWarning>
       {children}
     </Comp>
   );

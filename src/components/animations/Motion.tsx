@@ -1,22 +1,11 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
+import { cn, vars } from "@/lib/utils";
 
-import { m as motion, LazyMotion, MotionConfig, useScroll, useTransform, useInView, animate } from "motion/react";
-
-const loadFeatures = () => import("./motion-features").then((mod) => mod.default);
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-
-/**
- * Global motion settings: respects the user's reduced-motion preference.
- * Animation features load in a separate chunk after hydration (`strict` makes any
- * accidental full `motion.*` import fail loudly instead of re-bloating the bundle).
+/*
+ * Motion helpers for the templates. Everything here is server-rendered markup + CSS (styles/ui.css) and adds no
+ * JavaScript; the two that need the browser live in ./Interactive.
  */
-export function MotionProvider({ children }: { children: ReactNode }) {
-  return (
-    <LazyMotion features={loadFeatures} strict>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </LazyMotion>
-  );
-}
+export { CountUp, Tilt } from "./Interactive";
 
 /**
  * Moves its children vertically as the element scrolls through the viewport.
@@ -24,28 +13,31 @@ export function MotionProvider({ children }: { children: ReactNode }) {
  * the moving layer is over-sized by `offset` so edges never show.
  */
 export function Parallax({ children, offset = 80, className }: { children: ReactNode; offset?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
   return (
-    <div ref={ref} className={`overflow-hidden ${className ?? ""}`}>
-      <motion.div style={{ y, top: -offset, bottom: -offset }} className="absolute inset-x-0">
+    <div className={cn("fx-frame overflow-clip", className)}>
+      <div className="fx-parallax absolute inset-x-0" style={{ top: -offset, bottom: -offset, ...vars({ "--fx-by": `${offset}px` }) }}>
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 }
 
 /** Slowly zooms an image as the section scrolls (Ken Burns on scroll). */
 export function ScrollZoom({ children, className, from = 1.15, to = 1 }: { children: ReactNode; className?: string; from?: number; to?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [from, to]);
   return (
-    <div ref={ref} className={className}>
-      <motion.div style={{ scale }} className="h-full w-full">
+    <div className={cn("fx-frame", className)}>
+      <div className="fx-scroll-zoom h-full w-full" style={vars({ "--fx-from": `${from}`, "--fx-to": `${to}` })}>
         {children}
-      </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/** Element that gently floats up and down (used for badges/stickers). */
+export function Float({ children, className, amplitude = 10, duration = 5 }: { children: ReactNode; className?: string; amplitude?: number; duration?: number }) {
+  return (
+    <div className={cn("ui-float", className)} style={vars({ "--ui-y": `${-amplitude}px`, "--ui-t": `${duration}s` })}>
+      {children}
     </div>
   );
 }
@@ -70,9 +62,9 @@ export function SplitWords({
 }) {
   const words = text.split(" ");
   return (
-    <span className={className} aria-label={text} role="text" data-rv-root="">
+    <span className={className} aria-label={text} role="text" data-rv-root="" suppressHydrationWarning>
       {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
+        <span key={i} className="inline-block overflow-hidden pt-[0.1em] pb-[0.24em] -mt-[0.1em] -mb-[0.16em] align-bottom" aria-hidden>
           <span className={`rv rv-word inline-block ${wordClassName ?? ""}`} style={{ "--rv-delay": `${delay + i * stagger}s` } as CSSProperties}>
             {w}
             {i < words.length - 1 ? "\u00A0" : ""}
@@ -80,58 +72,5 @@ export function SplitWords({
         </span>
       ))}
     </span>
-  );
-}
-
-/** Animated number that counts up when scrolled into view. */
-export function CountUp({ to, suffix = "", prefix = "", duration = 1.8, className }: { to: number; suffix?: string; prefix?: string; duration?: number; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, { duration, ease: "easeOut", onUpdate: (v) => setValue(v) });
-    return () => controls.stop();
-  }, [inView, to, duration]);
-  const shown = Number.isInteger(to) ? Math.round(value).toLocaleString("en-IN") : value.toFixed(1);
-  return (
-    <span ref={ref} className={className}>
-      {prefix}
-      {shown}
-      {suffix}
-    </span>
-  );
-}
-
-/** Element that gently floats up and down (used for badges/stickers). */
-export function Float({ children, className, amplitude = 10, duration = 5 }: { children: ReactNode; className?: string; amplitude?: number; duration?: number }) {
-  return (
-    <motion.div
-      className={className}
-      animate={{ y: [0, -amplitude, 0] }}
-      transition={{ duration, repeat: Infinity, ease: "easeInOut" }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/** Hover-tilt card (3D). */
-export function Tilt({ children, className }: { children: ReactNode; className?: string }) {
-  const [r, setR] = useState({ x: 0, y: 0 });
-  return (
-    <motion.div
-      className={className}
-      style={{ perspective: 1000 }}
-      onMouseMove={(e) => {
-        const b = e.currentTarget.getBoundingClientRect();
-        setR({ x: ((e.clientY - b.top) / b.height - 0.5) * -8, y: ((e.clientX - b.left) / b.width - 0.5) * 8 });
-      }}
-      onMouseLeave={() => setR({ x: 0, y: 0 })}
-      animate={{ rotateX: r.x, rotateY: r.y }}
-      transition={{ type: "spring", stiffness: 200, damping: 18 }}
-    >
-      {children}
-    </motion.div>
   );
 }
